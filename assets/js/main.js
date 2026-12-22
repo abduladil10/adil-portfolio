@@ -183,6 +183,8 @@
     var navTick = false;
     var navUpdate = function () {
       navTick = false;
+      var wk = document.getElementById('work');
+      if (wk) sitenav.classList.toggle('show', wk.getBoundingClientRect().top <= window.innerHeight * 0.75);
       var line = window.innerHeight * 0.4, cur = -1;
       navTargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
       navLinks.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });

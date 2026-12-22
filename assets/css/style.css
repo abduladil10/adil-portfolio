@@ -278,6 +278,9 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 /* ---------- tablet: 810 to 1199, as on the Framer page ---------- */
 @media (max-width: 1199.98px) {
   .sitenav { top: 10px; }
+  /* on tablet and phone the nav is not needed over the hero (it has its own buttons); it appears from Work onwards */
+  html.js .sitenav { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-10px); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+  html.js .sitenav.show { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
   .hero { height: 740px; }
   .hero__text { padding-top: 251px; gap: 61px; }
   .hero__title { font-size: 96px; }
@@ -299,20 +302,21 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 @media (max-width: 809.98px) {
   :root { --gutter: 16px; }
   body { font-size: 16px; }
-  .top { top: 64px; }
+  .top { top: 37px; }
   .sitenav { top: 8px; left: var(--gutter); right: var(--gutter); justify-content: space-between; }
   .sitenav a { flex: 1; text-align: center; padding: 8px 6px; font-size: 14px; }
   .clock { display: none; }
-  .hero { margin-top: 8px; height: 844px; }
-  .hero__art { left: 0; right: auto; top: 146px; width: 88.63%; aspect-ratio: 709 / 450; }
-  .hero__text { padding-top: 405px; gap: 28px; }
+  /* on phones the animation, the text and the scroll cue stack in one column, so a wider phone never makes them overlap */
+  .hero { margin-top: 8px; height: auto; min-height: 844px; display: flex; flex-direction: column; }
+  .hero__art { position: relative; order: 0; left: auto; right: auto; top: auto; margin-top: 146px; width: 88.63%; max-width: 520px; aspect-ratio: 709 / 450; flex: none; }
+  .hero__text { order: 1; padding-top: 58px; gap: 28px; }
   .hero__title { font-size: 64px; }
   .hero__title .line:first-child { margin-bottom: 5.4px; }
   .hero__lede { width: 100%; font-size: 20px; line-height: 24px; letter-spacing: 0; gap: 0 7px; margin-top: -2.5px; }
   .hero__lede .w { height: 29px; line-height: 29px; }
   .hero__lede .ic { width: 20px; height: 20px; }
   .hero__lede .br--m { display: block; }
-  .cue { top: 748px; }
+  .cue { order: 2; position: relative; left: 8px; top: auto; margin-top: 45px; margin-bottom: 48px; }
   .h2 { font-size: 34px; line-height: 36.72px; letter-spacing: -1.02px; }
   .copy { font-size: 16px; line-height: 24.8px; }
   .about { padding: 0 0 80px; }
