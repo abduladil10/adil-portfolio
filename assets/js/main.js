@@ -208,7 +208,7 @@
     // zooms in slowly inside the frame as you scroll (zoom): fully zoomed out when it has arrived, then zooming in until the next one turns over it.
     var enter = function (k, u) { return k === 0 ? 1 : ease(clamp01((u - (k - 0.35)) / 0.35)); };
     var zoom = function (k, u) { return ease(clamp01((u - k) / 0.55)); };
-    var ZOOM = 0.3;
+    var ZOOM = 0.1;
 
     // The scroll position is followed with a little easing, so the wipe glides even when the wheel moves in steps.
     var uCur = 0, started = false, raf = 0, lastT = 0;
