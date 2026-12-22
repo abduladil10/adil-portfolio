@@ -15,7 +15,7 @@ def hash01(i, salt=0):
 CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
 ARROW = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg>'
 
-def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email='abduladiltp@outlook.com', next_card=None):
+def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email='abduladiltp@outlook.com', next_card=None, css=()):
     nav_html = ''.join(f'<a href="#{i}">{esc(l)}</a>' for i, l in nav)
     nxt = ''
     if next_card:
@@ -40,6 +40,7 @@ def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email=
 <link rel="preload" href="/assets/fonts/Urbanist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/case-study.css">
+{"".join(f'<link rel="stylesheet" href="{c}">' for c in css)}
 <style>:root{{{accent_vars}}}</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
