@@ -2,19 +2,49 @@
   'use strict';
   var html = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var first = html.classList.contains('intro-on');   // first visit in 30 minutes: the loader plays
 
-  // ---- Top ruler: a tick every 100px, labels as on the Framer page
-  var ruler = document.getElementById('ruler');
-  function drawRuler() {
-    var out = '';
-    for (var x = 0; x * 100 + 29 <= window.innerWidth; x++) {
-      out += '<span style="left:' + (x * 100 + 29) + 'px">' + x * 100 + '</span>';
+  // ---- Rulers: the same as the Framer MouseRuler. Ticks every 10px, a label every 100,
+  //      and the whole strip slides with the mouse on a spring. The bottom one is flipped and runs the other way.
+  function Ruler(el, flip, reverse) {
+    if (!el) return;
+    var NS = 'http://www.w3.org/2000/svg', PAD = 300, H = 28, RANGE = 220;
+    var svg = document.createElementNS(NS, 'svg');
+    el.appendChild(svg);
+    var x = 0, v = 0, target = 0, raf = 0, last = 0;
+
+    function build() {
+      var w = Math.round(el.clientWidth) || 1200, out = '';
+      svg.setAttribute('width', w + PAD * 2);
+      svg.setAttribute('height', H);
+      for (var n = -PAD; n <= w + PAD; n += 10) {
+        var major = n % 100 === 0, mid = !major && n % 50 === 0, len = major ? 12 : mid ? 8 : 4;
+        out += '<line x1="' + (n + PAD + 0.5) + '" x2="' + (n + PAD + 0.5) + '" y1="' + (flip ? H : 0) + '" y2="' + (flip ? H - len : len) + '" stroke="#dadae7" stroke-width="1"/>';
+        if (major) out += '<text x="' + (n + PAD + 4) + '" y="' + (flip ? H - 12 : 22) + '">' + n + '</text>';
+      }
+      svg.innerHTML = out;
     }
-    ruler.innerHTML = out;
+    function draw() { svg.style.transform = 'translateX(' + x.toFixed(2) + 'px)'; }
+    function step(now) {
+      var dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+      var k = 90, c = 22, m = 0.7, sub = 4, h = dt / sub;
+      for (var i = 0; i < sub; i++) { v += ((-k * (x - target) - c * v) / m) * h; x += v * h; }
+      draw();
+      if (Math.abs(v) > 0.02 || Math.abs(x - target) > 0.02) raf = requestAnimationFrame(step); else raf = 0;
+    }
+    build();
+    draw();
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+    if (!reduce) {
+      window.addEventListener('pointermove', function (e) {
+        target = (reverse ? -1 : 1) * (e.clientX / window.innerWidth - 0.5) * RANGE;
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+      }, { passive: true });
+    }
   }
-  drawRuler();
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawRuler, 150); });
+  Ruler(document.getElementById('ruler'), false, false);
+  Ruler(document.getElementById('rulerB'), true, true);
 
   // ---- Live clock (visitor's time), h:mm:ss AM
   var clock = document.getElementById('clock');
@@ -23,9 +53,6 @@
   }
   tick();
   setInterval(tick, 1000);
-
-  // ---- Stagger index for the hero lede words and icons
-  document.querySelectorAll('#lede > *').forEach(function (el, i) { el.style.setProperty('--i', i); });
 
   // ---- Hero animation (Lottie, canvas). Lottie sizes the canvas itself, so it is never stretched.
   function startHero() {
@@ -43,6 +70,49 @@
   }
   startHero();
 
+  // ---- Entrances, timed like the Framer page.
+  //      First visit: everything starts at 2.5s, while the loader is sliding away.
+  //      Returning visit: almost at once (heading 100ms, words 250ms, rises 150ms).
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  // Soft reveal: fade in, rise 6px, un-blur (Framer's withScrambleHeading / withScrambleBody)
+  function reveal(targets, delay, stagger, duration) {
+    targets.forEach(function (el, i) {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(6px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }],
+        { duration: duration, delay: delay + i * stagger, easing: EASE, fill: 'both' }
+      );
+    });
+  }
+
+  // Spring rise (Framer's withIntroFromTop / withIntroRise / withIntroRiseLarge): spring, 0.8s, bounce 0.2
+  var SPRING = (function () {
+    var w0 = 2 * Math.PI / 0.8, z = 0.8, wd = w0 * Math.sqrt(1 - z * z), N = 48, T = 1.3, p = [];
+    for (var i = 0; i <= N; i++) {
+      var t = T * i / N;
+      p.push(1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)));
+    }
+    return p;
+  })();
+  function spring(el, fromY, delay) {
+    var frames = SPRING.map(function (p, i) {
+      return { offset: i / (SPRING.length - 1), opacity: Math.min(1, Math.max(0, p)), transform: 'translateY(' + (fromY * (1 - p)).toFixed(2) + 'px)' };
+    });
+    el.animate(frames, { duration: 1300, delay: delay, easing: 'linear', fill: 'both' });
+  }
+
+  if (!reduce) {
+    var lede = document.getElementById('lede');
+    var words = Array.prototype.slice.call(lede.children).filter(function (el) { return !el.classList.contains('br'); });
+    var rise = first ? 2500 : 150;
+    reveal([document.getElementById('hero-title')], first ? 2500 : 100, 0, 900);
+    reveal(words, first ? 2750 : 250, 45, 700);
+    spring(document.querySelector('.me'), -100, rise);
+    spring(lede, 20, rise);
+    spring(document.querySelector('.cue'), 20, rise);
+    spring(document.getElementById('work'), 80, rise);
+  }
+
   // ---- Intro: type the words, hold, delete, type the next, then slide the cover up
   function finishIntro() {
     try {
@@ -52,19 +122,19 @@
   }
   var intro = document.getElementById('intro');
   var textEl = document.getElementById('introText');
-  if (html.classList.contains('intro-on')) {
-    var words = ['Hey there!', 'Welcome'], TYPE = 55, HOLD = 350, DEL = 24;
-    var t = 250, timers = [];
-    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  if (first) {
+    var cues = ['Hey there!', 'Welcome'], TYPE = 55, HOLD = 350, DEL = 24;
+    var t = 250;
+    var at = function (ms, fn) { setTimeout(fn, ms); };
     at(30, function () { intro.classList.add('in'); });
-    words.forEach(function (w, wi) {
+    cues.forEach(function (w, wi) {
       var chars = Array.from(w);
       for (var i = 1; i <= chars.length; i++) {
         (function (s) { at(t, function () { textEl.textContent = s; }); })(chars.slice(0, i).join(''));
         t += TYPE;
       }
       t += HOLD;
-      if (wi < words.length - 1) {
+      if (wi < cues.length - 1) {
         for (var j = chars.length - 1; j >= 0; j--) {
           (function (s) { at(t, function () { textEl.textContent = s; }); })(chars.slice(0, j).join(''));
           t += DEL;
@@ -79,29 +149,28 @@
     finishIntro();
   }
 
-  // ---- One opacity fade per lower section
+  // ---- One opacity fade per lower section (0.4s, when 10% is in view, once)
   var fades = document.querySelectorAll('.fade');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }, { threshold: 0.1 });
     fades.forEach(function (el) { io.observe(el); });
   } else {
     fades.forEach(function (el) { el.classList.add('in'); });
   }
-
 
   // ---- Work thumbnails: the picture eases from 1.25x down to 1x as its card scrolls up the screen
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.pcard__img img'));
   if (thumbs.length) {
     var state = thumbs.map(function () { return 1.25; });
     var ticking = false;
-    function targetFor(img) {
+    var targetFor = function (img) {
       var top = img.parentElement.getBoundingClientRect().top, vh = window.innerHeight;
       var p = Math.min(1, Math.max(0, (top - 0.6 * vh) / (0.5 * vh)));
       return 1 + 0.25 * p;
-    }
-    function update() {
+    };
+    var update = function () {
       var busy = false;
       thumbs.forEach(function (img, i) {
         var t = reduce ? 1 : targetFor(img);
@@ -110,8 +179,8 @@
         img.style.transform = 'scale(' + state[i].toFixed(4) + ')';
       });
       if (busy) requestAnimationFrame(update); else ticking = false;
-    }
-    function kick() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    };
+    var kick = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', kick);
     kick();

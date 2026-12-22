@@ -26,6 +26,7 @@
         if (sessionStorage.getItem('adil-intro-seen')) seen = true;
       } catch (e) {}
       h.classList.add(seen || reduce ? 'intro-done' : 'intro-on');
+      if (reduce) h.classList.add('rm');
       if (!(seen || reduce)) { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); }
       if (seen || reduce) h.classList.add('go');
     })();
@@ -43,7 +44,7 @@
   <div class="topfade" aria-hidden="true"></div>
 
   <header class="top">
-    <a class="me" href="#top" aria-label="Abdul Adil T P, back to top">
+    <a class="me drop" href="#top" aria-label="Abdul Adil T P, back to top">
       <span class="me__photo"><img src="assets/img/avatar.png" width="48" height="48" alt=""></span>
       <span class="me__text">
         <span class="me__name">Abdul Adil T P</span>
@@ -58,11 +59,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__text">
         <h1 class="hero__title" id="hero-title">
-          <span class="line"><span class="line__in">Product</span></span>
-          <span class="line"><span class="line__in">Designer</span></span>
+          <span class="line">Product</span>
+          <span class="line">Designer</span>
         </h1>
         <p class="hero__lede" id="lede">
-          <span class="w">Curious</span><img class="ic" src="assets/img/icons/eye.svg" alt="" width="24" height="24"><span class="w">about</span><span class="w">problems.</span><span class="w">Obsessed</span><img class="ic" src="assets/img/icons/spark.svg" alt="" width="24" height="24"><span class="w">with</span><span class="w">possibilities.</span><span class="w">Driven</span><span class="w">by</span><img class="ic" src="assets/img/icons/clover.svg" alt="" width="24" height="24"><span class="w">design.</span>
+          <span class="w">Curious</span><img class="ic" src="assets/img/icons/eye.svg" alt="" width="24" height="24"><span class="w">about</span><span class="w">problems.</span><i class="br br--m" aria-hidden="true"></i><span class="w">Obsessed</span><img class="ic" src="assets/img/icons/spark.svg" alt="" width="24" height="24"><span class="w">with</span><span class="w">possibilities.</span><i class="br" aria-hidden="true"></i><span class="w">Driven</span><span class="w">by</span><img class="ic" src="assets/img/icons/clover.svg" alt="" width="24" height="24"><span class="w">design.</span>
         </p>
       </div>
       <div class="hero__art" id="heroArt" aria-hidden="true"></div>
@@ -118,7 +119,7 @@ DESIGNER</div>
         </div>
       </div>
 
-      <div class="about__text">
+      <div class="about__text fade">
         <span class="tag">About</span>
         <h2 class="h2" id="about-title">I’m interested in what technology can do, <span class="soft">but even more in what it can do for people.</span></h2>
         <div class="about__copy">
@@ -144,7 +145,7 @@ DESIGNER</div>
     </section>
 
     <!-- Work -->
-    <section class="work fade" id="work" aria-labelledby="work-title">
+    <section class="work" id="work" aria-labelledby="work-title">
       <span class="tag" id="work-title">Work</span>
       <div class="cards">
         <a class="pcard" href="works/carbonminus.html">
@@ -215,6 +216,7 @@ DESIGNER</div>
     <span>© 2026 Abdul Adil T P</span>
     <span>Designed and coded by hand</span>
   </footer>
+  <div class="ruler ruler--bottom" aria-hidden="true" id="rulerB"></div>
 
   <script src="assets/js/vendor/lottie_canvas.min.js"></script>
   <script src="assets/js/main.js"></script>

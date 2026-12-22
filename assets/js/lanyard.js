@@ -14,14 +14,17 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); };
 
-  // ---- geometry (scales down on narrow screens)
+  // ---- geometry per breakpoint, as set on the Framer page:
+  //      desktop scale 1 (hang 300, anchor 260), tablet .85 (255, 221), phone .62 (186, 138)
   var M = 1, N = 300, AX = 260;
+  var strapText = badge.querySelector('.lanyard__strap text');
   function measure() {
-    var w = badge.clientWidth || 520;
-    M = clamp(w / 520, 0.55, 1);
-    N = 300 * M;
-    AX = w / 2;
-    badge.style.height = (940 * M) + 'px';
+    var w = window.innerWidth;
+    if (w >= 1200) { M = 1; N = 300; AX = 260; }
+    else if (w >= 810) { M = 0.85; N = 255; AX = 221; }
+    else { M = 0.62; N = 186; AX = 138; }
+    strap.setAttribute('stroke-width', 28 * M);
+    if (strapText) strapText.style.fontSize = (10 * M) + 'px';
   }
 
   // ---- a damped spring: x follows target; set .x directly to hold it
@@ -108,8 +111,7 @@
   function startDrop() {
     if (started) return;
     started = true;
-    if (!drops) { badge.classList.add('ready'); render(); return; }
-    badge.classList.add('ready');
+    if (!drops) { render(); return; }
     F.hold = false; F.t = 0; F.k = 120; F.c = 18;
     wake();
     setTimeout(function () {
@@ -200,6 +202,6 @@
   var rz;
   window.addEventListener('resize', function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { measure(); render(); }, 120);
+    rz = setTimeout(function () { measure(); if (!started && drops) { F.x = -(N + 760 * M); } render(); }, 120);
   });
 })();
