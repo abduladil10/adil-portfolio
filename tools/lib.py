@@ -15,7 +15,7 @@ def hash01(i, salt=0):
 CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
 ARROW = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg>'
 
-def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email='abduladiltp@outlook.com', next_card=None, css=()):
+def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email='abduladiltp@outlook.com', next_card=None, css=(), body_class=''):
     nav_html = ''.join(f'<a href="#{i}">{esc(l)}</a>' for i, l in nav)
     nxt = ''
     if next_card:
@@ -44,7 +44,7 @@ def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email=
 <style>:root{{{accent_vars}}}</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body{' class="'+body_class+'"' if body_class else ''}>
 <header class="topbar{' topbar--dark' if dark_top else ''}">
 <a class="back" href="/"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7H2M6 3L2 7l4 4"/></svg>Back to homepage</a>
 <nav class="topbar__nav" aria-label="Case study sections">{nav_html}</nav>
