@@ -161,7 +161,7 @@
     fades.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ---- Nav, top left: moves up to the top edge once the page scrolls, and marks the section you are in
+  // ---- Nav, top right: stays put, and marks the section you are in
   var sitenav = document.getElementById('sitenav');
   if (sitenav) {
     var navLinks = Array.prototype.slice.call(sitenav.querySelectorAll('a[href^="#"]'));
@@ -169,7 +169,6 @@
     var navTick = false;
     var navUpdate = function () {
       navTick = false;
-      sitenav.classList.toggle('stuck', window.scrollY > 60);
       var line = window.innerHeight * 0.4, cur = -1;
       navTargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
       navLinks.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
@@ -191,41 +190,67 @@
     var roomy = window.matchMedia('(min-width: 1000px) and (min-height: 700px)');
     var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
     var ease = function (t) { return t * t * (3 - 2 * t); };
-    var wipe = function (k, u) { return k === 0 ? 1 : ease(clamp01((u - (k - 0.6)) / 0.4)); };
+    // Each project has two stretches of scroll. It arrives over the previous one (enter), then its picture grows
+    // from a small, zoomed-out card to full size (zoom). The next project arrives while this one is at full size.
+    var enter = function (k, u) { return k === 0 ? 1 : ease(clamp01((u - (k - 0.35)) / 0.35)); };
+    var zoom = function (k, u) { return ease(clamp01((u - k) / 0.55)); };
+    var SMALL = 0.58;
 
-    var renderWork = function () {
-      queued = false;
-      if (!pinned) return;
+    // The scroll position is followed with a little easing, so the wipe glides even when the wheel moves in steps.
+    var uCur = 0, started = false, raf = 0, lastT = 0;
+    var targetU = function () {
       var unit = window.innerHeight * 1.2;
-      var u = Math.min(N - 1 + 0.4, Math.max(0, -work.getBoundingClientRect().top / unit));
-      var w = slides.map(function (_, k) { return wipe(k, u); });
+      return Math.min(N - 1 + 0.7, Math.max(0, -work.getBoundingClientRect().top / unit));
+    };
+    var paint = function (u) {
+      var e = slides.map(function (_, k) { return enter(k, u); });
       var best = 0, bestO = -1;
       slides.forEach(function (el, k) {
-        // the old text fades out in the first half of the wipe, the new text fades in during the second half
-        var o = (k === 0 ? 1 : clamp01((w[k] - 0.5) * 2)) * (1 - (k < N - 1 ? clamp01(w[k + 1] * 2) : 0));
-        var media = el.querySelector('.proj__media'), text = el.querySelector('.proj__text');
-        if (k > 0) media.style.clipPath = 'inset(' + ((1 - w[k]) * 100).toFixed(2) + '% 0 0 0 round 28px)';
+        var z = zoom(k, u), x = k < N - 1 ? e[k + 1] : 0;                  // x: how far the next project has arrived
+        var inT = k === 0 ? 1 : clamp01((e[k] - 0.5) * 2);                 // new text fades in in the second half
+        var outT = clamp01(x * 2);                                         // old text fades out in the first half
+        var o = inT * (1 - outT);
+        var media = el.querySelector('.proj__media'), img = media.querySelector('img'), text = el.querySelector('.proj__text');
+        var mo = (k === 0 ? 1 : clamp01(e[k] * 1.6)) * (1 - clamp01((x - 0.4) / 0.6));
+        var s = (SMALL + (1 - SMALL) * z) * (1 + 0.05 * x);
+        media.style.opacity = mo.toFixed(3);
+        media.style.transform = 'translate3d(0,' + ((k === 0 ? 0 : (1 - e[k]) * 40) - x * 16).toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+        img.style.transform = 'scale(' + (1.12 - 0.12 * z).toFixed(4) + ')';
         text.style.opacity = o.toFixed(3);
+        text.style.transform = 'translate3d(0,' + (((1 - inT) - outT) * 18).toFixed(2) + 'px,0)';
         text.style.visibility = o < 0.01 ? 'hidden' : 'visible';
         if (o > bestO) { bestO = o; best = k; }
-        if (bars[k]) bars[k].style.setProperty('--fill', w[k].toFixed(3));
+        if (bars[k]) bars[k].style.setProperty('--fill', e[k].toFixed(3));
       });
-      slides.forEach(function (el, k) { el.querySelector('.proj__text').inert = k !== best; });
+      slides.forEach(function (el, k) {
+        el.querySelector('.proj__text').inert = k !== best;
+        el.querySelector('.proj__media').style.pointerEvents = k === best ? 'auto' : 'none';
+      });
       if (nowEl) nowEl.textContent = ('0' + (best + 1)).slice(-2);
     };
-    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(renderWork); } };
+    var frame = function (now) {
+      raf = 0;
+      if (!pinned) return;
+      var t = targetU(), dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+      if (!started) { uCur = t; started = true; } else { uCur += (t - uCur) * (1 - Math.exp(-dt * 9)); }
+      if (Math.abs(t - uCur) < 0.0005) uCur = t;
+      paint(uCur);
+      if (uCur !== t) raf = requestAnimationFrame(frame);
+    };
+    var queue = function () { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } };
 
     var reset = function () {
       slides.forEach(function (el) {
         var media = el.querySelector('.proj__media'), text = el.querySelector('.proj__text');
-        media.style.clipPath = ''; text.style.opacity = ''; text.style.visibility = ''; text.inert = false;
+        media.style.opacity = ''; media.style.transform = ''; media.style.pointerEvents = ''; media.querySelector('img').style.transform = ''; text.style.opacity = ''; text.style.transform = ''; text.style.visibility = ''; text.inert = false;
       });
       bars.forEach(function (b) { b.style.removeProperty('--fill'); });
     };
     var setMode = function () {
       var want = roomy.matches && !reduce;
       if (want === pinned) { if (pinned) queue(); return; }
-      pinned = want;
+      pinned = want; started = false;
       work.classList.toggle('work--pinned', pinned);
       if (pinned) queue(); else reset();
     };
@@ -237,7 +262,7 @@
     bars.forEach(function (b, k) {
       b.addEventListener('click', function () {
         var top = work.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + k * window.innerHeight * 1.2 + 1, behavior: 'smooth' });
+        window.scrollTo({ top: top + (k + 0.55) * window.innerHeight * 1.2, behavior: 'smooth' });
       });
     });
   }

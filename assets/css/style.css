@@ -182,13 +182,11 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .cv:hover svg { transform: translateY(-2px); }
 
 /* ---------- work ---------- */
-/* ---------- nav, top left ---------- */
+/* ---------- nav, top right: fixed, no movement on scroll ---------- */
 .sitenav {
-  position: fixed; z-index: 20; top: 118px; left: var(--gutter); display: flex; gap: 2px; padding: 5px; border-radius: 999px;
+  position: fixed; z-index: 20; top: 59px; right: var(--gutter); display: flex; gap: 2px; padding: 5px; border-radius: 999px;
   background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--rule);
-  transition: top .35s cubic-bezier(.22, 1, .36, 1);
 }
-.sitenav.stuck { top: 14px; }
 .sitenav a { padding: 8px 16px; border-radius: 999px; font: 400 15px/20px var(--f-body); color: var(--ink-2); transition: color .2s ease, background-color .2s ease; }
 .sitenav a:hover { color: var(--ink); }
 .sitenav a[aria-current="true"] { background: var(--ink); color: #fff; }
@@ -220,15 +218,20 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* pinned showcase (switched on in main.js on roomy screens): one project at a time, driven by scroll */
-.work--pinned { height: calc(100vh + 3 * 120vh + 40vh); padding: 0; }
-.work--pinned .work__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.work--pinned { height: calc(100vh + 3 * 120vh + 84vh); padding: 0; }
+/* the background grid is faded out across the whole pinned section, and eases back in at both ends */
+.work--pinned { --grid-fade: .92; }
+.work--pinned::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: rgba(249, 249, 250, var(--grid-fade)); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45vh, #000 calc(100% - 45vh), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 45vh, #000 calc(100% - 45vh), transparent 100%); }
+.work--pinned .work__stage { position: sticky; z-index: 1; top: 0; height: 100vh; overflow: hidden; }
 .work--pinned .projects { position: absolute; inset: 120px var(--gutter) 104px; display: block; }
 .work--pinned .proj { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 88px); align-items: center; background: none; box-shadow: none; border-radius: 0; overflow: visible; pointer-events: none; }
 .work--pinned .proj__text { order: 0; padding: 0 0 0 clamp(0px, 1.6vw, 24px); gap: 20px; pointer-events: auto; }
-.work--pinned .proj__media { order: 1; height: min(100%, 640px); border-radius: 28px; pointer-events: auto; will-change: clip-path; }
+.work--pinned .proj__media { order: 1; height: min(100%, 640px); border-radius: 28px; pointer-events: auto; transform: scale(.58); transform-origin: 50% 50%; will-change: transform, opacity; }
+.work--pinned .proj__media img { transform: scale(1.12); will-change: transform; }
+.work--pinned .proj__text { will-change: opacity, transform; }
 .work--pinned .proj h3 { font-size: clamp(44px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -.04em; }
 .work--pinned .proj__line { font-size: 20px; }
-.work--pinned .proj:not([data-i="0"]) .proj__media { clip-path: inset(100% 0 0 0 round 28px); }
+.work--pinned .proj:not([data-i="0"]) .proj__media { opacity: 0; }
 .work--pinned .proj:not([data-i="0"]) .proj__text { opacity: 0; }
 .work--pinned .work__ui { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; display: flex; align-items: center; gap: 24px; }
 .work__count { font: 15px/20px var(--f-mono); color: var(--ink); white-space: nowrap; min-width: 6ch; }
@@ -341,5 +344,5 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   html { scroll-behavior: auto; }
   .tools__track, .cue__arrow, .intro__caret { animation: none; }
   .js .fade { opacity: 1; transition: none; }
-  .proj__go, .hbtn, .sitenav, .sitenav a, .btn { transition: none; }
+  .proj__go, .hbtn, .sitenav a, .btn { transition: none; }
 }
