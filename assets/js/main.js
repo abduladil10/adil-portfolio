@@ -190,11 +190,11 @@
     var roomy = window.matchMedia('(min-width: 1000px) and (min-height: 700px)');
     var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
     var ease = function (t) { return t * t * (3 - 2 * t); };
-    // Each project has two stretches of scroll. It arrives over the previous one (enter), then its picture grows
-    // from a small, zoomed-out card to full size (zoom). The next project arrives while this one is at full size.
+    // The frame stays put. A project is revealed by a wipe up over the previous one (enter), and its picture
+    // zooms in slowly inside the frame as you scroll (zoom): fully zoomed out when it arrives, zoomed in by the time the next one turns over it.
     var enter = function (k, u) { return k === 0 ? 1 : ease(clamp01((u - (k - 0.35)) / 0.35)); };
-    var zoom = function (k, u) { return ease(clamp01((u - k) / 0.55)); };
-    var SMALL = 0.58;
+    var zoom = function (k, u) { var from = k === 0 ? 0 : k - 0.35; return ease(clamp01((u - from) / 0.8)); };
+    var ZOOM = 0.3;
 
     // The scroll position is followed with a little easing, so the wipe glides even when the wheel moves in steps.
     var uCur = 0, started = false, raf = 0, lastT = 0;
@@ -206,16 +206,13 @@
       var e = slides.map(function (_, k) { return enter(k, u); });
       var best = 0, bestO = -1;
       slides.forEach(function (el, k) {
-        var z = zoom(k, u), x = k < N - 1 ? e[k + 1] : 0;                  // x: how far the next project has arrived
+        var x = k < N - 1 ? e[k + 1] : 0;                                  // how far the next project has turned over this one
         var inT = k === 0 ? 1 : clamp01((e[k] - 0.5) * 2);                 // new text fades in in the second half
         var outT = clamp01(x * 2);                                         // old text fades out in the first half
         var o = inT * (1 - outT);
         var media = el.querySelector('.proj__media'), img = media.querySelector('img'), text = el.querySelector('.proj__text');
-        var mo = (k === 0 ? 1 : clamp01(e[k] * 1.6)) * (1 - clamp01((x - 0.4) / 0.6));
-        var s = (SMALL + (1 - SMALL) * z) * (1 + 0.05 * x);
-        media.style.opacity = mo.toFixed(3);
-        media.style.transform = 'translate3d(0,' + ((k === 0 ? 0 : (1 - e[k]) * 40) - x * 16).toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
-        img.style.transform = 'scale(' + (1.12 - 0.12 * z).toFixed(4) + ')';
+        if (k > 0) media.style.clipPath = 'inset(' + ((1 - e[k]) * 100).toFixed(2) + '% 0 0 0 round 28px)';
+        img.style.transform = 'scale(' + (1 + ZOOM * zoom(k, u)).toFixed(4) + ')';
         text.style.opacity = o.toFixed(3);
         text.style.transform = 'translate3d(0,' + (((1 - inT) - outT) * 18).toFixed(2) + 'px,0)';
         text.style.visibility = o < 0.01 ? 'hidden' : 'visible';
@@ -243,7 +240,7 @@
     var reset = function () {
       slides.forEach(function (el) {
         var media = el.querySelector('.proj__media'), text = el.querySelector('.proj__text');
-        media.style.opacity = ''; media.style.transform = ''; media.style.pointerEvents = ''; media.querySelector('img').style.transform = ''; text.style.opacity = ''; text.style.transform = ''; text.style.visibility = ''; text.inert = false;
+        media.style.clipPath = ''; media.style.pointerEvents = ''; media.querySelector('img').style.transform = ''; text.style.opacity = ''; text.style.transform = ''; text.style.visibility = ''; text.inert = false;
       });
       bars.forEach(function (b) { b.style.removeProperty('--fill'); });
     };
@@ -262,7 +259,7 @@
     bars.forEach(function (b, k) {
       b.addEventListener('click', function () {
         var top = work.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (k + 0.55) * window.innerHeight * 1.2, behavior: 'smooth' });
+        window.scrollTo({ top: top + (k + 0.45) * window.innerHeight * 1.2, behavior: 'smooth' });
       });
     });
   }

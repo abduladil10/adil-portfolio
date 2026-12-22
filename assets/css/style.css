@@ -226,12 +226,12 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .work--pinned .projects { position: absolute; inset: 120px var(--gutter) 104px; display: block; }
 .work--pinned .proj { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 88px); align-items: center; background: none; box-shadow: none; border-radius: 0; overflow: visible; pointer-events: none; }
 .work--pinned .proj__text { order: 0; padding: 0 0 0 clamp(0px, 1.6vw, 24px); gap: 20px; pointer-events: auto; }
-.work--pinned .proj__media { order: 1; height: min(100%, 640px); border-radius: 28px; pointer-events: auto; transform: scale(.58); transform-origin: 50% 50%; will-change: transform, opacity; }
-.work--pinned .proj__media img { transform: scale(1.12); will-change: transform; }
+.work--pinned .proj__media { order: 1; height: min(100%, 640px); border-radius: 28px; pointer-events: auto; will-change: clip-path; }
+.work--pinned .proj__media img { transform: scale(1); transform-origin: 50% 50%; will-change: transform; }
 .work--pinned .proj__text { will-change: opacity, transform; }
 .work--pinned .proj h3 { font-size: clamp(44px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -.04em; }
 .work--pinned .proj__line { font-size: 20px; }
-.work--pinned .proj:not([data-i="0"]) .proj__media { opacity: 0; }
+.work--pinned .proj:not([data-i="0"]) .proj__media { clip-path: inset(100% 0 0 0 round 28px); }
 .work--pinned .proj:not([data-i="0"]) .proj__text { opacity: 0; }
 .work--pinned .work__ui { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; display: flex; align-items: center; gap: 24px; }
 .work__count { font: 15px/20px var(--f-mono); color: var(--ink); white-space: nowrap; min-width: 6ch; }
