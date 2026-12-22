@@ -1,6 +1,6 @@
 # Putting this portfolio on GitHub with your Hostinger domain
 
-Replace `YOURDOMAIN.com` with your real domain and `YOURUSER` with your GitHub username.
+Replace `uxadil.com` with your real domain and `abduladil10` with your GitHub username.
 
 ## Part 1: Publish the folder to GitHub (GitHub Desktop, already installed)
 
@@ -12,7 +12,7 @@ Replace `YOURDOMAIN.com` with your real domain and `YOURUSER` with your GitHub u
 
 1. On github.com open the repo, then **Settings > Pages**.
 2. Under **Build and deployment**, set Source to **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-3. Wait about 2 minutes. The site appears at `https://YOURUSER.github.io/adil-portfolio/`.
+3. Wait about 2 minutes. The site appears at `https://abduladil10.github.io/adil-portfolio/`.
    Note: that address is a sub-folder, so the site only renders correctly on your custom domain (Part 3), not on this address.
 
 ## Part 3: Point your Hostinger domain at GitHub
@@ -25,11 +25,11 @@ In Hostinger: **Domains > your domain > DNS / Nameservers > DNS records**. Delet
 | A | @ | 185.199.109.153 |
 | A | @ | 185.199.110.153 |
 | A | @ | 185.199.111.153 |
-| CNAME | www | YOURUSER.github.io |
+| CNAME | www | abduladil10.github.io |
 
 If Hostinger has its website builder or parking page connected, disconnect it first.
 
-Then in GitHub **Settings > Pages > Custom domain**, type `YOURDOMAIN.com` and **Save**. When the DNS check turns green (minutes to a few hours), tick **Enforce HTTPS**.
+Then in GitHub **Settings > Pages > Custom domain**, type `uxadil.com` and **Save**. When the DNS check turns green (minutes to a few hours), tick **Enforce HTTPS**.
 
 ## Part 4: Updating the site later
 

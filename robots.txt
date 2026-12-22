@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abduladiltp.framer.website/sitemap.xml
+Sitemap: https://uxadil.com/sitemap.xml
