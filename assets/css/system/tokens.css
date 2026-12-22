@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Design tokens
+   One place for colour, type, space, radius and shadow. Components only use
+   these variables, never raw values, so a change here changes every page.
+   ========================================================================== */
+
+@font-face { font-family: "Urbanist"; src: url("../../fonts/cs/urbanist.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../../fonts/cs/inter.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../fonts/cs/jetbrains-mono.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("../../fonts/cs/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* Specimen fonts: only used where the case study shows the product's own type */
+@font-face { font-family: "Lora"; src: url("../../fonts/cs/lora.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../../fonts/cs/dm-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../../fonts/cs/poppins-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* ---- colour: brand ---- */
+  --navy: #001f3f;
+  --navy-2: #0a2a4d;
+  --navy-3: #123a63;
+  --steel: #4682b4;
+  --blue: #2e6da4;       /* eyebrows, links, accents on light */
+  --sky: #87ceeb;        /* accents on navy */
+  --baby: #b0e0e6;
+  --sun: #ffb703;
+  --sea: #8fcd6c;
+  --success: #158444;
+  --danger: #b42318;
+  --warning: #8a6100;
+
+  /* ---- colour: neutrals and surfaces ---- */
+  --ink: #192434;
+  --muted: #636669;
+  --faint: #8e8c87;
+  --line: #e2e6ef;
+  --paper: #ffffff;
+  --tint: #f5f6fa;
+  --tint-blue: #e3f2f6;
+  --tint-green: #e8f5e1;
+  --tint-yellow: #fff4d6;
+  --on-navy: #ffffff;
+  --on-navy-muted: #b9c4d0;
+  --on-navy-soft: #ebf4ff;
+  --on-navy-line: #123a63;
+
+  /* ---- type families ---- */
+  --font-display: "Urbanist", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+
+  /* ---- type scale: fluid between a 390px phone and a 1400px desktop ---- */
+  --text-display: clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem);    /* 40 → 84 */
+  --text-h1: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);          /* 32 → 56 */
+  --text-h2: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);           /* 24 → 32 */
+  --text-h3: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);       /* 20 → 26 */
+  --text-h4: 1.125rem;                                       /* 18 */
+  --text-lead: clamp(1.125rem, .95rem + .75vw, 1.5rem);     /* 18 → 24 */
+  --text-body: clamp(1rem, .95rem + .2vw, 1.125rem);        /* 16 → 18 */
+  --text-small: .9375rem;                                    /* 15 */
+  --text-label: .8125rem;                                    /* 13, mono caps */
+  --text-numeral: clamp(7rem, 4rem + 11vw, 16.25rem);       /* chapter numbers */
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -.03em;
+  --tracking-heading: -.02em;
+  --tracking-label: .12em;
+
+  /* ---- spacing scale (4px base) ---- */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4rem, 2.6rem + 5.4vw, 7.5rem);         /* section padding, 64 → 120 */
+  --gutter: clamp(1.25rem, .5rem + 3.2vw, 3.5rem);          /* page side padding, 20 → 56 */
+  --container: 76.5rem;                                      /* 1224px */
+
+  /* ---- shape ---- */
+  --radius-sm: .5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  /* ---- depth ---- */
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, .08);
+  --shadow-soft: 0 10px 36px rgba(0, 31, 64, .08);
+  --shadow-thumb: 0 7px 24px rgba(26, 26, 26, .07);
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --fade: .7s var(--ease);
+}

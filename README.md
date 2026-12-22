@@ -10,3 +10,10 @@ Hand-coded static site for uxadil.com (GitHub Pages). No build step.
 - Case study pages (`works/*.html`) are not rebuilt yet, so the four Work cards link to pages that do not exist.
 
 Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000 (the hero animation needs a server, not a file:// URL).
+
+## Case studies
+
+- `works/carbonminus.html` is the first case study, built from the "CarbonMinus · Case study v2 · Flagship" frames in the Figma file `Portfolio Case studies`.
+- Styles are layered, in this order: `assets/css/system/tokens.css` (colour, type scale, spacing, radius, shadow), `base.css` (reset and type classes), `layout.css` (container, section, grid, split), `components.css` (card, chip, figure, device, browser, header and footer), then `assets/css/case-study.css` for the section patterns. A new case study reuses all of them and only adds its own content.
+- `assets/js/case-study.js` handles the reading progress bar, one fade per section and the before and after slider.
+- Images live in `assets/img/<project>/`. Every screen, device layer and illustration is its own file. Device mockups are three layers (shadow, bezel, screen), so a screen can be swapped.

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Layout primitives
+   .container   page-width wrapper
+   .section     a full-width band with vertical rhythm and a tone
+   .stack       vertical flow with one gap
+   .grid        auto-fitting column grid, set the minimum column width with --min
+   .split       two-column layout that stacks on small screens
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* ---- sections ------------------------------------------------------------ */
+
+.section {
+  --section-bg: var(--tint);
+  --section-ink: var(--ink);
+  --section-muted: var(--muted);
+  --section-eyebrow: var(--blue);
+  padding-block: var(--section-y);
+  background: var(--section-bg);
+  color: var(--section-ink);
+}
+.section--white { --section-bg: var(--paper); }
+.section--navy {
+  --section-bg: var(--navy);
+  --section-ink: var(--on-navy);
+  --section-muted: var(--on-navy-muted);
+  --section-eyebrow: var(--sky);
+}
+.section .eyebrow { color: var(--section-eyebrow); }
+.section .lead { color: var(--section-muted); }
+
+/* Heading block that opens most sections: eyebrow, title, optional lead */
+.section-head { display: grid; gap: var(--space-4); margin-block-end: clamp(var(--space-6), 2rem + 3vw, var(--space-8)); }
+.section-head .lead { margin-block-start: var(--space-1); }
+
+/* ---- flow ---------------------------------------------------------------- */
+
+.stack { display: flex; flex-direction: column; gap: var(--gap, var(--space-4)); }
+.stack--sm { --gap: var(--space-2); }
+.stack--lg { --gap: var(--space-6); }
+
+.cluster { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-3)); align-items: center; }
+
+/* ---- grids --------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: var(--gap, var(--space-5));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr));
+}
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.split {
+  display: grid;
+  gap: var(--gap, var(--space-6));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+@media (max-width: 64rem) {
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .grid--2, .grid--3, .grid--4, .split { grid-template-columns: minmax(0, 1fr); }
+}
