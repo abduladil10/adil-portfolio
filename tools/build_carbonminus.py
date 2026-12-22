@@ -20,7 +20,7 @@ out = []
 
 # 01 hero
 out.append(sec(wrap(f'''<div class="hero__grid"><p class="brand" aria-label="CarbonMinus">CARBONMINUS</p>
-<div><h1 class="hero__title"><span class="hl">CarbonMinus:</span> making industrial energy and carbon data easy to act on</h1>
+<div><p class="eyebrow" data-ticker="Client project|Designed during my time at Pangolin Marketing|UX research, product UI, design system, website" style="margin-bottom:16px">Client project</p><h1 class="hero__title"><span class="hl">CarbonMinus:</span> making industrial energy and carbon data easy to act on</h1>
 <p class="lead">How we redesigned a dense energy analytics product, and the brand around it, for four very different users: the CEO, the sustainability officer, the factory manager and the utility manager.</p></div>
 <figure class="fig">{img('hero.jpg', 'A tablet showing the CarbonMinus overview dashboard with emissions cards, a plant map and energy indexing', 1352, 820)}</figure></div>'''), 'hero', 'overview', 'Overview'))
 

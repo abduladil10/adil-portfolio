@@ -1,9 +1,8 @@
-@font-face{font-family:'Caveat';font-weight:400 700;font-style:normal;font-display:swap;src:url(../fonts/Caveat-700.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/Inter-400.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/Inter-600.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/Inter-500.woff2) format('woff2')}
-@font-face{font-family:'Urbanist';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/Urbanist-500.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/JetBrainsMono-500.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/JetBrainsMono-800.woff2) format('woff2')}
-@font-face{font-family:'Urbanist';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/Urbanist-600.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/JetBrainsMono-400.woff2) format('woff2')}
+/* Type system: the open-licence match for Watershed's sans (Messina Sans), mono (Geist Mono, the same font)
+   and serif (Mackinac Pro). Messina Sans and Mackinac Pro are commercial fonts. To use them, buy the licence,
+   add the files to assets/fonts and point --font-sans / --font-serif at them in case-study.css. */
+@font-face { font-family: 'Geist'; font-weight: 100 900; font-style: normal; font-display: swap; src: url(../fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-weight: 100 900; font-style: normal; font-display: swap; src: url(../fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 300 600; font-style: normal; font-display: swap; src: url(../fonts/Fraunces.woff2) format('woff2'); }
+/* hand-drawn annotations only, not part of the type system */
+@font-face { font-family: 'Caveat'; font-weight: 400 700; font-style: normal; font-display: swap; src: url(../fonts/Caveat-700.woff2) format('woff2'); }

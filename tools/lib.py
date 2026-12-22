@@ -37,12 +37,13 @@ def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email=
 <meta property="og:url" content="https://uxadil.com/works/{slug}">
 <meta property="og:image" content="https://uxadil.com{next_card['og'] if next_card and 'og' in next_card else '/assets/img/' + slug + '/hero.jpg'}">
 <link rel="icon" href="/framerusercontent.com/images/kb9XhQdwSGZiRR4BvyAeka90.png">
-<link rel="preload" href="/assets/fonts/Urbanist-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/case-study.css">
 {"".join(f'<link rel="stylesheet" href="{c}">' for c in css)}
 <style>:root{{{accent_vars}}}</style>
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/css/motion.css">
 </head>
 <body{' class="'+body_class+'"' if body_class else ''}>
 <header class="topbar{' topbar--dark' if dark_top else ''}">
@@ -55,12 +56,7 @@ def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email=
 </main>
 {nxt}
 <footer class="foot"><span>&copy; 2026 Abdul Adil</span><a href="https://www.linkedin.com/in/abduladiltp">LinkedIn</a><a href="mailto:{email}">{email}</a></footer>
-<script>
-(function(){{var s=[].slice.call(document.querySelectorAll('.sec'));
-if(!('IntersectionObserver' in window)){{s.forEach(function(e){{e.classList.add('in')}});return}}
-var o=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');o.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -8% 0px'}});
-s.forEach(function(e){{o.observe(e)}});}})();
-</script>
+<script src="/assets/js/motion.js" defer></script>
 </body>
 </html>
 '''

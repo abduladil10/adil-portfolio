@@ -19,7 +19,8 @@ def img(name, alt='', w=600, h=900, cls='', lazy=True):
 out = []
 
 # V01 hero
-out.append(sec(wrap(f'''<h1 class="hero__title">EV charging for <span class="hl">shared apartment bays</span></h1>
+out.append(sec(wrap(f'''<p class="eyebrow" data-ticker="Self-initiated concept, 2026|Product design for iOS|Research to UI">Self-initiated concept, 2026</p>
+<h1 class="hero__title">EV charging for <span class="hl">shared apartment bays</span></h1>
 <dl class="meta"><div><dt>ROLE</dt><dd>Product designer</dd></div><div><dt>SCOPE</dt><dd>Research to UI</dd></div><div><dt>PLATFORMS</dt><dd>iOS, light and dark</dd></div><div><dt>TYPE</dt><dd class="hl">Self-initiated, 2026</dd></div></dl>
 <figure class="photo">{img('hero.jpg', 'A hand holding a phone showing the VoltNook home screen with 11 of 14 bays free', 1600, 1094, lazy=False)}</figure>'''), 'hero', 'overview', 'Overview'))
 

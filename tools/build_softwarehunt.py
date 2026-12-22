@@ -73,6 +73,7 @@ out = []
 
 # 1 HERO
 out.append(sec(wrap(f'''
+<p class="eyebrow" data-ticker="Client project, live|Designed during my time at Pangolin|Research to dev hand-off">Client project, live</p>
 <h1 class="hero__title">Building <span class="hl">SoftwareHunt</span>: a guided way for Indian SMEs to pick software</h1>
 <dl class="meta"><div><dt>ROLE</dt><dd>UI/UX designer</dd></div><div><dt>SCOPE</dt><dd>Research to Dev Hand-off</dd></div><div><dt>PLATFORMS</dt><dd>Desktop web</dd></div><div><dt>TYPE</dt><dd class="hl">Client project, live</dd></div></dl>
 <p class="credit">Designed during my time at <b>Pangolin</b> · live at softwarehunt.com</p>

@@ -29,7 +29,8 @@ def dev(name, w=22, alt='', cls=''):
 out = []
 
 # B01 hero
-out.append(sec(wrap(f'''<h1 class="hero__title">Building <span class="hl">Medovia</span>: exam prep for doctors who study between shifts</h1>
+out.append(sec(wrap(f'''<p class="eyebrow" data-ticker="Self-initiated concept, 2026|Foldable, phone and web|Research to UI">Self-initiated concept, 2026</p>
+<h1 class="hero__title">Building <span class="hl">Medovia</span>: exam prep for doctors who study between shifts</h1>
 <dl class="meta"><div><dt>ROLE</dt><dd>Product designer</dd></div><div><dt>SCOPE</dt><dd>Research to UI</dd></div><div><dt>PLATFORMS</dt><dd>Foldable, phone, web</dd></div><div><dt>TYPE</dt><dd class="hl">Self-initiated, 2026</dd></div></dl>
 <figure class="photo"><img src="{IMG}hero.jpg" alt="Two hands holding a foldable phone showing a Medovia question about the heart" width="1800" height="1092" fetchpriority="high"></figure>'''), 'hero', 'overview', 'Overview'))
 

@@ -28,7 +28,7 @@
 .sec--grid-light::before { background-image: linear-gradient(to right, rgba(30,30,31,.045) 1px, transparent 1px), linear-gradient(rgba(30,30,31,.045) 1px, transparent 1px); }
 
 /* handwritten notes */
-.hand { font-family: "Caveat", cursive; font-weight: 400; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.05; color: var(--muted); letter-spacing: 0; }
+.hand { font-family: var(--font-hand); font-weight: 400; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.05; color: var(--muted); letter-spacing: 0; }
 .sec--dark .hand, .sec--photo .hand { color: rgba(255,255,255,.75); }
 .hand--acc { color: var(--accent); }
 .hand--ink { color: rgba(30,30,31,.78); }
