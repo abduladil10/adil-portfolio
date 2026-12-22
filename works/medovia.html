@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medovia: exam prep for doctors who study between shifts | Abdul Adil T P</title>
+  <meta name="description" content="A self-initiated case study: Medovia, a learning app for doctors preparing for UAE licensing exams in the gaps between shifts. Research, a question screen that explains every option, a session that saves your place, and a proposed assistant.">
+  <meta name="theme-color" content="#111214">
+  <link rel="canonical" href="https://uxadil.com/works/medovia.html">
+  <link rel="icon" href="../assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Medovia: exam prep for doctors who study between shifts">
+  <meta property="og:description" content="Short sessions that remember, a reason on every option, and a proposed assistant that says when it does not know.">
+  <meta property="og:url" content="https://uxadil.com/works/medovia.html">
+  <meta property="og:image" content="https://uxadil.com/assets/img/medovia/hero-foldable.jpg">
+  <link rel="preload" href="../assets/fonts/cs/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/cs/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/system/tokens.css">
+  <link rel="stylesheet" href="../assets/css/themes/medovia.css">
+  <link rel="stylesheet" href="../assets/css/system/base.css">
+  <link rel="stylesheet" href="../assets/css/system/layout.css">
+  <link rel="stylesheet" href="../assets/css/system/components.css">
+  <link rel="stylesheet" href="../assets/css/case-study-showcase.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="md">
+  <a class="skip-link" href="#main">Skip to the case study</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__back" href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back to work
+      </a>
+      <span class="site-header__title">Case study · Medovia</span>
+    </div>
+    <div class="site-header__progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- 01 · Hero -->
+    <section class="section section--white md-hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 class="display md-hero__title" id="hero-title">Building <span class="gold">Medovia:</span> exam prep for doctors who study between shifts</h1>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product designer</dd></div>
+          <div><dt>Scope</dt><dd>Research to UI</dd></div>
+          <div><dt>Platforms</dt><dd>Foldable, phone, web</dd></div>
+          <div><dt>Type</dt><dd class="gold">Self-initiated, 2026</dd></div>
+        </dl>
+        <figure class="md-hero__photo">
+          <img src="../assets/img/medovia/hero-foldable.jpg" width="1800" height="1091" alt="Two hands holding a foldable phone that shows a Medovia question about the heart, with four answer options">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 · In short -->
+    <section class="section section--paper" id="in-short" aria-labelledby="in-short-title">
+      <div class="container reveal">
+        <h2 class="eyebrow" id="in-short-title">In short</h2>
+        <dl class="brief">
+          <div><dt>Problem</dt><dd>Doctors in the UAE prepare for long, timed licensing exams in the gaps between shifts.</dd></div>
+          <div><dt>What I designed</dt><dd>A learning app that covers the DHA syllabus topic by topic, saves your place, and puts the reason on the option you picked.</dd></div>
+          <div class="is-key"><dt>Key decision</dt><dd>Short sessions that remember, over full mock exams.</dd></div>
+          <div><dt>What I would measure</dt><dd>Questions finished per session, and mistakes revisited within a week.</dd></div>
+          <div><dt>How I checked it</dt><dd>Interviews with three GPs. A five-person prototype test is planned.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 03 · Contents -->
+    <section class="section section--yellow md-contents" aria-labelledby="contents-title">
+      <div class="container reveal">
+        <h2 id="contents-title">In this case study we’ll see:</h2>
+        <nav aria-label="Chapters">
+          <ol>
+            <li><a href="#chapter-1">The question screen</a></li>
+            <li><a href="#chapter-2">Today and Revision</a></li>
+            <li><a href="#chapter-3">Ask without leaving</a><span class="hand hand--left">the newest part,<br>still a proposal</span></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 04 · The exam, in numbers -->
+    <section class="section section--paper-2" id="exam" aria-labelledby="exam-title">
+      <div class="container reveal exam">
+        <div>
+          <p class="eyebrow">The exam</p>
+          <h2 class="title" id="exam-title" style="margin-block-start: 1.25rem">Long, timed and in English</h2>
+          <dl class="exam__numbers">
+            <div><dt>150</dt><dd>MCQs in one DHA GP sitting</dd></div>
+            <div><dt>3 h</dt><dd>including check-in</dd></div>
+            <div><dt>72 s</dt><dd>a question, at most</dd></div>
+          </dl>
+          <p class="source">Sources: DHA CBT Guideline, Unified PQR 2025</p>
+        </div>
+        <div class="exam__reviews">
+          <p class="hand">real reviews,<br>not my guesses</p>
+          <figure class="review">
+            <p class="review__meta">3 stars · App Store</p>
+            <blockquote>“very difficult for us who are working full time and prepare for the exam whenever we get time; during breaks, public transport etc.”</blockquote>
+            <figcaption>Pastest · India · Jan 2026</figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review__meta">1 star · App Store</p>
+            <blockquote>“for wrong options it just says that answer is right”</blockquote>
+            <figcaption>Pastest · India · Jan 2026</figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review__meta">1 star · App Store</p>
+            <blockquote>“If you have to see a patient and minimize the app then attempt to resume your block, it will allow you to keep answering questions BUT WILL CRASH”</blockquote>
+            <figcaption>UWorld · US · Dec 2024</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · About -->
+    <section class="section section--white" id="about" aria-labelledby="about-title">
+      <div class="container reveal about">
+        <div>
+          <p class="eyebrow">About Medovia</p>
+          <h2 class="title" id="about-title">Medovia helps doctors learn the UAE licensing syllabus, <span class="hl">one practice question at a time.</span></h2>
+          <dl class="about__stats">
+            <div><dt>3</dt><dd>licensing authorities</dd></div>
+            <div><dt>12</dt><dd>topic domains in the DHA syllabus</dd></div>
+            <div><dt>EN</dt><dd>English only, like the exam</dd></div>
+          </dl>
+        </div>
+        <figure class="about__device">
+          <img src="../assets/img/medovia/tablet-about.png" width="1000" height="1305" alt="A tablet showing the Medovia question screen: a heart illustration with labels, the question and a listen button, and an answer panel beside it" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 · What the reviews said -->
+    <section class="section section--paper-3" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">What the reviews said</p>
+          <h2 class="title" id="reviews-title">Four complaints kept coming back, across every app</h2>
+          <p class="lead">App Store listings, reviews and vendor sites, 2024 to 2026.</p>
+        </header>
+        <div class="themes">
+          <div class="themes__docs" aria-hidden="true">
+            <i style="--x:2%;--y:4%;--r:-3deg"></i><i style="--x:30%;--y:2%;--r:2deg"></i>
+            <i style="--x:8%;--y:22%;--r:4deg"></i><i style="--x:36%;--y:20%;--r:-4deg"></i>
+            <i style="--x:2%;--y:40%;--r:-2deg"></i><i style="--x:30%;--y:41%;--r:5deg"></i>
+            <i style="--x:8%;--y:59%;--r:3deg"></i><i style="--x:34%;--y:60%;--r:-5deg"></i>
+            <i style="--x:2%;--y:78%;--r:-3deg"></i><i style="--x:32%;--y:80%;--r:3deg"></i>
+            <span class="hand">real reviews,<br>sorted by what hurt</span>
+          </div>
+          <div class="themes__list">
+            <article class="theme">
+              <div><h3>01 · Loses my place</h3><p>An interruption ends the session, and sometimes the progress.</p></div>
+              <blockquote><span class="mono-label">1 star · App Store</span>“If you have to see a patient and minimize the app then attempt to resume your block, it will allow you to keep answering questions BUT WILL CRASH”<small>UWorld · US · Dec 2024</small></blockquote>
+            </article>
+            <article class="theme">
+              <div><h3>02 · No reason for wrong options</h3><p>Apps confirm the right answer and stop there.</p></div>
+              <blockquote><span class="mono-label">1 star · App Store</span>“for wrong options it just says that answer is right”<small>Pastest · India · Jan 2026</small></blockquote>
+            </article>
+            <article class="theme theme--solo">
+              <div><h3>03 · Content I can’t trust</h3><p>Gulf sets often come from recalled questions, with no source or date.</p></div>
+            </article>
+            <article class="theme">
+              <div><h3>04 · Study time in scraps</h3><p>People study in breaks and on public transport, not at a desk.</p></div>
+              <blockquote><span class="mono-label">3 stars · App Store</span>“very difficult for us who are working full time and prepare for the exam whenever we get time; during breaks, public transport etc.”<small>Pastest · India · Jan 2026</small></blockquote>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · What I heard (dark) -->
+    <section class="section section--navy md-heard" id="heard" aria-labelledby="heard-title">
+      <div class="container reveal">
+        <header class="section-head" style="margin-block-end: 1.5rem">
+          <p class="eyebrow">What I heard</p>
+          <h2 class="title" id="heard-title">I asked three doctors. One of my guesses was wrong.</h2>
+          <p class="lead">Three GPs, 20 minutes each: two preparing for DHA, one who passed.</p>
+        </header>
+        <p class="hand">the wrong guess<br>taught me the most</p>
+        <ul class="people">
+          <li class="pill">P1 · GP, preparing, working in India · Oct 2026</li>
+          <li class="pill">P2 · GP, passed DHA, working in Dubai · Oct 2026</li>
+          <li class="pill">P3 · GP, preparing, not working, Saudi Arabia · Oct 2026</li>
+        </ul>
+        <div class="assumptions">
+          <article class="assumption">
+            <p class="mono-label">I assumed</p>
+            <h3>A reason on every option is worth a longer screen.</h3>
+            <p class="verdict"><span class="mono-label">Verdict</span><span class="badge badge--held">Held</span></p>
+            <blockquote>“I think understanding why the remaining options are incorrect is equally important.”<cite>P2 · GP, passed DHA</cite></blockquote>
+          </article>
+          <article class="assumption">
+            <p class="mono-label">I assumed</p>
+            <h3>Losing your place hurts more than lacking a timed mock.</h3>
+            <p class="verdict"><span class="mono-label">Verdict</span><span class="badge badge--partly">Partly</span></p>
+            <blockquote>“Knowing the answer and answering within the given time are two different things.”<cite>P2 · GP, passed DHA</cite></blockquote>
+            <p class="assumption__more">Neither doctor still preparing had a full-length mock routine yet. The doctor who passed started mocks once the syllabus was covered.</p>
+          </article>
+          <article class="assumption">
+            <p class="mono-label">I assumed</p>
+            <h3>Listening helps with long English cases.</h3>
+            <p class="verdict"><span class="mono-label">Verdict</span><span class="badge badge--wrong">Wrong</span></p>
+            <blockquote>“The challenge wasn’t really the language. It was identifying the important information in the case.”<cite>P2 · GP, passed DHA</cite></blockquote>
+            <p class="assumption__more">None of the three used audio regularly. Two saw it as an extra, for travel or revision.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Three more things -->
+    <section class="section section--paper md-more" id="more-heard" aria-labelledby="more-heard-title">
+      <div class="container reveal">
+        <h2 class="eyebrow" id="more-heard-title" style="margin-block-end: clamp(2rem, 1rem + 4vw, 4.5rem)">Three more things I heard</h2>
+        <div class="quotes">
+          <article class="quote-card">
+            <h3>Mistakes fade</h3>
+            <p>“I solve a lot of questions, but after a few days, I forget some of them.”</p>
+            <cite>P1 · GP, preparing, working in India</cite>
+          </article>
+          <article class="quote-card">
+            <h3>Too many sources</h3>
+            <p>“Sometimes I have too many resources and don’t know which topic to focus on next.”</p>
+            <cite>P3 · GP, preparing, not working, Saudi Arabia</cite>
+          </article>
+          <article class="quote-card">
+            <h3>AI, but checked</h3>
+            <p>All three use ChatGPT to explain concepts, and all three cross-check it.</p>
+            <p>“Sometimes AI gives an answer confidently even when the information needs checking.”</p>
+            <cite>P2 · GP, passed DHA, working in Dubai</cite>
+          </article>
+        </div>
+        <p class="hand">every one of these<br>is a screen in chapter 2 or 3</p>
+      </div>
+    </section>
+
+    <!-- 09 · Between shifts -->
+    <section class="section section--paper-3" id="between-shifts" aria-labelledby="between-title">
+      <div class="container reveal">
+        <h2 class="title" id="between-title" style="max-inline-size: 15em">The study time is real. It just comes in pieces.</h2>
+        <div class="between">
+          <div>
+            <div class="persona">
+              <div class="persona__photo"><img src="../assets/img/medovia/doctor.png" width="800" height="724" alt="A doctor in a white coat with a stethoscope, talking on a phone" loading="lazy"></div>
+              <ul class="persona__chips">
+                <li class="chip-card"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></i><span><small>Preparing for</small>DHA GP licensing</span></li>
+                <li class="chip-card"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small>Studies</small>On a phone, after shifts and on weekends</span></li>
+                <li class="chip-card"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></i><span><small>Biggest worry</small>Forgetting the questions she got wrong</span></li>
+              </ul>
+              <p class="persona__name"><small>Who it is for</small><b>Ananya</b><span>GP · a composite of the interviews</span></p>
+            </div>
+          </div>
+          <div>
+            <div class="day">
+              <div class="track">
+                <p class="mono-label">Weekday</p>
+                <div class="track__bar" aria-hidden="true">
+                  <span class="study" style="--a:12%;--b:22%"></span><span class="study" style="--a:43%;--b:48%"></span><span class="study" style="--a:74%;--b:96%"></span>
+                  <span class="stop" style="--at:49%"></span>
+                  <span class="track__dot" style="--at:12%"></span><span class="track__dot" style="--at:43%"></span><span class="track__dot" style="--at:74%"></span>
+                </div>
+                <ul class="track__marks">
+                  <li><b>Lunch break</b><span>A few questions, place saved</span></li>
+                  <li><b>Unexpected duty</b><span>Stops mid-case, nothing lost</span></li>
+                  <li><b>Evening, after the hospital</b><span>30 to 40 minutes, back on the same question</span></li>
+                </ul>
+              </div>
+              <div class="track track--weekend">
+                <p class="mono-label">Weekend</p>
+                <div class="track__bar" aria-hidden="true"><span class="study" style="--a:6%;--b:72%"></span><span class="track__dot" style="--at:6%"></span></div>
+                <ul class="track__marks"><li><b>Weekend</b><span>Revision that is due, then a longer set</span></li></ul>
+              </div>
+              <p class="legend"><span>Shift</span><span class="study">Study window</span><span class="away">Pulled away</span></p>
+            </div>
+            <p class="between__note"><span class="hand hand--left">windows the doctors<br>actually described</span></p>
+            <div class="counter">
+              <h3>Not everyone studies in scraps</h3>
+              <p>P3 isn’t working and studies 3 to 4 hours at home, yet still finds it hard to know what to study next.</p>
+              <p>More time didn’t mean more structure, so Today picks the next step for you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Objective -->
+    <section class="section photo-section" id="objective" aria-labelledby="objective-title">
+      <div class="photo-section__bg" aria-hidden="true"><img src="../assets/img/medovia/bg-objective.jpg" width="1800" height="1012" alt="" loading="lazy"></div>
+      <div class="container reveal">
+        <div class="objective-block">
+          <p class="eyebrow">Objective</p>
+          <h2 id="objective-title">Help a working doctor finish one question properly, in whatever time they have</h2>
+          <p class="eyebrow">What I would measure</p>
+          <h3>Questions finished per session, and mistakes revisited within a week</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Why another prep app -->
+    <section class="section section--paper-3" id="why-another" aria-labelledby="why-title">
+      <div class="container reveal compare-wrap">
+        <header class="section-head">
+          <p class="eyebrow">Why another prep app?</p>
+          <h2 class="title" id="why-title">Each piece exists somewhere. The combination doesn’t, in this review.</h2>
+        </header>
+        <figure class="postcard"><img src="../assets/img/medovia/heart-postcard.jpg" width="900" height="506" alt="An anatomical illustration of the heart" loading="lazy"><figcaption>every picture explains</figcaption></figure>
+        <div class="compare">
+          <table>
+            <caption class="visually-hidden">What global question banks, Gulf prep apps and Medovia each do, across five needs.</caption>
+            <thead><tr><th scope="col"><span class="visually-hidden">Need</span></th><th scope="col">Global qbanks</th><th scope="col">Gulf prep</th><th scope="col">Medovia</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Follows the UAE syllabus</th><td data-label="Global qbanks">No</td><td data-label="Gulf prep">Yes</td><td data-label="Medovia">Yes, topic by topic</td></tr>
+              <tr><th scope="row">Where the content comes from</th><td data-label="Global qbanks">Expert-written, not UAE-specific</td><td data-label="Gulf prep">Often recalled exam questions</td><td data-label="Medovia">Original, sourced and dated</td></tr>
+              <tr><th scope="row">A reason for every option</th><td data-label="Global qbanks">Yes</td><td data-label="Gulf prep">Some</td><td data-label="Medovia">Yes</td></tr>
+              <tr><th scope="row">Questions read aloud</th><td data-label="Global qbanks">Library only</td><td data-label="Gulf prep">No</td><td data-label="Medovia">Yes</td></tr>
+              <tr><th scope="row">Keeps your place</th><td data-label="Global qbanks">Reviews say no</td><td data-label="Gulf prep">PDFs</td><td data-label="Medovia">Yes, offline too</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">From App Store listings, reviews and vendor sites, 2024 to 2026. UWorld and AMBOSS as global; Neelim, Medical MCQ 4 All and recall sets as Gulf.</p>
+        <figure class="interview">
+          <p class="mono-label">Interview · P3</p>
+          <blockquote><p>“I would feel more comfortable using a platform that explains its content sources and clearly mentions that the questions are for practice rather than claiming they are actual exam questions.”</p></blockquote>
+          <cite>P3 · GP, preparing, not working, Saudi Arabia · Oct 2026</cite>
+        </figure>
+        <p class="hand hand--right">a doctor asked for<br>the positioning rule</p>
+      </div>
+    </section>
+
+    <!-- 12 · Challenges -->
+    <section class="section photo-section" id="challenges" aria-labelledby="challenges-title">
+      <div class="photo-section__bg" aria-hidden="true"><img src="../assets/img/medovia/bg-challenges.jpg" width="1800" height="1200" alt="" loading="lazy"></div>
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Challenges</p>
+          <h2 class="title" id="challenges-title">Three things that made this harder than it looks</h2>
+        </header>
+        <div class="problems">
+          <article class="problem">
+            <h3>Problem 01</h3><p>Long cases hide what the question is really asking</p>
+            <h4>So I</h4><p>Kept listening as an extra, at a speed you control, for travel and revision</p>
+          </article>
+          <article class="problem">
+            <h3>Problem 02</h3><p>Apps skip why the other options are wrong</p>
+            <h4>So I</h4><p>Gave every option one short line, after the concept</p>
+          </article>
+          <article class="problem">
+            <h3>Problem 03</h3><p>A patient walks in and the app loses your place</p>
+            <h4>So I</h4><p>Saved every answer on the phone and reopen on the same question</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · Hypothesis (dark) -->
+    <section class="section section--navy md-hyp" id="hypothesis" aria-labelledby="hypothesis-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Feature hypothesis</p>
+          <h2 class="title" id="hypothesis-title">For a doctor with ten minutes, one explained question beats ten bare ones.</h2>
+        </header>
+        <div class="hyp">
+          <div class="hyp__card hyp__card--old">
+            <p>Answer: C.</p>
+            <ul class="tags"><li><span>Recall PDF</span></li><li><span>Answer key only</span></li></ul>
+          </div>
+          <div class="hyp__card hyp__card--new">
+            <p>The RCA feeds the inferior wall, so B is wrong here.</p>
+            <ul class="tags"><li><span>Medovia · every option</span></li></ul>
+          </div>
+        </div>
+        <p class="hand">the reason sits on<br>the option you picked</p>
+      </div>
+    </section>
+
+    <!-- 14 · Product strategy -->
+    <section class="section section--white" id="strategy" aria-labelledby="strategy-title">
+      <div class="container reveal">
+        <div class="strategy">
+          <div>
+            <p class="eyebrow">Product strategy</p>
+            <h2 class="title" id="strategy-title">A full mock exam, or short sessions that remember?</h2>
+            <p class="lead">Losing your place is the loudest complaint about the leading apps.</p>
+            <p class="decision-note" style="margin-block-start: clamp(2rem, 1rem + 4vw, 5rem)"><b>Decision:</b> I chose approach 2, short sessions that save your place.</p>
+          </div>
+          <div class="phones2">
+            <figure class="wphone">
+              <div class="wphone__screen" aria-hidden="true"><i>9:41</i><b class="tall">150 questions</b><b>Timer 3:00:00</b><b class="tall">Question 1 of 150</b></div>
+              <figcaption class="wphone__label">Approach 1</figcaption>
+            </figure>
+            <figure class="wphone">
+              <div class="wphone__screen" aria-hidden="true"><i>9:41</i><b class="on grow">Continue · 3 of 10</b><b>6 due for revision</b><b>Quick review</b><b class="tall">Your progress</b></div>
+              <figcaption class="wphone__label is-chosen">Approach 2</figcaption>
+            </figure>
+          </div>
+        </div>
+        <figure class="strategy__photo">
+          <img src="../assets/img/medovia/tablet-on-desk.jpg" width="1800" height="1350" alt="A tablet propped on a wooden desk showing the Medovia question screen with a heart illustration and an explained answer" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 15 · And the clock? -->
+    <section class="section section--white" id="exam-pace" aria-labelledby="pace-title" style="padding-block-start: 0">
+      <div class="container reveal split-device">
+        <div class="split-device__text">
+          <p class="eyebrow">Exam pace · proposed</p>
+          <h2 class="title" id="pace-title">The clock is there whenever you want it</h2>
+          <p class="lead">Learning stays untimed. Timed sets at 72 seconds a question, and full 150-question mocks, are always one tap away.</p>
+          <p class="hand hand--right">two of three<br>hadn’t started the clock yet</p>
+          <p class="decision-note"><b>Decision:</b> Made timing a choice, never a gate, because the doctors started the clock at different points in their preparation.</p>
+        </div>
+        <div class="wash"><img src="../assets/img/medovia/phone-pace.png" width="900" height="1611" alt="A phone showing the Hypertension topic with a bottom sheet to start a session: timer off or 72 seconds a question, or sit a full mock" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- 16 · Red routes -->
+    <section class="section section--paper-3" id="red-routes" aria-labelledby="routes-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Red routes</p>
+          <h2 class="title" id="routes-title">Two routes that had to work, every single time</h2>
+        </header>
+        <div class="routes">
+          <div>
+            <p class="hand" style="margin-block-end: 1rem; max-inline-size: 12em">if these break,<br>nothing else matters</p>
+            <article class="route">
+              <h3>Route 1 · Study</h3>
+              <ol class="steps"><li>Open</li><li>Continue</li><li>Answer</li><li>Read the why</li></ol>
+              <dl class="ways">
+                <div><dt>Focus</dt><dd>One question at a time, with voice, pictures and the reason on your pick. Best for learning a topic.</dd></div>
+                <div><dt>Quick review</dt><dd>Scroll the whole set and reveal answers when you want. Best for a fast pass before the exam.</dd></div>
+              </dl>
+            </article>
+            <article class="route">
+              <h3>Route 2 · Resume</h3>
+              <ol class="steps"><li>Pulled away</li><li>Come back</li><li>Same question</li><li>Keep going</li></ol>
+            </article>
+            <p class="routes__foot">Every other feature was judged by one test: does it slow these down?</p>
+          </div>
+          <div>
+            <div class="routes__phones">
+              <figure><img src="../assets/img/medovia/phone-focus.png" width="868" height="1380" alt="A phone in Focus mode: one question with a picture, a listen button and answer options" loading="lazy"><figcaption>Focus</figcaption></figure>
+              <figure><img src="../assets/img/medovia/phone-quick-review.png" width="842" height="1380" alt="A phone in Quick review mode: a scrollable list of questions with filters" loading="lazy"><figcaption>Quick review</figcaption></figure>
+            </div>
+            <p class="hand routes__note">near the exam, people asked for<br>fast revision of weak spots</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · Structure (dark) -->
+    <section class="section section--navy" id="structure" aria-labelledby="structure-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Structure</p>
+          <h2 class="title" id="structure-title">Three tabs, one job each, and the question above them</h2>
+        </header>
+        <div class="structure">
+          <div class="layer">
+            <div><small>Layer above</small><strong>Question screen</strong></div>
+            <div class="layer__ask"><small>Inside the question</small><b>Ask</b><em>Proposed</em></div>
+          </div>
+          <div class="structure__tabs">
+            <article class="tab"><h3>Today</h3><p>what is next</p></article>
+            <article class="tab"><h3>Revision</h3><p>what you got wrong</p></article>
+            <article class="tab"><h3>Progress</h3><p>where to look next</p></article>
+            <article class="tab tab--gone"><h3>Chat tab</h3></article>
+            <p class="hand">chat was a tab once,<br>see chapter 3</p>
+          </div>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Kept studying on one screen, so no tab ever pulls you out of a case.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="section chapter-t" id="chapter-1" aria-labelledby="chapter-1-title">
+      <div class="container reveal">
+        <p class="eyebrow">Chapter 1</p>
+        <h2 id="chapter-1-title">Designing the question screen</h2>
+        <figure class="chapter-t__media"><img src="../assets/img/medovia/foldable-question.png" width="1500" height="843" alt="A foldable phone showing a hypertension question: an illustrated arm with a blood pressure cuff on the left and four answer options on the right" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 18 · Question screen, annotated -->
+    <section class="section section--paper-2" id="question-screen" aria-labelledby="question-screen-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="question-screen-title">The question screen, annotated</h2>
+        <div class="annot-phone">
+          <div class="annot-phone__side annot-phone__side--l" style="min-height: 100%">
+            <p class="hand hand--right" style="--y: 26%">the picture stays neutral<br>until you answer</p>
+            <p class="hand hand--right" style="--y: 84%">your pick, with<br>its own reason</p>
+          </div>
+          <div class="annot-phone__phone"><img src="../assets/img/medovia/phone-result.png" width="900" height="1609" alt="A phone showing a wrong answer: the case, the question, a listen-to-why button, the result line and the picked option with its own reason" loading="lazy"></div>
+          <div class="annot-phone__side annot-phone__side--r">
+            <p class="hand hand--left" style="--y: 65%">the why, read in<br>the same voice</p>
+            <p class="hand hand--left" style="--y: 82%">mistakes file<br>themselves</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 · Question screen, decision -->
+    <section class="section section--white" id="question-decision" aria-labelledby="question-decision-title">
+      <div class="container reveal text-device">
+        <div class="text-device__text">
+          <p class="eyebrow">Question screen</p>
+          <h2 class="title" id="question-decision-title">Designed so the reason lands where your eye already is</h2>
+          <p class="lead">Your pick carries its own line. Then the answer. Then every other option, one line each.</p>
+          <p class="decision-note"><b>Decision:</b> Concept first, then one line per option. Reviews punish both missing and crowded explanations.</p>
+        </div>
+        <div class="text-device__phone"><img src="../assets/img/medovia/phone-answer.png" width="900" height="1611" alt="A phone showing the answer with a short concept line, then one line for each option" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- 20 · Three ways to show the why (dark) -->
+    <section class="section section--navy" id="three-ways" aria-labelledby="three-ways-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="three-ways-title">Three ways to show the why</h2>
+        <div class="ways3">
+          <article class="way3">
+            <h3>1. Answer key at the end</h3>
+            <p>Fast, but the why arrives too late to stick.</p>
+            <div class="wcard" aria-hidden="true">
+              <div class="wcard__opt"><b>A</b><i></i></div><div class="wcard__opt"><b>B</b><i></i></div><div class="wcard__opt"><b>C</b><i></i></div><div class="wcard__opt"><b>D</b><i></i></div>
+              <div class="wcard__btn">Answers at the end</div>
+            </div>
+          </article>
+          <article class="way3">
+            <h3>2. A separate explanation screen</h3>
+            <p>Every reason costs a tap and your place.</p>
+            <div class="wcard" aria-hidden="true">
+              <div class="wcard__opt"><b>A</b><i></i></div><div class="wcard__opt wcard__opt--bad"><b>B</b><i></i></div><div class="wcard__opt"><b>C</b><i></i></div><div class="wcard__opt"><b>D</b><i></i></div>
+              <div class="wcard__btn wcard__btn--light">See explanation  →</div>
+            </div>
+          </article>
+          <article class="way3 way3--chosen">
+            <h3>3. The reason on the option</h3>
+            <p>Read the case once. The why sits where you looked.</p>
+            <div class="wcard" aria-hidden="true">
+              <div class="wcard__opt wcard__opt--bad wcard__opt--tall"><b>B</b><i></i></div><div class="wcard__opt wcard__opt--good wcard__opt--tall"><b>C</b><i></i></div><div class="wcard__opt wcard__opt--tall"><b>A</b><i></i></div><div class="wcard__opt wcard__opt--tall"><b>D</b><i></i></div>
+            </div>
+          </article>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Kept the reason on the option you picked, so the eye never leaves the question.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="section chapter-t chapter-t--hand" id="chapter-2" aria-labelledby="chapter-2-title">
+      <div class="container reveal">
+        <p class="eyebrow">Chapter 2</p>
+        <h2 id="chapter-2-title">Designing Today and Revision</h2>
+        <figure class="chapter-t__media"><img src="../assets/img/medovia/hand-today.png" width="697" height="1000" alt="A hand holding a phone that shows the Medovia Today screen" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 21 · Today, annotated -->
+    <section class="section section--paper-2" id="today" aria-labelledby="today-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="today-title">The Today screen, annotated</h2>
+        <div class="annot-phone">
+          <div class="annot-phone__side annot-phone__side--l">
+            <p class="hand hand--right" style="--y: 19%">one goal,<br>not a feed</p>
+            <p class="hand hand--right" style="--y: 67%">mistakes come back,<br>spaced over days</p>
+          </div>
+          <div class="annot-phone__phone"><img src="../assets/img/medovia/phone-today.png" width="900" height="1545" alt="A phone showing the Today screen: a yellow goal card to continue the current question, a quick review button and a card with six questions due for revision" loading="lazy"></div>
+          <div class="annot-phone__side annot-phone__side--r">
+            <p class="hand hand--left" style="--y: 26%">back on the exact<br>question you left</p>
+            <p class="hand hand--left" style="--y: 62%">two minutes?<br>a quick pass instead</p>
+            <p class="hand hand--left" style="--y: 82%">bookmarks never<br>become homework</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 · Resume flow -->
+    <section class="section section--white" id="resume" aria-labelledby="resume-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Red route 2 · flow</p>
+          <h2 class="title" id="resume-title">A patient walks in. The question waits.</h2>
+        </header>
+        <ol class="flow">
+          <li><img src="../assets/img/medovia/phone-resume-1.png" width="827" height="1508" alt="A question with the listen button playing mid-sentence" loading="lazy"><p class="flow__label">1 · Mid-question, listening</p><p class="hand">halfway through<br>the case</p></li>
+          <li><img src="../assets/img/medovia/phone-resume-2.png" width="833" height="1508" alt="A locked phone showing the time, 10:14" loading="lazy"><p class="flow__label">2 · Phone locked, app closed</p><p class="hand">a patient<br>walks in</p></li>
+          <li><img src="../assets/img/medovia/phone-resume-3.png" width="833" height="1508" alt="The question screen offline, with a banner saying answers are saved on the phone" loading="lazy"><p class="flow__label">3 · No signal on the ward</p><p class="hand">the answer is already<br>saved on the phone</p></li>
+          <li><img src="../assets/img/medovia/phone-resume-4.png" width="827" height="1508" alt="The same question reopened, with a banner saying the voice resumes at 0:11" loading="lazy"><p class="flow__label">4 · Continue · question 3 of 10</p><p class="hand">same question, the voice<br>picks up mid-sentence</p></li>
+        </ol>
+        <p class="decision-note"><b>Decision:</b> Saved each answer on the phone the moment it is picked, so a lost signal or a closed app never costs progress.</p>
+      </div>
+    </section>
+
+    <!-- 23 · Confidence check -->
+    <section class="section section--white" id="confidence" aria-labelledby="confidence-title" style="padding-block-start: 0">
+      <div class="container reveal text-device">
+        <div class="text-device__text">
+          <p class="eyebrow">After each set</p>
+          <h2 class="title" id="confidence-title">One tap to say if you were sure</h2>
+          <p class="lead">Right answers you guessed come back, so “learned” means learned.</p>
+          <div class="why-card">
+            <p class="mono-label">Why “guessed” is the default</p>
+            <p>A wrongly “learned” question disappears and is never seen again, while a wrongly “guessed” one just comes back once in Revision. The safe mistake is the cheap one, and it matches the page’s own rule, “a lucky guess is not learning”.</p>
+          </div>
+          <p class="hand hand--right">skipped? it counts<br>as a guess</p>
+          <p class="decision-note"><b>Decision:</b> Asked once per set, not per question, so it never interrupts a case.</p>
+        </div>
+        <div class="text-device__phone"><img src="../assets/img/medovia/phone-confidence.png" width="900" height="1611" alt="A phone showing set results, 8 of 10 correct in 11 minutes 40 seconds, and a prompt asking whether you were sure" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- 24 · Every answer finds its pile -->
+    <section class="section section--white md-piles" id="piles" aria-labelledby="piles-title" style="padding-block-start: 0">
+      <div class="container reveal">
+        <header class="section-head">
+          <h2 class="title" id="piles-title">Every answer finds its pile</h2>
+          <p class="lead">A one-tap check after each set decides where a question goes next.</p>
+        </header>
+        <div class="piles">
+          <div class="pile pile--good"><div class="pile__card"><h3>Correct and sure</h3><p>Counted as learned</p><b>7</b></div><span>Learned</span></div>
+          <div class="pile pile--lucky"><div class="pile__card"><h3>Correct but guessed</h3><p>Comes back in Revision</p><b>1</b></div><span>Lucky guess</span><p class="hand">a lucky guess is not<br>learning, so it comes back</p></div>
+          <div class="pile pile--bad"><div class="pile__card"><h3>Incorrect</h3><p>Added to Revision</p><b>2</b></div><span>Mistake</span></div>
+          <div class="pile pile--saved"><div class="pile__card"><h3>Bookmarked</h3><p>Saved to revisit, not due</p><b>1</b></div><span>Saved</span></div>
+        </div>
+        <figure class="interview">
+          <p class="mono-label">Interview · P1</p>
+          <blockquote><p>“I solve a lot of questions, but after a few days, I forget some of them.”</p></blockquote>
+          <cite>P1 · GP, preparing, working in India · Oct 2026</cite>
+        </figure>
+        <p class="hand hand--left" style="text-align:center; margin-inline:auto">the piles exist<br>for this</p>
+      </div>
+    </section>
+
+    <!-- 25 · Answer states -->
+    <section class="section section--paper-3 md-states" id="design-system" aria-labelledby="states-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Design system</p>
+          <h2 class="title" id="states-title">A small system built around four answer states</h2>
+        </header>
+        <p class="hand">colour helps,<br>words decide</p>
+        <ul class="states">
+          <li class="state state--sure">Correct and sure</li>
+          <li class="state state--guess">Correct but guessed</li>
+          <li class="state state--bad">Incorrect</li>
+          <li class="state state--saved">Saved</li>
+        </ul>
+        <div class="principles">
+          <div><h3>Never colour alone</h3><p>Every state has an icon and a word.</p></div>
+          <div><h3>Readable</h3><p>State text passes WCAG AA contrast.</p></div>
+          <div><h3>Reachable</h3><p>Answers and the voice player are full-size touch targets in the thumb zone.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 26 · Three tabs (dark) -->
+    <section class="section section--navy" id="tabs" aria-labelledby="tabs-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="tabs-title">Three tabs, one job each</h2>
+        <ol class="flow flow--3 flow--tabs">
+          <li><img src="../assets/img/medovia/phone-today-dark.png" X alt="The Today tab" loading="lazy"><p class="flow__label">Today<small>what is next</small></p></li>
+          <li><img src="../assets/img/medovia/phone-revision.png" width="862" height="1560" alt="The Revision tab: six questions due, and lists for incorrect, guessed, bookmarked and flagged" loading="lazy"><p class="flow__label">Revision<small>what you got wrong</small></p></li>
+          <li><img src="../assets/img/medovia/phone-progress.png" width="862" height="1560" alt="The Progress tab: questions answered, accuracy, a weekly chart and topic accuracy" loading="lazy"><p class="flow__label">Progress<small>where to look next</small></p></li>
+        </ol>
+        <p class="decision-note"><b>Decision:</b> Revision keeps mistakes apart from bookmarks, so saved questions never become due.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="section chapter-t chapter-t--photo photo-section" id="chapter-3" aria-labelledby="chapter-3-title">
+      <div class="photo-section__bg" aria-hidden="true"><img src="../assets/img/medovia/bg-chapter-3.jpg" width="1670" height="942" alt="" loading="lazy"></div>
+      <div class="container reveal">
+        <p class="eyebrow">Chapter 3</p>
+        <h2 id="chapter-3-title">Clearing a doubt without leaving the question</h2>
+      </div>
+    </section>
+
+    <!-- 27 · Ask flow -->
+    <section class="section section--white" id="ask-flow" aria-labelledby="ask-flow-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Flow · proposed</p>
+          <h2 class="visually-hidden" id="ask-flow-title">The Ask flow</h2>
+        </header>
+        <ol class="flow">
+          <li><img src="../assets/img/medovia/phone-ask-1.png" width="827" height="1508" alt="A question with an Ask about this question entry below the options" loading="lazy"><p class="hand">stuck on a term?<br>one tap, no leaving</p></li>
+          <li><img src="../assets/img/medovia/phone-ask-2-flow.png" X alt="An Ask sheet over the question, explaining the case in simpler words without hinting the answer" loading="lazy"><p class="hand">explains the case,<br>never hints the answer</p></li>
+          <li><img src="../assets/img/medovia/phone-ask-3.png" X alt="The answer, then the reason on the picked option" loading="lazy"><p class="hand">answer, then the why<br>on your pick</p></li>
+          <li><img src="../assets/img/medovia/phone-ask-4.png" width="827" height="1508" alt="An Ask sheet answering a follow-up about why an option is incorrect, with a source" loading="lazy"><p class="hand">still unsure? ask again,<br>answers cite a source</p><p class="flow__label"><small>“ask follow-up questions until I understand the topic” · P3</small></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 28 · Ask, decision -->
+    <section class="section section--white" id="ask-decision" aria-labelledby="ask-decision-title" style="padding-block-start: 0">
+      <div class="container reveal text-device">
+        <div class="text-device__text">
+          <h2 class="title" id="ask-decision-title">The goal of Ask is to clear a doubt and go back, mostly</h2>
+          <p class="lead">It knows the question you are on, explains terms before you answer, and never gives away the option.</p>
+          <p class="lead">All three doctors I spoke to already ask ChatGPT, and all three check what it says.</p>
+          <p class="hand hand--right">labelled as a proposal<br>inside the product too</p>
+          <p class="decision-note"><b>Decision:</b> Answers cite their source, because general AI gets about 1 in 5 licensing questions wrong.</p>
+        </div>
+        <div class="text-device__phone"><img src="../assets/img/medovia/phone-ask-2.png" width="900" height="1629" alt="The Ask sheet open over a question, labelled as a proposal" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- 29 · When Ask doesn’t know -->
+    <section class="section section--paper" id="ask-unknown" aria-labelledby="ask-unknown-title">
+      <div class="container reveal text-device">
+        <div class="text-device__text">
+          <p class="eyebrow">Trust · proposed</p>
+          <h2 class="title" id="ask-unknown-title">When there is no source, Ask says so</h2>
+          <p class="lead">A confident wrong answer costs more than “I’m not sure”.</p>
+          <figure class="interview">
+            <p class="mono-label">Interview · P2</p>
+            <blockquote><p>“Sometimes AI gives an answer confidently even when the information needs checking.”</p></blockquote>
+            <cite>P2 · GP, passed DHA, working in Dubai · Oct 2026</cite>
+          </figure>
+          <p class="decision-note"><b>Decision:</b> No source, no answer, because every doctor I spoke to already double-checks what AI tells them.</p>
+        </div>
+        <div class="text-device__phone"><img src="../assets/img/medovia/phone-ask-unknown.png" width="900" height="1611" alt="The Ask sheet saying it has no source for the question and cannot answer" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- 30 · Rejected flow (dark) -->
+    <section class="section section--navy" id="rejected" aria-labelledby="rejected-title">
+      <div class="container reveal split-text">
+        <div class="split-text__main">
+          <p class="eyebrow">Rejected flow</p>
+          <h2 class="title" id="rejected-title">A chat tab was easier to build, and worse to use</h2>
+          <p class="lead">A doubt meant leaving the question, and the case you were reading.</p>
+          <p class="decision-note"><b>Decision:</b> Ask lives inside the question and answers only about that question.</p>
+        </div>
+        <div class="rejected">
+          <figure class="rphone">
+            <div class="rphone__screen" aria-hidden="true">
+              <p class="bubble bubble--me">What is ABPM?</p>
+              <p class="bubble bubble--ai">It is 24-hour blood pressure…</p>
+              <p class="bubble bubble--me">Wait, which question was I on?</p>
+              <p class="rphone__nav"><span>Today</span><span>Library</span><b>Chat</b><span>Progress</span></p>
+            </div>
+            <figcaption>Chat as its own tab</figcaption>
+          </figure>
+          <figure class="rphone">
+            <div class="rphone__screen" aria-hidden="true">
+              <div class="rphone__empty"><strong>Question 1 of 10</strong><span>Your place was not saved</span></div>
+            </div>
+            <figcaption>Back to the question</figcaption>
+          </figure>
+          <p class="hand rejected__note">the place you were in<br>is gone</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 31 · How I’ll test it -->
+    <section class="section section--paper md-test" id="testing" aria-labelledby="testing-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Testing · planned</p>
+          <h2 class="title" id="testing-title">Five people, three tasks, both red routes</h2>
+          <p class="lead">A phone prototype for doctors and final-year students, thinking aloud.</p>
+        </header>
+        <p class="hand">results replace this<br>module, good or bad</p>
+        <div class="tasks">
+          <article class="task"><h3>Task 1</h3><p>Answer a question, then find why your pick was wrong</p><p>Does the reason land where the eye is?</p></article>
+          <article class="task"><h3>Task 2</h3><p>Get interrupted, then continue</p><p>Does red route 2 hold?</p></article>
+          <article class="task"><h3>Task 3</h3><p>Find a question you got right but guessed</p><p>Do the piles make sense?</p></article>
+        </div>
+        <div class="problem-rule"><small>What counts as a problem</small><p>Anything that trips up two or more of the five gets redesigned.</p></div>
+      </div>
+    </section>
+
+    <!-- 32 · Looking back (dark) -->
+    <section class="section section--navy" id="looking-back" aria-labelledby="looking-back-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Looking back</p>
+          <h2 class="title" id="looking-back-title">What I would check first if this shipped</h2>
+        </header>
+        <div class="looking">
+          <article class="look"><h3>What I learned</h3><p>I designed voice for long English cases. The doctors said English wasn’t the problem: finding what the case asks was, and so was the clock. Reviews found the pain. Talking to people showed me which pain was real.</p></article>
+          <article class="look"><h3>What I would measure</h3><p>Questions finished per session</p><p>Mistakes revisited within a week</p><p>Guardrail: sessions left mid-question</p></article>
+          <article class="look"><h3>Risks</h3><p>Keeping every source current takes real editorial time.</p><p>An AI that explains medicine has to be right, or say it does not know.</p><p>Short sessions still have to build exam stamina.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 33 · The End -->
+    <section class="section section--navy the-end photo-section" aria-labelledby="the-end-title">
+      <div class="photo-section__bg" aria-hidden="true"><img src="../assets/img/medovia/bg-end.jpg" width="1000" height="1500" alt="" loading="lazy"></div>
+      <div class="container">
+        <h2 id="the-end-title">The End</h2>
+        <p class="the-end__logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="currentColor"/><path d="M20 10v20M10 20h20" stroke="#111214" stroke-width="4" stroke-linecap="round"/></svg>Medovia</p>
+        <p>Self-initiated concept, not affiliated with DHA, DOH or MOHAP. Practice questions are original and written to the published syllabus; they are not real exam questions. Screens use sample data; people and names are illustrative. Research from interviews with three GPs, public reviews, official exam documents and published studies. A prototype test is planned.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <p class="site-footer__credit">Self-initiated concept. Screens show sample data, and the assistant is a proposal.</p>
+      <a class="site-footer__next" href="../index.html#work">
+        <span class="eyebrow">More work</span>
+        <span class="site-footer__next-title">Back to all case studies</span>
+        <span class="link-arrow" style="color: var(--sky)">See the work</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/case-study.js"></script>
+</body>
+</html>

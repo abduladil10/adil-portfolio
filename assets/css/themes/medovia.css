@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Theme: Medovia
+   Warm paper, one gold, one yellow. Re-points the system tokens so the same
+   layout and component layers render in this palette.
+   ========================================================================== */
+
+:root {
+  --gold: #9a6700;           /* eyebrows and key numbers on paper */
+  --yellow: #ffd43b;         /* the one bright colour: highlights, the "why" */
+  --paper-1: #f8f6f1;
+  --paper-2: #f4f2ee;
+  --paper-3: #f1eee7;
+  --night: #111214;
+
+  --navy: var(--night);
+  --navy-2: #1b1c1f;
+  --navy-3: #26272b;
+  --blue: var(--gold);
+  --sky: var(--yellow);
+  --baby: #ffe98a;
+  --steel: var(--gold);
+  --sun: var(--yellow);
+
+  --ink: #1e1e1f;
+  --muted: #6b6860;          /* darker than the Figma grey so small text passes AA on paper */
+  --faint: #8e8c87;
+  --line: #e7e2d6;
+  --tint: var(--paper-1);
+  --tint-blue: var(--paper-3);
+
+  --on-navy-muted: #a9a69e;
+  --on-navy-soft: #e8e5de;
+  --on-navy-line: rgba(255, 255, 255, .14);
+
+  --good: #1f7a46;
+  --good-tint: #e0f3e6;
+  --warn: #8a6100;
+  --warn-tint: #fff3c9;
+  --bad: #b3261e;
+  --bad-tint: #fbe4e1;
+
+  --shadow-card: 0 10px 32px rgba(40, 32, 10, .08);
+  --shadow-soft: 0 10px 32px rgba(40, 32, 10, .08);
+  --shadow-media: 0 24px 60px rgba(40, 32, 10, .16);
+
+  --text-display: clamp(2.25rem, 1.15rem + 4.1vw, 4.75rem);   /* 36 → 76 */
+  --text-statement: clamp(1.75rem, 1.05rem + 2.5vw, 3.25rem); /* 28 → 52 */
+  --text-chapter: clamp(2.125rem, 1.2rem + 3.6vw, 4rem);      /* 34 → 64 */
+  --text-eyebrow: clamp(.8125rem, .6rem + .6vw, 1.375rem);    /* 13 → 22 */
+  --text-big: clamp(2.75rem, 1.8rem + 3vw, 4rem);             /* numbers */
+  --text-note: clamp(1.25rem, 1.05rem + .7vw, 1.75rem);       /* handwritten notes */
+  --tracking-label: .08em;
+}
+
+body.md { background: var(--paper-1); }
