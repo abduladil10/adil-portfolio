@@ -131,7 +131,7 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .about::before { content: ""; position: absolute; inset: 0 -24px; background: linear-gradient(rgba(249,249,250,0), rgba(249,249,250,.6) 12%, rgba(249,249,250,.6) 88%, rgba(249,249,250,0)); pointer-events: none; }
 .about > * { position: relative; }
 
-.badge { position: relative; width: 520px; height: 940px; }
+.badge { position: relative; z-index: 2; width: 520px; height: 940px; }
 .lanyard { position: absolute; inset: 0; clip-path: inset(0 -200vw -200vh -200vw); pointer-events: none; }
 .lanyard__strap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .lanyard__strap text { font: 500 10px var(--f-mono); letter-spacing: .18em; fill: #fff; }
@@ -168,7 +168,7 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .js .badge { opacity: 0; }
 .js .badge.ready { opacity: 1; }
 
-.about__text { padding-top: 120px; display: flex; flex-direction: column; gap: 36px; align-items: flex-start; min-width: 0; }
+.about__text { position: relative; z-index: 1; padding-top: 120px; display: flex; flex-direction: column; gap: 36px; align-items: flex-start; min-width: 0; }
 .about__copy { display: flex; flex-direction: column; gap: 16px; width: 620px; max-width: 100%; }
 .xp { width: 100%; padding-top: 12px; display: flex; flex-direction: column; gap: 14px; }
 .xp__label { font: 12px/14.4px var(--f-mono); letter-spacing: .96px; color: var(--ink-3); }
@@ -190,8 +190,7 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .pcard { display: block; background: #fff; border-radius: var(--radius); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
 .pcard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,20,26,.08); }
 .pcard__img { height: 355px; overflow: hidden; background: var(--panel); }
-.pcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.pcard:hover .pcard__img img { transform: scale(1.025); }
+.pcard__img img { width: 100%; height: 100%; object-fit: cover; will-change: transform; transform: scale(1.25); }
 .pcard__body { display: flex; flex-direction: column; gap: 8px; padding: 28px 32px 32px; }
 .pcard__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 44px; }
 .pcard h3 { font: 400 24px/32px var(--f-body); color: var(--ink); }

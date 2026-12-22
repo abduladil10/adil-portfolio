@@ -90,6 +90,33 @@
     fades.forEach(function (el) { el.classList.add('in'); });
   }
 
+
+  // ---- Work thumbnails: the picture eases from 1.25x down to 1x as its card scrolls up the screen
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.pcard__img img'));
+  if (thumbs.length) {
+    var state = thumbs.map(function () { return 1.25; });
+    var ticking = false;
+    function targetFor(img) {
+      var top = img.parentElement.getBoundingClientRect().top, vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (top - 0.6 * vh) / (0.5 * vh)));
+      return 1 + 0.25 * p;
+    }
+    function update() {
+      var busy = false;
+      thumbs.forEach(function (img, i) {
+        var t = reduce ? 1 : targetFor(img);
+        state[i] += (t - state[i]) * (reduce ? 1 : 0.14);
+        if (Math.abs(t - state[i]) > 0.001) busy = true; else state[i] = t;
+        img.style.transform = 'scale(' + state[i].toFixed(4) + ')';
+      });
+      if (busy) requestAnimationFrame(update); else ticking = false;
+    }
+    function kick() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    kick();
+  }
+
   // ---- Seamless logo marquee
   var track = document.getElementById('toolsTrack');
   if (track) track.innerHTML += track.innerHTML;

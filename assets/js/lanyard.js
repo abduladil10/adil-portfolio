@@ -152,6 +152,7 @@
   });
 
   card.addEventListener('pointermove', function (e) {
+    if (drag && drag.id === e.pointerId && e.pointerType === 'mouse' && e.buttons === 0) { release(e); return; }
     if (drag && drag.id === e.pointerId) {
       var n = drag.ox + (e.clientX - drag.sx);
       var r = N + drag.oy + (e.clientY - drag.sy);
@@ -188,6 +189,13 @@
   }
   card.addEventListener('pointerup', release);
   card.addEventListener('pointercancel', release);
+  card.addEventListener('lostpointercapture', release);
+  // If the button is let go outside the window (or the tab loses focus), still let the card swing back.
+  function letGo() { if (drag) release({ pointerId: drag.id }); }
+  window.addEventListener('pointerup', letGo);
+  window.addEventListener('blur', letGo);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) letGo(); });
+  document.addEventListener('mouseleave', letGo);
 
   var rz;
   window.addEventListener('resize', function () {
