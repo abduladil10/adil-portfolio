@@ -182,8 +182,7 @@ out.append(sec(wrap(f'''
 # 11 INDEX
 out.append(sec(wrap(f'''
 <h2 class="h1" style="text-align:center;margin-bottom:clamp(1.5rem,4vw,3rem)">In this case study <span class="hl">we’ll see:</span></h2>
-<nav class="toc" aria-label="Chapters"><a href="#ch1"><span>01</span>Find my fit</a><a href="#ch2"><span>02</span>Compare side by side</a><a class="on" href="#ch3"><span>03</span>The admin panel</a><a href="#ch4"><span>04</span>The design system</a></nav>
-<p class="toc__cap" style="padding-left:min(30%, 14rem)">The side buyers never see</p>
+<nav class="toc" aria-label="Chapters"><a href="#ch1"><span>01</span>Find my fit</a><a href="#ch2"><span>02</span>Compare side by side</a><span class="toc__item"><a class="on" href="#ch3"><span>03</span>The admin panel</a><span class="toc__cap">The side buyers never see</span></span><a href="#ch4"><span>04</span>The design system</a></nav>
 <figure class="photo" style="margin-top:clamp(2rem,5vw,4rem)"><img src="{IMG}tablet.jpg" alt="A tablet on a stand showing a SoftwareHunt product page" width="1800" height="1170" loading="lazy"></figure>'''), 'sec--tint sec--grid', 'index'))
 
 # 12 CHAPTER 1
@@ -275,8 +274,8 @@ out.append(sec(wrap(f'''
 labels = ['HOME', 'CATEGORY', 'LIST VIEW', '1:1 COMPARE', 'PRODUCT', 'VENDOR', 'ABOUT', 'BLOG']
 out.append(sec(wrap(f'''
 {head('EVERY PAGE', 'Eight of the desktop pages, <span class="hl">one kit.</span>')}
-<div class="wall" tabindex="0" role="group" aria-label="Eight desktop pages, scroll sideways on small screens"><img src="{IMG}pagewall.png" alt="Eight SoftwareHunt desktop pages shown side by side at small scale" width="1600" height="928" loading="lazy">
-<div class="wall__labels">{''.join(f'<span>{l}</span>' for l in labels)}</div></div>'''), 'sec--tint sec--grid', 'pages'))
+<div class="wall" tabindex="0" role="group" aria-label="Eight desktop pages, scroll sideways on small screens"><div class="wall__in"><img src="{IMG}pagewall.png" alt="Eight SoftwareHunt desktop pages shown side by side at small scale" width="1600" height="928" loading="lazy">
+<div class="wall__labels">{''.join(f'<span style="--x:{x}%">{l}</span>' for l, x in zip(labels, (5.7, 18.3, 31, 43.8, 56.5, 69.2, 81.8, 94.4)))}</div></div></div>'''), 'sec--tint sec--grid', 'pages'))
 
 # THE END
 out.append(sec(wrap(f'''<div class="end">
