@@ -1,26 +1,112 @@
-/* Watershed-style type layer on top of the finalized Framer pages.
-   The design, layout and images are untouched. assets/js/ws-overlay.js tags each text element
-   with its role and a target size; this file turns those tags into font, size and spacing. */
-@font-face { font-family: 'Geist'; font-weight: 100 900; font-style: normal; font-display: swap; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
-@font-face { font-family: 'Geist Mono'; font-weight: 100 900; font-style: normal; font-display: swap; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
-@font-face { font-family: 'Fraunces'; font-weight: 300 600; font-style: normal; font-display: swap; src: url(/assets/fonts/Fraunces.woff2) format('woff2'); }
+/* Watershed type layer on top of the finalized Framer pages.
+   Layout, sizes and images stay exactly as designed. Only the font family, the eyebrow style,
+   the back button and the dotted texture change. No JavaScript is needed for the fonts, so there is no flash. */
 
-[data-ws="sans"] { font-family: "Geist", system-ui, sans-serif !important; }
-[data-ws="serif"] { font-family: "Fraunces", Georgia, serif !important; }
-[data-ws="mono"] { font-family: "Geist Mono", ui-monospace, monospace !important; }
-[data-ws-s] { font-size: var(--wsfs) !important; line-height: var(--wslh) !important; letter-spacing: var(--wsls) !important; }
+/* Geist answers to every family name the Framer pages use. These faces are declared after Framer's own,
+   cover all weights, and so win. Sizes are untouched. */
+/* One face per weight, because a browser prefers an exact weight match over a weight range.
+   size-adjust makes Geist occupy the same width as the font it replaces (measured per weight on a long
+   sample sentence), so lines wrap as in the finalized design. Mono faces already match. */
+@font-face { font-family: 'Inter'; font-weight: 100; font-style: normal; font-display: block; size-adjust: 104.7%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 200; font-style: normal; font-display: block; size-adjust: 104.7%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 300; font-style: normal; font-display: block; size-adjust: 104.5%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 104.2%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 102.8%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 101.5%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 100.3%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 800; font-style: normal; font-display: block; size-adjust: 99.4%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 900; font-style: normal; font-display: block; size-adjust: 98.4%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 100; font-style: normal; font-display: block; size-adjust: 95.3%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 200; font-style: normal; font-display: block; size-adjust: 95.3%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 300; font-style: normal; font-display: block; size-adjust: 95.3%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 95.3%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 95.1%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 94.7%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 94.4%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 800; font-style: normal; font-display: block; size-adjust: 94.4%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 900; font-style: normal; font-display: block; size-adjust: 94.4%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 100; font-style: normal; font-display: block; size-adjust: 94.1%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 200; font-style: normal; font-display: block; size-adjust: 94.1%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 300; font-style: normal; font-display: block; size-adjust: 94.1%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 94.1%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 93.9%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 93.9%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 93.9%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; font-style: normal; font-display: block; size-adjust: 93.9%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 900; font-style: normal; font-display: block; size-adjust: 93.9%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 100; font-style: normal; font-display: block; size-adjust: 95.2%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 200; font-style: normal; font-display: block; size-adjust: 95.2%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 300; font-style: normal; font-display: block; size-adjust: 95.2%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 95.1%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 94.5%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 93.6%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 92.6%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 800; font-style: normal; font-display: block; size-adjust: 91.9%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'Urbanist'; font-weight: 900; font-style: normal; font-display: block; size-adjust: 91.3%; src: url(/assets/fonts/Geist.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 100; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 200; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 300; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 800; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 900; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 100; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 200; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 300; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 800; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 900; font-style: normal; font-display: block; size-adjust: 100.0%; src: url(/assets/fonts/GeistMono.woff2) format('woff2'); }
 
-/* eyebrows: Watershed sets them in sentence case with a small square before the text */
+/* eyebrows: Watershed sets them in sentence case, no tracking, with a small square before the text */
 [data-ws-eb] { text-transform: none !important; letter-spacing: -0.01em !important; font-weight: 500 !important; }
 [data-ws-eb="b"]::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .55em; vertical-align: .02em; background: currentColor; }
 
+/* back button: a real, clearly clickable button instead of grey text */
+[data-ws-back] { display: inline-flex !important; align-items: center; width: auto !important; height: auto !important; padding: 9px 16px 9px 12px !important; border: 1px solid rgba(20, 20, 30, .18) !important; border-radius: 999px !important; background: rgba(255, 255, 255, .92) !important; color: #14141c !important; box-shadow: 0 1px 2px rgba(20, 20, 30, .06); cursor: pointer; transition: background-color .18s, border-color .18s, box-shadow .18s; }
+[data-ws-back] * { color: #14141c !important; opacity: 1 !important; }
+[data-ws-back] svg, [data-ws-back] svg * { stroke: currentColor !important; }
+[data-ws-back]:hover { background: #fff !important; border-color: rgba(20, 20, 30, .45) !important; box-shadow: 0 4px 14px -6px rgba(20, 20, 30, .3); }
+[data-ws-back]:focus-visible { outline: 2px solid #14141c; outline-offset: 3px; }
+.ws-dark-page [data-ws-back], [data-ws-back][data-ws-dark] { background: rgba(255, 255, 255, .08) !important; border-color: rgba(255, 255, 255, .28) !important; color: #fff !important; }
+[data-ws-back][data-ws-dark] * { color: #fff !important; }
+[data-ws-back][data-ws-dark]:hover { background: rgba(255, 255, 255, .16) !important; border-color: rgba(255, 255, 255, .6) !important; }
+
 /* the old 80px grid becomes a dotted field that fades in and out, so it blends with the page */
 [data-ws-grid] {
+  --ws-p1: radial-gradient(ellipse 680px 420px at 100% 0, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%);
+  --ws-p2: radial-gradient(ellipse 600px 380px at 0 100%, #000 0%, rgba(0,0,0,.4) 45%, transparent 100%);
+  --ws-eh: linear-gradient(to right, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+  --ws-ev: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
   background-image: var(--ws-dots), var(--ws-lines) !important;
   background-size: 14px 14px, var(--ws-lines-size) !important;
   background-position: 0 0, var(--ws-lines-pos) !important;
-  -webkit-mask-image: radial-gradient(ellipse 680px 420px at 100% 0, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%), radial-gradient(ellipse 600px 380px at 0 100%, #000 0%, rgba(0,0,0,.4) 45%, transparent 100%) !important;
-  mask-image: radial-gradient(ellipse 680px 420px at 100% 0, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%), radial-gradient(ellipse 600px 380px at 0 100%, #000 0%, rgba(0,0,0,.4) 45%, transparent 100%) !important;
-  -webkit-mask-size: 100% 1300px !important; mask-size: 100% 1300px !important;
-  -webkit-mask-repeat: repeat-y !important; mask-repeat: repeat-y !important;
+  /* two corner patches, intersected with an edge fade so no rectangle edge ever shows */
+  -webkit-mask-image: var(--ws-eh), var(--ws-ev), var(--ws-p1), var(--ws-p2) !important;
+  mask-image: var(--ws-eh), var(--ws-ev), var(--ws-p1), var(--ws-p2) !important;
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 1300px, 100% 1300px !important;
+  mask-size: 100% 100%, 100% 100%, 100% 1300px, 100% 1300px !important;
+  -webkit-mask-repeat: no-repeat, no-repeat, repeat-y, repeat-y !important;
+  mask-repeat: no-repeat, no-repeat, repeat-y, repeat-y !important;
+  -webkit-mask-composite: source-in, source-in, source-over, source-over !important;
+  mask-composite: intersect, intersect, add, add !important;
 }
+
+/* contrast: muted greys are darkened just enough to reach WCAG AA (4.5:1) against their background */
+[data-ws-c] { color: var(--wsc) !important; }
+
+/* touch: links under 40px tall on phones get a 44px hit area without moving anything */
+[data-ws-tap] { position: relative; }
+[data-ws-tap]::after { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
+
+/* never allow sideways panning on phones (Framer art bleeds a few pixels past the edge) */
+html, body { overflow-x: clip; }
+
+/* typography polish: no single-word last lines in headings, calmer rag in paragraphs */
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+[data-ws-bal] { text-wrap: balance !important; }
