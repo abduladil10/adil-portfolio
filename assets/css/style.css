@@ -224,7 +224,7 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .facts .muted { color: var(--ink-3); }
 
-.foot { display: flex; justify-content: space-between; gap: 16px; padding: 49.4px var(--gutter) 24.6px; font: 14px/15px var(--f-mono); color: var(--ink-3); }
+.foot { display: flex; justify-content: center; text-align: center; gap: 16px; padding: 49.4px var(--gutter) 24.6px; font: 14px/15px var(--f-mono); color: var(--ink-3); }
 
 /* ---------- reveal: one opacity fade per section ---------- */
 .js .fade { opacity: 0; transition: opacity .4s cubic-bezier(.44, 0, .56, 1); }
