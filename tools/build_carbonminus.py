@@ -205,6 +205,6 @@ open('/Users/adil/adil-portfolio-site/works/carbonminus.html', 'w').write(page(
     title='CarbonMinus: making industrial energy and carbon data easy to act on | Abdul Adil',
     desc='Case study: redesigning a dense energy analytics product and its brand for four very different users, done during my time at Pangolin Marketing.',
     slug='carbonminus', accent_vars='--accent:#3a6e9e;--accent-soft:#87ceeb', body=''.join(out), nav=nav, dark_top=True,
-    css=['/assets/css/ws-scale.css', '/assets/css/carbonminus.css'], body_class='ws',
+    css=['/assets/css/ws-scale.css', '/assets/css/carbonminus.css'], body_class='ws tex-tint',
     next_card={'href': '/works/softwarehunt', 'img': IMG + 'next-cover.jpg', 'name': 'SoftwareHunt', 'og': '/assets/img/carbonminus/hero.jpg'}))
 print('ok', sum(len(x) for x in out) // 1024, 'KB')

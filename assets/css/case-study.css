@@ -93,15 +93,6 @@ a { color: inherit; }
 .sec { position: relative; padding-block: var(--sec-y); background: var(--paper); isolation: isolate; overflow: clip; }
 .sec--tint { background: var(--paper-2); }
 .sec--lilac { background: #f4eff9; }
-/* faint 80px grid, light sections only, always behind the content */
-.sec--grid::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(23,18,31,.045) 1px, transparent 1px),
-    linear-gradient(rgba(23,18,31,.045) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-}
 .sec--dark {
   color: #fff; background:
     radial-gradient(ellipse 60% 55% at 75% 45%, rgba(86, 4, 126, 0.38), transparent 70%),

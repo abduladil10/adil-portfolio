@@ -8,7 +8,6 @@ body.ws { background: var(--paper); color: var(--ink); }
 body.ws .sec { background: var(--paper); color: var(--ink); }
 body.ws .sec--alt { background: var(--paper-2); }
 body.ws .sec--green { background: var(--green); }
-body.ws .sec--grid::before { background-image: linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px); }
 body.ws .hero { background: var(--paper); }
 body.ws .hero::after { background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,223,129,.12), transparent 70%); }
 body.ws .hl, body.ws .sec--dark .hl { color: var(--accent); }

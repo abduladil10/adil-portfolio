@@ -15,6 +15,26 @@ def hash01(i, salt=0):
 CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
 ARROW = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg>'
 
+ACRO = {'ux': 'UX', 'ui': 'UI', 'roi': 'ROI', 'wcag': 'WCAG', 'i': 'I', 'ev': 'EV', 'cv': 'CV', 'ai': 'AI', 'api': 'API', 'sme': 'SME', 'smes': 'SMEs'}
+NAMES = {'medovia': 'Medovia', 'voltnook': 'VoltNook', 'softwarehunt': 'SoftwareHunt', 'carbonminus': 'CarbonMinus', 'pangolin’s': 'Pangolin’s', 'pangolin': 'Pangolin'}
+
+def sentence_case(t):
+    """Eyebrows are typed in capitals in the builders. Watershed sets them in sentence case."""
+    if not re.search(r'[A-Z]{2}', t):
+        return t
+    out, first = [], True
+    for w in re.split(r'(\s+)', t.lower()):
+        core = re.sub(r'[^\w’]', '', w)
+        if core in ACRO: w = w.replace(core, ACRO[core])
+        elif core in NAMES: w = w.replace(core, NAMES[core])
+        elif first and core: w = w[:1].upper() + w[1:]
+        if core: first = False
+        out.append(w)
+    return ''.join(out)
+
+def fix_eyebrows(body):
+    return re.sub(r'(<[a-z0-9]+ [^>]*class="[^"]*\beyebrow\b[^"]*"[^>]*>)([^<]+)(</)', lambda m: m.group(1) + sentence_case(m.group(2)) + m.group(3), body)
+
 def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email='abduladiltp@outlook.com', next_card=None, css=(), body_class=''):
     nav_html = ''.join(f'<a href="#{i}">{esc(l)}</a>' for i, l in nav)
     nxt = ''
@@ -40,6 +60,7 @@ def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email=
 <link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/case-study.css">
+<link rel="stylesheet" href="/assets/css/texture.css">
 {"".join(f'<link rel="stylesheet" href="{c}">' for c in css)}
 <style>:root{{{accent_vars}}}</style>
 <script>document.documentElement.classList.add('js')</script>
@@ -52,7 +73,7 @@ def page(*, title, desc, slug, accent_vars, body, dark_top=False, nav=(), email=
 <a href="mailto:{email}">{email}</a>
 </header>
 <main>
-{body}
+{fix_eyebrows(body)}
 </main>
 {nxt}
 <footer class="foot"><span>&copy; 2026 Abdul Adil</span><a href="https://www.linkedin.com/in/abduladiltp">LinkedIn</a><a href="mailto:{email}">{email}</a></footer>

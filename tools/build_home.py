@@ -21,6 +21,7 @@ def head(title, desc, canon, extra=''):
 <link rel="preload" href="/assets/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/case-study.css">
 <link rel="stylesheet" href="/assets/css/ws-scale.css">
+<link rel="stylesheet" href="/assets/css/texture.css">
 <link rel="stylesheet" href="/assets/css/home.css">
 <link rel="stylesheet" href="/assets/css/motion.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -64,16 +65,16 @@ body += sec(f'''<div class="about2"><div><p class="eyebrow">About</p><h2 class="
 <p>With AI and emerging technologies opening up new possibilities, I’m curious about how we can use them to build smarter products, simplify complexity, and create lasting impact.</p>
 <div class="passwrap" style="margin-top:48px"><article class="pass" aria-label="Portfolio pass for Abdul Adil T P"><div><div class="pass__top"><span>PORTFOLIO PASS</span><span>ALL ACCESS</span></div><p class="pass__t">PRODUCT DESIGNER</p><div class="pass__top" style="margin-top:6px"><span>NO. 2021</span></div></div>
 <img src="{FI}MdW5JzZrZbxw6Sl4DaNJ0QDYIi8.jpg" alt="Sketch portrait of Abdul Adil T P" width="178" height="197" loading="lazy">
-<dl><div><dt>NAME</dt><dd>Abdul Adil T P</dd></div><div><dt>ROLE</dt><dd>Product Designer</dd></div><div><dt>BASED IN</dt><dd>India</dd></div><div><dt>SINCE</dt><dd>2021</dd></div></dl><small>The holder of this card designs for real people.</small></article><span class="hand">yep, that’s me</span></div></div></div>''', 'sec--white', 'about')
+<dl><div><dt>NAME</dt><dd>Abdul Adil T P</dd></div><div><dt>ROLE</dt><dd>Product Designer</dd></div><div><dt>BASED IN</dt><dd>India</dd></div><div><dt>SINCE</dt><dd>2021</dd></div></dl><small>The holder of this card designs for real people.</small></article><span class="hand">yep, that’s me</span></div></div></div>''', 'sec--white sec--grid', 'about')
 body += sec(f'''<div class="head"><p class="eyebrow">Experience</p></div>
 <ul class="exp">{''.join(f'<li><time>{t}</time><b>{r}</b><span>{c}</span></li>' for t, r, c in exp)}</ul>
 <p style="margin-top:32px"><a class="btn btn--line" href="{CV}">Download CV <i>↓</i></a></p>''', '', 'experience')
 body += sec(f'''<div class="head"><p class="eyebrow">Work</p></div>
-<div class="work">{''.join(f'<a href="/works/{s}"><figure><img src="{FI}{im}" alt="" width="860" height="484" loading="lazy"></figure><div><h3>{t}<i>↗</i></h3><p>{d}</p></div></a>' for s, t, d, im in work)}</div>''', 'sec--white', 'work')
+<div class="work">{''.join(f'<a href="/works/{s}"><figure><img src="{FI}{im}" alt="" width="860" height="484" loading="lazy"></figure><div><h3>{t}<i>↗</i></h3><p>{d}</p></div></a>' for s, t, d, im in work)}</div>''', 'sec--white sec--grid', 'work')
 body += sec(f'''<div class="head"><p class="eyebrow">Tools</p></div><ul class="tools">{''.join(f'<li><img src="{FI}{im}" alt="{n}" width="52" height="52" loading="lazy"></li>' for n, im in tools)}</ul>''', '', 'tools')
 body += sec(f'''<div class="contact"><p class="eyebrow">Contact</p><h2 class="h1" style="margin-top:12px">Let’s create something meaningful together.</h2><p class="lead">Have a project or opportunity in mind? I’d love to hear from you.</p>
 <a class="btn" href="mailto:abduladiltp@outlook.com">Get in touch <i>→</i></a></div>
-<dl class="reach"><div><dt>Email</dt><dd><a href="mailto:abduladiltp@outlook.com">abduladiltp@outlook.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+916282496552">+91 6282 496 552</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abduladiltp">linkedin.com/in/abduladiltp</a></dd></div><div><dt>CV</dt><dd><a href="{CV}">Download CV ↓</a></dd></div></dl>''', 'sec--white', 'contact')
+<dl class="reach"><div><dt>Email</dt><dd><a href="mailto:abduladiltp@outlook.com">abduladiltp@outlook.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+916282496552">+91 6282 496 552</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abduladiltp">linkedin.com/in/abduladiltp</a></dd></div><div><dt>CV</dt><dd><a href="{CV}">Download CV ↓</a></dd></div></dl>''', 'sec--white sec--grid', 'contact')
 body += '</main>\n' + FOOT
 
 open('/Users/adil/adil-portfolio-site/index.html', 'w').write(head('Abdul Adil T P · Product designer', 'Portfolio of Abdul Adil T P, a product designer in India. Case studies on CarbonMinus, SoftwareHunt, Medovia and VoltNook.', 'https://uxadil.com/') + body)
