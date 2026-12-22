@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.Bi-D_2cA.mjs";function t(e,t){return{description:`A curated portfolio of Abdul Adil T P featuring product design, UX, branding, visual design, and creative direction for startups and global organizations.`,favicon:`/framerusercontent.com/assets/GdyEid7QWyyYt4zI8E63RqRbmX4.png`,robots:`max-image-preview:large`,socialImage:`/framerusercontent.com/assets/3I6mELPuUeoyqmYRSnuW1lqzR8.jpg`,title:`Abdul Adil — Portfolio`}}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
+//# sourceMappingURL=siteMetadata.BP9q2cXu.mjs.map
