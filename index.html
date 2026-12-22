@@ -75,8 +75,18 @@
       <div class="badge" id="badge">
         <div class="lanyard" id="lanyard" role="img" aria-label="ID card: Abdul Adil T P, Product Designer, based in Ajman, UAE, since 2021">
           <svg class="lanyard__strap" aria-hidden="true">
+            <defs>
+              <linearGradient id="fadeIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+              <mask id="topFade" maskUnits="userSpaceOnUse" x="-4000" y="-200" width="8000" height="4000">
+                <rect x="-4000" y="-200" width="8000" height="200" fill="#000"/>
+                <rect x="-4000" y="0" width="8000" height="90" fill="url(#fadeIn)"/>
+                <rect x="-4000" y="90" width="8000" height="3800" fill="#fff"/>
+              </mask>
+            </defs>
+            <g mask="url(#topFade)">
             <path id="strapPath" fill="none" stroke="#ef4923" stroke-width="28" stroke-linecap="butt" d="M 260 -24 Q 258 100 256 224"/>
             <text dominant-baseline="central"><textPath href="#strapPath" startOffset="94%" text-anchor="end">ADIL · PRODUCT DESIGNER · ADIL · PRODUCT DESIGNER</textPath></text>
+            </g>
           </svg>
           <div class="pivot" id="pivot">
             <div class="cardwrap">

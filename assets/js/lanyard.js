@@ -72,6 +72,8 @@
     var sign = Math.sign(ix - AX) || 1;
     strap.setAttribute('d', 'M ' + AX + ' -24 Q ' + ((AX + ix) / 2 + slack * 0.35 * sign) + ' ' + ((-24 + iy) / 2 + slack * 0.6) + ' ' + ix + ' ' + iy);
 
+    // the card eases in as it falls past the top edge instead of being cut off
+    pivot.style.opacity = clamp((N + F.x + 560 * M) / 110, 0, 1);
     pivot.style.transform = 'translate(' + (AX + P.x) + 'px,' + (N + F.x) + 'px) rotate(' + R.x + 'deg) scale(' + M + ')';
     card.style.transform = 'translateY(' + LIFT.x + 'px) scale(' + SC.x + ') rotateX(' + TX.x + 'deg) rotateY(' + TY.x + 'deg)';
     note.style.left = (AX + 100 * M) + 'px';
