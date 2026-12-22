@@ -16,10 +16,28 @@
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var h = document.documentElement; h.classList.add('js');
+      var seen = false, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        var t = Number(localStorage.getItem('adil-intro-seen') || 0);
+        if (t && Date.now() - t < 1800000) seen = true;
+        if (sessionStorage.getItem('adil-intro-seen')) seen = true;
+      } catch (e) {}
+      h.classList.add(seen || reduce ? 'intro-done' : 'intro-on');
+      if (!(seen || reduce)) { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); }
+      if (seen || reduce) h.classList.add('go');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
+
+  <!-- Intro: types two words, then slides away. Shown once per visit. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__pill" id="introPill"><span id="introText"></span><i class="intro__caret"></i></div>
+  </div>
 
   <div class="ruler" aria-hidden="true" id="ruler"></div>
   <div class="topfade" aria-hidden="true"></div>
@@ -27,9 +45,9 @@
   <header class="top">
     <a class="me" href="#top" aria-label="Abdul Adil T P, back to top">
       <span class="me__photo"><img src="assets/img/avatar.png" width="48" height="48" alt=""></span>
-      <span>
-        <span class="me__name" style="display:block">Abdul Adil T P</span>
-        <span class="me__mail" style="display:block">abduladiltp@outlook.com</span>
+      <span class="me__text">
+        <span class="me__name">Abdul Adil T P</span>
+        <span class="me__mail">abduladiltp@outlook.com</span>
       </span>
     </a>
     <time class="clock" id="clock" aria-hidden="true">--:--:-- --</time>
@@ -38,52 +56,64 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <h1 class="hero__title" id="hero-title"><span>Product</span><span>Designer</span></h1>
-      <p class="hero__lede">
-        Curious <img src="assets/img/icons/eye.svg" alt="" width="20" height="20"> about problems.
-        Obsessed <img src="assets/img/icons/spark.svg" alt="" width="20" height="20"> with possibilities.
-        Driven by <img class="clover" src="assets/img/icons/clover.svg" alt="" width="19" height="19"> design.
-      </p>
-      <div class="hero__art" id="heroArt" aria-hidden="true"><canvas id="heroCanvas"></canvas></div>
-      <div class="cue" aria-hidden="true"><span>Scroll to explore</span><i></i></div>
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span class="line__in">Product</span></span>
+          <span class="line"><span class="line__in">Designer</span></span>
+        </h1>
+        <p class="hero__lede" id="lede">
+          <span class="w">Curious</span><img class="ic" src="assets/img/icons/eye.svg" alt="" width="24" height="24"><span class="w">about</span><span class="w">problems.</span><span class="w">Obsessed</span><img class="ic" src="assets/img/icons/spark.svg" alt="" width="24" height="24"><span class="w">with</span><span class="w">possibilities.</span><span class="w">Driven</span><span class="w">by</span><img class="ic" src="assets/img/icons/clover.svg" alt="" width="24" height="24"><span class="w">design.</span>
+        </p>
+      </div>
+      <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+      <div class="cue" aria-hidden="true"><span>Scroll to explore</span><i class="cue__dot"><b class="cue__arrow"><svg viewBox="0 0 24 24"><path d="M 20.031 9.531 L 12.531 17.031 C 12.39 17.171 12.199 17.251 12 17.251 C 11.801 17.251 11.61 17.171 11.469 17.031 L 3.969 9.531 C 3.676 9.238 3.676 8.762 3.969 8.469 C 4.262 8.176 4.738 8.176 5.031 8.469 L 12 15.44 L 18.969 8.469 C 19.262 8.176 19.738 8.176 20.031 8.469 C 20.324 8.762 20.324 9.238 20.031 9.531 Z"/></svg></b></i></div>
     </section>
 
     <!-- About -->
-    <section class="about fade" id="about" aria-labelledby="about-title">
-      <div class="badge" aria-hidden="false">
-        <div class="swing">
-          <svg class="lanyard" aria-hidden="true">
-            <path id="lanyardPath" d="M 260 -24 Q 258 100 256 224" fill="none" stroke="#ef4923" stroke-width="28"/>
-            <text dominant-baseline="central"><textPath href="#lanyardPath" startOffset="94%" text-anchor="end">ADIL · PRODUCT DESIGNER · ADIL · PRODUCT DESIGNER</textPath></text>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="badge" id="badge">
+        <div class="lanyard" id="lanyard" role="img" aria-label="ID card: Abdul Adil T P, Product Designer, based in India, since 2021">
+          <svg class="lanyard__strap" aria-hidden="true">
+            <path id="strapPath" fill="none" stroke="#ef4923" stroke-width="28" stroke-linecap="butt" d="M 260 -24 Q 258 100 256 224"/>
+            <text dominant-baseline="central"><textPath href="#strapPath" startOffset="94%" text-anchor="end">ADIL · PRODUCT DESIGNER · ADIL · PRODUCT DESIGNER</textPath></text>
           </svg>
-          <svg class="clasp" viewBox="-20 -84 40 92" aria-hidden="true">
-            <defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#b9bcc6"/><stop offset=".5" stop-color="#f4f5f8"/><stop offset="1" stop-color="#a5a8b4"/></linearGradient></defs>
-            <rect x="-17" y="-84" width="35" height="28" rx="5" fill="url(#metal)" stroke="#9a9dab" stroke-width="1"/>
-            <line x1="-9" y1="-64" x2="13" y2="-64" stroke="#9a9dab" stroke-width="1"/>
-            <rect x="-4" y="-56" width="9" height="14" rx="2" fill="url(#metal)" stroke="#9a9dab"/>
-            <path d="M -10 -42 L 14 -42 L 14 -18 Q 2 -8 -10 -18 Z" fill="none" stroke="#9a9dab" stroke-width="2"/>
-          </svg>
-          <article class="card" aria-label="Portfolio pass">
-            <div class="card__slot"></div>
-            <div class="paper">
-              <div class="paper__head">
-                <div class="paper__title">PRODUCT<br>DESIGNER</div>
-                <div class="paper__no">NO. 2021</div>
+          <div class="pivot" id="pivot">
+            <div class="cardwrap">
+              <div class="card" id="card">
+                <div class="card__slot"></div>
+                <div class="paper">
+                  <div class="paper__head">
+                    <div class="paper__title">PRODUCT
+DESIGNER</div>
+                    <div class="paper__no">NO. 2021</div>
+                  </div>
+                  <div class="paper__rule"><b>PORTFOLIO PASS</b><span>ALL ACCESS</span></div>
+                  <div class="paper__photo"><img src="assets/img/portrait.jpg" width="168" height="188" alt="Sketch portrait of Abdul Adil T P" draggable="false"></div>
+                  <div class="fields">
+                    <div><span>NAME</span><b>Abdul Adil T P</b></div>
+                    <div><span>ROLE</span><b>Product Designer</b></div>
+                    <div><span>BASED IN</span><b>India</b></div>
+                    <div><span>SINCE</span><b>2021</b></div>
+                  </div>
+                  <div class="paper__foot">The holder of this card designs for real people.</div>
+                </div>
+                <div class="card__shine" id="shine"></div>
               </div>
-              <div class="paper__rule"><b>Portfolio pass</b><span>All access</span></div>
-              <div class="paper__photo"><img src="assets/img/portrait.jpg" width="178" height="197" alt="Sketch portrait of Abdul Adil T P"></div>
-              <div class="fields">
-                <p><small>Name</small><b>Abdul Adil T P</b></p>
-                <p><small>Role</small><b>Product Designer</b></p>
-                <p><small>Based in</small><b>India</b></p>
-                <p><small>Since</small><b>2021</b></p>
-              </div>
-              <p class="paper__foot">The holder of this card designs for real people.</p>
             </div>
-          </article>
-          <div class="note" aria-hidden="true">
+            <svg class="clasp" width="40" height="92" viewBox="-20 -84 40 92" aria-hidden="true">
+              <defs>
+                <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A3A4AC"/><stop offset=".35" stop-color="#F4F4F6"/><stop offset=".62" stop-color="#D6D7DD"/><stop offset="1" stop-color="#9C9DA6"/></linearGradient>
+                <clipPath id="metalSlot"><rect x="-20" y="-84" width="40" height="84"/></clipPath>
+              </defs>
+              <path clip-path="url(#metalSlot)" d="M -8 -46 L 8 -46 Q 12 -46 12 -40 L 12 -4 Q 12 9 0 9 Q -12 9 -12 -4 L -12 -40 Q -12 -46 -8 -46 Z" fill="none" stroke="url(#metal)" stroke-width="3.5"/>
+              <rect x="-4" y="-58" width="8" height="14" rx="2" fill="url(#metal)" stroke="#9C9DA6" stroke-width=".75"/>
+              <rect x="-17" y="-82" width="34" height="26" rx="5" fill="url(#metal)" stroke="#9C9DA6" stroke-width="1"/>
+              <line x1="-11" y1="-63" x2="11" y2="-63" stroke="#9C9DA6" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="note" id="note" aria-hidden="true">
             <p>yep, that’s me</p>
-            <svg viewBox="0 0 96 64"><path d="M 80 8 C 60 6 34 14 18 44"/><path d="M 6 34 L 18 46 L 26 30"/></svg>
+            <svg width="96" height="64" viewBox="0 0 96 64" fill="none" stroke="#EF4923" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M90 6C66 4 36 16 14 50"/><path d="M6 36L13 52L29 46"/></svg>
           </div>
         </div>
       </div>
@@ -91,12 +121,14 @@
       <div class="about__text">
         <span class="tag">About</span>
         <h2 class="h2" id="about-title">I’m interested in what technology can do, <span class="soft">but even more in what it can do for people.</span></h2>
-        <p class="copy">As a Designer, I enjoy understanding people’s needs, uncovering meaningful problems, and turning ideas into useful experiences.</p>
-        <p class="copy">With AI and emerging technologies opening up new possibilities, I’m curious about how we can use them to build smarter products, simplify complexity, and create lasting impact.</p>
+        <div class="about__copy">
+          <p class="copy">As a Designer, I enjoy understanding people’s needs, uncovering meaningful problems, and turning ideas into useful experiences.</p>
+          <p class="copy">With AI and emerging technologies opening up new possibilities, I’m curious about how we can use them to build smarter products, simplify complexity, and create lasting impact.</p>
+        </div>
         <p class="h2">Technology is the means. <span class="soft">People are the reason.</span></p>
 
         <div class="xp">
-          <p class="xp__label">Experience</p>
+          <p class="xp__label">EXPERIENCE</p>
           <ul>
             <li><time>2023 – 2026</time><strong>UX Designer</strong><span>Pangolin Marketing</span></li>
             <li><time>2021 – 2023</time><strong>Product Designer</strong><span>Codler Solutions</span></li>
@@ -118,32 +150,28 @@
         <a class="pcard" href="works/carbonminus.html">
           <div class="pcard__img"><img src="assets/img/work/carbonminus.jpg" width="1400" height="722" loading="lazy" alt="CarbonMinus energy dashboard on a tablet"></div>
           <div class="pcard__body">
-            <h3>CarbonMinus</h3>
-            <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span>
+            <div class="pcard__row"><h3>CarbonMinus</h3><span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span></div>
             <p>Industrial energy and carbon data, easy to act on</p>
           </div>
         </a>
         <a class="pcard" href="works/softwarehunt.html">
           <div class="pcard__img"><img src="assets/img/work/softwarehunt.jpg" width="1400" height="737" loading="lazy" alt="SoftwareHunt landing page on a laptop"></div>
           <div class="pcard__body">
-            <h3>SoftwareHunt</h3>
-            <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span>
+            <div class="pcard__row"><h3>SoftwareHunt</h3><span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span></div>
             <p>A guided way for Indian SMEs to pick software</p>
           </div>
         </a>
         <a class="pcard" href="works/medovia.html">
           <div class="pcard__img"><img src="assets/img/work/medovia.jpg" width="1400" height="830" loading="lazy" alt="Medovia exam practice app on a foldable phone"></div>
           <div class="pcard__body">
-            <h3>Medovia</h3>
-            <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span>
+            <div class="pcard__row"><h3>Medovia</h3><span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span></div>
             <p>Exam prep for doctors who study between shifts</p>
           </div>
         </a>
         <a class="pcard" href="works/voltnook.html">
           <div class="pcard__img"><img src="assets/img/work/voltnook.jpg" width="1400" height="937" loading="lazy" alt="VoltNook charging app on a phone"></div>
           <div class="pcard__body">
-            <h3>VoltNook</h3>
-            <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span>
+            <div class="pcard__row"><h3>VoltNook</h3><span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.25 15.25V6.75H8.75"/><path d="M17 7L6.75 17.25"/></svg></span></div>
             <p>Fair EV charging for shared apartment bays</p>
           </div>
         </a>
@@ -190,5 +218,6 @@
 
   <script src="assets/js/vendor/lottie_canvas.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/lanyard.js"></script>
 </body>
 </html>
