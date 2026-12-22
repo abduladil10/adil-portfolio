@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoftwareHunt: a guided way for Indian SMEs to pick software | Abdul Adil T P</title>
+  <meta name="description" content="A case study of SoftwareHunt, a software marketplace for Indian SMEs, designed during my time at Pangolin: buyer research, a four-step finder, side-by-side comparison, an admin panel and a design system.">
+  <meta name="theme-color" content="#12081a">
+  <link rel="canonical" href="https://uxadil.com/works/softwarehunt.html">
+  <link rel="icon" href="../assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SoftwareHunt: a guided way for Indian SMEs to pick software">
+  <meta property="og:description" content="Research, a four-step finder, side-by-side comparison, an admin panel and a design system for a software marketplace.">
+  <meta property="og:url" content="https://uxadil.com/works/softwarehunt.html">
+  <meta property="og:image" content="https://uxadil.com/assets/img/softwarehunt/hero-laptop.jpg">
+  <link rel="preload" href="../assets/fonts/cs/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/cs/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/system/tokens.css">
+  <link rel="stylesheet" href="../assets/css/themes/softwarehunt.css">
+  <link rel="stylesheet" href="../assets/css/system/base.css">
+  <link rel="stylesheet" href="../assets/css/system/layout.css">
+  <link rel="stylesheet" href="../assets/css/system/components.css">
+  <link rel="stylesheet" href="../assets/css/case-study-dataviz.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="sh">
+  <a class="skip-link" href="#main">Skip to the case study</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__back" href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back to work
+      </a>
+      <span class="site-header__title">Case study · SoftwareHunt</span>
+    </div>
+    <div class="site-header__progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- 01 · Hero -->
+    <section class="section sh-hero glow glow--hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 class="display sh-hero__title" id="hero-title">Building <span class="hl">SoftwareHunt:</span> a guided way for Indian SMEs to pick software</h1>
+
+        <dl class="meta">
+          <div><dt>Role</dt><dd>UI/UX designer</dd></div>
+          <div><dt>Scope</dt><dd>Research to UI</dd></div>
+          <div><dt>Platforms</dt><dd>Desktop web</dd></div>
+          <div><dt>Type</dt><dd class="hl">Client project, live</dd></div>
+        </dl>
+        <p class="credit">Designed during my time at Pangolin · live at softwarehunt.com</p>
+
+        <figure class="photo">
+          <img src="../assets/img/softwarehunt/hero-laptop.jpg" width="1800" height="1350" alt="A person using a laptop that shows the SoftwareHunt home page">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 · The client, in numbers -->
+    <section class="section" id="client" aria-labelledby="client-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">The client</p>
+          <h2 class="title" id="client-title">33 years of advice, <span class="hl">stuck</span> in one-to-one calls.</h2>
+        </header>
+
+        <div class="viz-grid">
+          <article class="viz">
+            <h3 class="viz__label">Years of advice</h3>
+            <p class="viz__value">33+</p>
+            <div class="viz__chart">
+              <div class="years" role="img" aria-label="One bar for each year from 1991 to 2026, getting darker each year">
+              <i style="--o:0.18"></i>
+              <i style="--o:0.20"></i>
+              <i style="--o:0.23"></i>
+              <i style="--o:0.25"></i>
+              <i style="--o:0.28"></i>
+              <i style="--o:0.30"></i>
+              <i style="--o:0.32"></i>
+              <i style="--o:0.35"></i>
+              <i style="--o:0.37"></i>
+              <i style="--o:0.40"></i>
+              <i style="--o:0.42"></i>
+              <i style="--o:0.45"></i>
+              <i style="--o:0.47"></i>
+              <i style="--o:0.49"></i>
+              <i style="--o:0.52"></i>
+              <i style="--o:0.54"></i>
+              <i style="--o:0.57"></i>
+              <i style="--o:0.59"></i>
+              <i style="--o:0.61"></i>
+              <i style="--o:0.64"></i>
+              <i style="--o:0.66"></i>
+              <i style="--o:0.69"></i>
+              <i style="--o:0.71"></i>
+              <i style="--o:0.73"></i>
+              <i style="--o:0.76"></i>
+              <i style="--o:0.78"></i>
+              <i style="--o:0.81"></i>
+              <i style="--o:0.83"></i>
+              <i style="--o:0.86"></i>
+              <i style="--o:0.88"></i>
+              <i style="--o:0.90"></i>
+              <i style="--o:0.93"></i>
+              <i style="--o:0.95"></i>
+              <i style="--o:0.98"></i>
+              <i style="--o:1.00"></i>
+              </div>
+              <div class="viz__axis" aria-hidden="true"><span>1991</span><span>2026</span></div>
+            </div>
+            <p class="viz__caption">One cell per year since Software@Work began.</p>
+          </article>
+
+          <article class="viz">
+            <h3 class="viz__label">Businesses served</h3>
+            <p class="viz__value">20,000+</p>
+            <div class="viz__chart">
+              <div class="dots" role="img" aria-label="A grid of 200 dots, each standing for 100 businesses">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              </div>
+            </div>
+            <p class="viz__caption">One dot = 100 businesses.</p>
+          </article>
+
+          <article class="viz">
+            <h3 class="viz__label">Industries covered</h3>
+            <p class="viz__value">14</p>
+            <div class="viz__chart">
+              <svg class="spokes" viewBox="0 0 230 230" role="img" aria-label="A ring of 14 groups of spokes, one group for each industry">
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(0.00 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(5.14 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(10.29 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(15.43 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(20.57 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(25.71 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(30.86 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(36.00 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(41.14 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(46.29 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(51.43 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(56.57 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(61.71 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(66.86 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(72.00 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(77.14 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(82.29 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(87.43 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(92.57 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(97.71 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(102.86 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(108.00 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(113.14 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(118.29 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(123.43 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(128.57 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(133.71 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(138.86 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(144.00 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(149.14 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(154.29 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(159.43 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(164.57 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(169.71 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(174.86 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(180.00 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(185.14 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(190.29 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(195.43 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(200.57 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(205.71 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(210.86 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(216.00 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(221.14 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(226.29 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(231.43 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(236.57 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(241.71 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(246.86 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(252.00 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(257.14 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(262.29 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(267.43 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(272.57 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(277.71 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(282.86 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(288.00 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(293.14 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(298.29 115 115)"/>
+                <line class="s3" x1="115" y1="5" x2="115" y2="63" transform="rotate(303.43 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(308.57 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(313.71 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(318.86 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(324.00 115 115)"/>
+                <line class="s1" x1="115" y1="5" x2="115" y2="63" transform="rotate(329.14 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(334.29 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(339.43 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(344.57 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(349.71 115 115)"/>
+                <line class="s2" x1="115" y1="5" x2="115" y2="63" transform="rotate(354.86 115 115)"/>
+              </svg>
+            </div>
+            <p class="viz__caption">Retail to logistics,<br>one per arc.</p>
+          </article>
+        </div>
+
+        <h3 class="merge-title">How owners say it, <span class="dim">and how a marketplace files it.</span></h3>
+        <div class="merge">
+          <ul class="merge__from">
+            <li>“Late billing causing overdue payments”</li>
+            <li>“Loss in input tax credit”</li>
+            <li>“Manual payment process”</li>
+          </ul>
+          <svg class="merge__lines" viewBox="0 0 360 227" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="merge-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#c29ed4"/><stop offset="1" stop-color="#56047e"/></linearGradient></defs>
+            <path d="M0 23.5C180 23.5 180 113.5 360 113.5"/>
+            <path d="M0 113.5H360"/>
+            <path d="M0 203.5C180 203.5 180 113.5 360 113.5"/>
+          </svg>
+          <div class="merge__to">
+            <p class="merge__target"><span>Filed under</span> Accounting &amp; financial automation</p>
+            <p class="merge__note">Three different problems. One category name.</p>
+          </div>
+        </div>
+
+        <p class="source">Sources: softwarehunt.com and its vendor listings, November 2026. Pain points are copied from the live product.</p>
+      </div>
+    </section>
+
+    <!-- 03 · About -->
+    <section class="section sh-about glow glow--about" id="about" aria-labelledby="about-title">
+      <div class="container reveal">
+        <h2 class="statement" id="about-title">SoftwareHunt matches owners with software, <span class="hl">starting from what is going wrong in their business.</span></h2>
+
+        <ul class="stats">
+          <li class="stat-cell">
+            <p class="stat-cell__value">17</p>
+            <p class="stat-cell__label">platforms in the competitive audit</p>
+            <div class="stat-cell__viz mini-bars" aria-hidden="true">
+                <i style="--o:0.35"></i>
+                <i style="--o:0.39"></i>
+                <i style="--o:0.43"></i>
+                <i style="--o:0.47"></i>
+                <i style="--o:0.51"></i>
+                <i style="--o:0.55"></i>
+                <i style="--o:0.59"></i>
+                <i style="--o:0.63"></i>
+                <i style="--o:0.68"></i>
+                <i style="--o:0.72"></i>
+                <i style="--o:0.76"></i>
+                <i style="--o:0.80"></i>
+                <i style="--o:0.84"></i>
+                <i style="--o:0.88"></i>
+                <i style="--o:0.92"></i>
+                <i style="--o:0.96"></i>
+                <i style="--o:1.00"></i>
+            </div>
+          </li>
+          <li class="stat-cell">
+            <p class="stat-cell__value">4</p>
+            <p class="stat-cell__label">personas from buyer interviews</p>
+            <div class="stat-cell__viz avatars" aria-hidden="true">
+              <span class="avatar avatar--1">FB</span><span class="avatar avatar--2">OO</span><span class="avatar avatar--3">SA</span><span class="avatar avatar--4">AO</span>
+            </div>
+          </li>
+          <li class="stat-cell">
+            <p class="stat-cell__value">4</p>
+            <p class="stat-cell__label">steps from problem to shortlist</p>
+            <div class="stat-cell__viz progress-dots" aria-hidden="true">
+              <i style="--o:.4"></i><i style="--o:.6"></i><i style="--o:.8"></i><i style="--o:1"></i>
+            </div>
+          </li>
+        </ul>
+
+        <figure class="photo">
+          <img src="../assets/img/softwarehunt/about-laptop.jpg" width="1800" height="1199" alt="A laptop on a wooden table showing four software products compared side by side" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 · Objective -->
+    <section class="section section--navy glow glow--left-dark" id="objective" aria-labelledby="objective-title">
+      <div class="container reveal objective">
+        <div>
+          <p class="eyebrow">Objective</p>
+          <h2 id="objective-title">Turn the advisors’ know-how into a flow <span class="hl">an owner can finish alone.</span></h2>
+
+          <h3 class="eyebrow eyebrow--sub">What I would measure</h3>
+          <ul>
+            <li class="measure">
+              <p class="measure__name">Flow completion</p>
+              <p class="measure__desc">Share of visitors who finish all 4 steps</p>
+              <div class="measure__track"><span class="measure__bar" aria-hidden="true"></span><span class="pill">Not public</span></div>
+            </li>
+            <li class="measure">
+              <p class="measure__name">Demo requests</p>
+              <p class="measure__desc">Requests per shortlist shown</p>
+              <div class="measure__track"><span class="measure__bar" aria-hidden="true"></span><span class="pill">Not public</span></div>
+            </li>
+          </ul>
+          <p class="objective__note">The product is live. Its numbers are not public, so none are claimed here.</p>
+        </div>
+        <figure class="photo">
+          <img src="../assets/img/softwarehunt/objective-monitor.jpg" width="1800" height="1350" alt="A desktop monitor on a desk showing the SoftwareHunt site and a photo of its team" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 · Competitive audit -->
+    <section class="section" id="audit" aria-labelledby="audit-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Competitive audit</p>
+          <h2 class="title" id="audit-title">17 platforms audited. <span class="hl">Most sold the top spot.</span></h2>
+          <p class="lead">Static catalogues, paid listings, and filters that assume you already know the category.</p>
+        </header>
+
+        <div class="audit">
+          <table>
+            <caption class="visually-hidden">How four groups of platforms score on five needs. Each need is a meter of six cells, and a full meter means the group does it.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform group</th>
+                <th scope="col">Starts from your problem</th>
+                <th scope="col">A ranking you can trust</th>
+                <th scope="col">Explains why it matches</th>
+                <th scope="col">Works without a call</th>
+                <th scope="col">Made for non-experts</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <th scope="row">Global review sites</th>
+            <td data-label="Starts from your problem"><span class="meter" role="img" aria-label="Starts from your problem: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="A ranking you can trust"><span class="meter" role="img" aria-label="A ranking you can trust: 3 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i></i><i></i><i></i></span></td>
+            <td data-label="Explains why it matches"><span class="meter" role="img" aria-label="Explains why it matches: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Works without a call"><span class="meter" role="img" aria-label="Works without a call: 6 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i style="--o:0.72"></i><i style="--o:0.81"></i><i style="--o:0.90"></i></span></td>
+            <td data-label="Made for non-experts"><span class="meter" role="img" aria-label="Made for non-experts: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td><span class="score">1.5<small>/ 5</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Indian listing sites</th>
+            <td data-label="Starts from your problem"><span class="meter" role="img" aria-label="Starts from your problem: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="A ranking you can trust"><span class="meter" role="img" aria-label="A ranking you can trust: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Explains why it matches"><span class="meter" role="img" aria-label="Explains why it matches: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Works without a call"><span class="meter" role="img" aria-label="Works without a call: 6 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i style="--o:0.72"></i><i style="--o:0.81"></i><i style="--o:0.90"></i></span></td>
+            <td data-label="Made for non-experts"><span class="meter" role="img" aria-label="Made for non-experts: 3 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i></i><i></i><i></i></span></td>
+            <td><span class="score">1.5<small>/ 5</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Human consultants</th>
+            <td data-label="Starts from your problem"><span class="meter" role="img" aria-label="Starts from your problem: 6 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i style="--o:0.72"></i><i style="--o:0.81"></i><i style="--o:0.90"></i></span></td>
+            <td data-label="A ranking you can trust"><span class="meter" role="img" aria-label="A ranking you can trust: 6 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i style="--o:0.72"></i><i style="--o:0.81"></i><i style="--o:0.90"></i></span></td>
+            <td data-label="Explains why it matches"><span class="meter" role="img" aria-label="Explains why it matches: 6 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i style="--o:0.72"></i><i style="--o:0.81"></i><i style="--o:0.90"></i></span></td>
+            <td data-label="Works without a call"><span class="meter" role="img" aria-label="Works without a call: 0 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Made for non-experts"><span class="meter" role="img" aria-label="Made for non-experts: 6 of 6"><i style="--o:0.45"></i><i style="--o:0.54"></i><i style="--o:0.63"></i><i style="--o:0.72"></i><i style="--o:0.81"></i><i style="--o:0.90"></i></span></td>
+            <td><span class="score">4<small>/ 5</small></span></td>
+          </tr>
+          <tr class="is-ours">
+            <th scope="row">SoftwareHunt</th>
+            <td data-label="Starts from your problem"><span class="meter" role="img" aria-label="Starts from your problem: 6 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="A ranking you can trust"><span class="meter" role="img" aria-label="A ranking you can trust: 6 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Explains why it matches"><span class="meter" role="img" aria-label="Explains why it matches: 6 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Works without a call"><span class="meter" role="img" aria-label="Works without a call: 6 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td data-label="Made for non-experts"><span class="meter" role="img" aria-label="Made for non-experts: 6 of 6"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+            <td><span class="score">5<small>/ 5</small></span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source source--gap">Each need is a 6-cell meter: full means the group does it, half means partly. Audit of 17 platforms done with my UX teammate at Pangolin, shown as groups, not brand names.</p>
+      </div>
+    </section>
+
+    <!-- 06 · Hypothesis -->
+    <section class="section section--navy glow glow--centre-dark" id="hypothesis" aria-labelledby="hypothesis-title">
+      <div class="container reveal">
+        <h2 class="statement" id="hypothesis-title">If owners can describe the problem, <span class="hl">the product can name the software.</span></h2>
+
+        <div class="funnel">
+          <div class="funnel__crop" aria-hidden="true">
+            <div class="funnel__scene">
+            <i class="funnel__doc" style="--x:16.34%;--y:51.11%;--w:3.61%;--h:9.88%;--r:-9deg"></i>
+            <i class="funnel__doc" style="--x:9.40%;--y:41.85%;--w:3.01%;--h:8.86%;--r:0deg"></i>
+            <i class="funnel__doc" style="--x:4.25%;--y:75.56%;--w:3.16%;--h:9.03%;--r:2deg"></i>
+            <i class="funnel__doc" style="--x:14.54%;--y:28.70%;--w:3.46%;--h:9.54%;--r:7deg"></i>
+            <i class="funnel__doc" style="--x:22.22%;--y:13.33%;--w:3.01%;--h:8.86%;--r:0deg"></i>
+            <i class="funnel__doc" style="--x:8.50%;--y:59.63%;--w:3.53%;--h:9.71%;--r:-8deg"></i>
+            <i class="funnel__doc" style="--x:18.63%;--y:45.37%;--w:3.53%;--h:9.71%;--r:-8deg"></i>
+            <i class="funnel__doc" style="--x:3.35%;--y:79.07%;--w:3.68%;--h:10.05%;--r:11deg"></i>
+            <i class="funnel__doc" style="--x:5.56%;--y:40.56%;--w:3.68%;--h:10.05%;--r:11deg"></i>
+            <i class="funnel__doc" style="--x:7.68%;--y:39.81%;--w:3.08%;--h:9.03%;--r:1deg"></i>
+            <i class="funnel__doc" style="--x:22.06%;--y:29.26%;--w:3.53%;--h:9.71%;--r:-8deg"></i>
+            <i class="funnel__doc" style="--x:31.94%;--y:42.04%;--w:3.46%;--h:9.54%;--r:-6deg"></i>
+            <i class="funnel__doc" style="--x:18.14%;--y:33.15%;--w:3.53%;--h:9.71%;--r:-8deg"></i>
+            <i class="funnel__doc" style="--x:25.49%;--y:34.81%;--w:3.23%;--h:9.20%;--r:-4deg"></i>
+            <i class="funnel__doc" style="--x:3.84%;--y:79.44%;--w:3.38%;--h:9.54%;--r:-6deg"></i>
+            <i class="funnel__doc" style="--x:28.76%;--y:44.07%;--w:3.38%;--h:9.54%;--r:-6deg"></i>
+            <i class="funnel__doc" style="--x:20.51%;--y:37.78%;--w:3.38%;--h:9.54%;--r:6deg"></i>
+            <i class="funnel__doc" style="--x:21.57%;--y:17.96%;--w:3.46%;--h:9.54%;--r:-7deg"></i>
+            <i class="funnel__doc" style="--x:14.95%;--y:14.44%;--w:3.68%;--h:10.05%;--r:-11deg"></i>
+            <i class="funnel__doc" style="--x:14.62%;--y:60.00%;--w:3.23%;--h:9.20%;--r:4deg"></i>
+            <i class="funnel__doc" style="--x:31.37%;--y:32.59%;--w:3.08%;--h:9.03%;--r:-1deg"></i>
+            <i class="funnel__doc" style="--x:17.16%;--y:40.56%;--w:3.53%;--h:9.71%;--r:8deg"></i>
+            <i class="funnel__doc" style="--x:15.36%;--y:41.67%;--w:3.38%;--h:9.54%;--r:-6deg"></i>
+            <i class="funnel__doc" style="--x:8.50%;--y:65.19%;--w:3.61%;--h:9.88%;--r:-9deg"></i>
+            <i class="funnel__doc" style="--x:10.21%;--y:65.93%;--w:3.53%;--h:9.71%;--r:9deg"></i>
+            <i class="funnel__doc" style="--x:31.86%;--y:78.33%;--w:3.53%;--h:9.71%;--r:9deg"></i>
+            <i class="funnel__doc" style="--x:25.00%;--y:57.04%;--w:3.08%;--h:9.03%;--r:1deg"></i>
+            <i class="funnel__doc" style="--x:2.29%;--y:32.59%;--w:3.23%;--h:9.20%;--r:-3deg"></i>
+            <i class="funnel__doc" style="--x:8.50%;--y:37.41%;--w:3.31%;--h:9.37%;--r:4deg"></i>
+            <i class="funnel__doc" style="--x:24.67%;--y:26.67%;--w:3.68%;--h:10.05%;--r:11deg"></i>
+            <i class="funnel__doc" style="--x:2.04%;--y:35.19%;--w:3.16%;--h:9.03%;--r:2deg"></i>
+            <i class="funnel__doc" style="--x:15.52%;--y:12.78%;--w:3.76%;--h:10.05%;--r:12deg"></i>
+            <i class="funnel__doc" style="--x:15.93%;--y:75.00%;--w:3.16%;--h:9.03%;--r:2deg"></i>
+            <i class="funnel__doc" style="--x:16.34%;--y:16.30%;--w:3.46%;--h:9.71%;--r:7deg"></i>
+            <i class="funnel__doc" style="--x:28.76%;--y:27.96%;--w:3.68%;--h:10.05%;--r:-11deg"></i>
+            <i class="funnel__doc" style="--x:6.62%;--y:61.85%;--w:3.31%;--h:9.37%;--r:5deg"></i>
+            <i class="funnel__doc" style="--x:21.81%;--y:75.00%;--w:3.46%;--h:9.54%;--r:-6deg"></i>
+            <i class="funnel__doc" style="--x:26.80%;--y:20.56%;--w:3.68%;--h:10.05%;--r:-11deg"></i>
+              <svg class="funnel__shape" viewBox="0 0 200 460" preserveAspectRatio="none">
+                <defs><linearGradient id="funnel-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c51a9" stop-opacity="0"/><stop offset="1" stop-color="#a778bf" stop-opacity=".8"/></linearGradient></defs>
+                <path d="M0 0C110 0 150 190 200 215V245C150 270 110 460 0 460Z" fill="url(#funnel-fill)"/>
+              </svg>
+              <svg class="funnel__beam" viewBox="0 0 248 16" preserveAspectRatio="none">
+                <defs><linearGradient id="beam-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c29ed4" stop-opacity=".95"/><stop offset="1" stop-color="#c29ed4" stop-opacity=".35"/></linearGradient></defs>
+                <path d="M0 0L248 5V11L0 16Z" fill="url(#beam-fill)"/>
+              </svg>
+              <span class="funnel__bar"></span>
+              <span class="funnel__tag funnel__tag--gate">4 questions</span>
+              <span class="funnel__tag funnel__tag--tools">Hundreds of tools,<br>sorted by who paid</span>
+            </div>
+          </div>
+          <div class="funnel__list">
+            <h3>A ranked shortlist</h3>
+            <ul>
+              <li><span>Software A</span><progress value="95" max="100" aria-label="Match">95</progress><span>95%</span></li>
+              <li><span>Software B</span><progress value="93" max="100" aria-label="Match">93</progress><span>93%</span></li>
+              <li><span>Software C</span><progress value="83" max="100" aria-label="Match">83</progress><span>83%</span></li>
+              <li><span>Software D</span><progress value="73" max="100" aria-label="Match">73</progress><span>73%</span></li>
+            </ul>
+          </div>
+          <div class="funnel__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="source">Sample data from the design file. Scores show how the match is explained, not real rankings.</p>
+      </div>
+    </section>
+
+    <!-- 07 · Four steps -->
+    <section class="section sh-flow glow glow--flow" id="flow" aria-labelledby="flow-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">The flow</p>
+          <h2 class="title" id="flow-title">Four steps from a vague problem <span class="hl">to a vendor demo.</span></h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n" aria-hidden="true">01</span>
+            <h3>Symptom intake</h3>
+            <p>Industry, needs and pain points, in plain words</p>
+            <div class="step__shot"><img src="../assets/img/softwarehunt/step-1-intake.png" width="720" height="858" alt="The SoftwareHunt home page with its three-field finder" loading="lazy"></div>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">02</span>
+            <h3>Needs profiling</h3>
+            <p>Four short questions narrow the need</p>
+            <div class="step__shot"><img src="../assets/img/softwarehunt/step-2-profiling.png" width="978" height="1164" alt="The four-question finder on the category page" loading="lazy"></div>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">03</span>
+            <h3>Curated shortlist</h3>
+            <p>A ranked list with a match score</p>
+            <div class="step__shot"><img src="../assets/img/softwarehunt/step-3-shortlist.png" width="978" height="1164" alt="Three software products ranked with a match score" loading="lazy"></div>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">04</span>
+            <h3>Vendor demo</h3>
+            <p>A demo with the vendor, only once you agree</p>
+            <div class="step__shot"><img src="../assets/img/softwarehunt/step-4-demo.png" width="720" height="858" alt="A software product page with a request-a-demo button" loading="lazy"></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 08 · Product strategy -->
+    <section class="section" id="strategy" aria-labelledby="strategy-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Product strategy</p>
+          <h2 class="title" id="strategy-title">Questions sit on the results page, <span class="hl">not before it.</span></h2>
+        </header>
+
+        <div class="options options--2">
+          <article class="option">
+            <h3 class="option__label">A · Quiz first, results after</h3>
+            <div class="wire wire--a" aria-hidden="true">
+              <div class="wire__card">
+                <span class="wire__line" style="--w:56%"></span>
+                <span class="wire__dots"><i></i><i></i><i></i><i></i></span>
+                <span class="wire__input"></span><span class="wire__input"></span><span class="wire__input"></span>
+                <span class="wire__btn"></span>
+              </div>
+            </div>
+            <p>Every answer comes before a single result. It feels like a form.</p>
+          </article>
+          <article class="option option--chosen">
+            <h3 class="option__label">B · Questions on the results page</h3>
+            <div class="wire wire--b" aria-hidden="true">
+              <div class="wire__grid">
+                <div class="wire__form">
+                  <span class="wire__line" style="--w:60%"></span>
+                  <span class="wire__dots"><i></i><i></i><i></i><i></i></span>
+                  <span class="wire__input"></span>
+                  <span class="wire__btn"></span>
+                </div>
+                <div class="wire__side"><span class="wire__line"></span><span class="wire__line"></span><span class="wire__line"></span><span class="wire__line"></span></div>
+                <div class="wire__results">
+                  <div class="wire__result"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="wire__result"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="wire__result"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="wire__result"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <p>Every answer narrows a list you can already see.</p>
+          </article>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Put the 4 steps on the results page, so every answer visibly narrows the list.</p>
+      </div>
+    </section>
+
+    <!-- 09 · Challenges -->
+    <section class="section section--white glow glow--ring" id="challenges" aria-labelledby="challenges-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Challenges</p>
+          <h2 class="title" id="challenges-title">Three things buyers <span class="hl">told us in interviews.</span></h2>
+        </header>
+
+        <div class="challenges">
+          <svg class="challenges__ring" viewBox="0 0 520 550" aria-hidden="true">
+            <g transform="translate(0 30)">
+              <circle class="disc" cx="260" cy="260" r="160"/>
+            <line class="tick" x1="260.0" y1="430.0" x2="260.0" y2="510.0" opacity="0.25"/>
+            <line class="tick" x1="251.1" y1="429.8" x2="246.9" y2="509.7" opacity="0.28"/>
+            <line class="tick" x1="242.2" y1="429.1" x2="233.9" y2="508.6" opacity="0.31"/>
+            <line class="tick" x1="233.4" y1="427.9" x2="220.9" y2="506.9" opacity="0.34"/>
+            <line class="tick" x1="224.7" y1="426.3" x2="208.0" y2="504.5" opacity="0.37"/>
+            <line class="tick" x1="216.0" y1="424.2" x2="195.3" y2="501.5" opacity="0.41"/>
+            <line class="tick" x1="207.5" y1="421.7" x2="182.7" y2="497.8" opacity="0.44"/>
+            <line class="tick" x1="199.1" y1="418.7" x2="170.4" y2="493.4" opacity="0.47"/>
+            <line class="tick" x1="190.9" y1="415.3" x2="158.3" y2="488.4" opacity="0.49"/>
+            <line class="tick" x1="182.8" y1="411.5" x2="146.5" y2="482.8" opacity="0.52"/>
+            <line class="tick" x1="175.0" y1="407.2" x2="135.0" y2="476.5" opacity="0.55"/>
+            <line class="tick" x1="167.4" y1="402.6" x2="123.8" y2="469.7" opacity="0.58"/>
+            <line class="tick" x1="160.1" y1="397.5" x2="113.1" y2="462.3" opacity="0.60"/>
+            <line class="tick" x1="153.0" y1="392.1" x2="102.7" y2="454.3" opacity="0.63"/>
+            <line class="tick" x1="146.2" y1="386.3" x2="92.7" y2="445.8" opacity="0.65"/>
+            <line class="tick" x1="139.8" y1="380.2" x2="83.2" y2="436.8" opacity="0.67"/>
+            <line class="tick" x1="133.7" y1="373.8" x2="74.2" y2="427.3" opacity="0.70"/>
+            <line class="tick" x1="127.9" y1="367.0" x2="65.7" y2="417.3" opacity="0.72"/>
+            <line class="tick" x1="122.5" y1="359.9" x2="57.7" y2="406.9" opacity="0.74"/>
+            <line class="tick" x1="117.4" y1="352.6" x2="50.3" y2="396.2" opacity="0.75"/>
+            <line class="tick" x1="112.8" y1="345.0" x2="43.5" y2="385.0" opacity="0.77"/>
+            <line class="tick" x1="108.5" y1="337.2" x2="37.2" y2="373.5" opacity="0.78"/>
+            <line class="tick" x1="104.7" y1="329.1" x2="31.6" y2="361.7" opacity="0.80"/>
+            <line class="tick" x1="101.3" y1="320.9" x2="26.6" y2="349.6" opacity="0.81"/>
+            <line class="tick" x1="98.3" y1="312.5" x2="22.2" y2="337.3" opacity="0.82"/>
+            <line class="tick" x1="95.8" y1="304.0" x2="18.5" y2="324.7" opacity="0.83"/>
+            <line class="tick" x1="93.7" y1="295.3" x2="15.5" y2="312.0" opacity="0.84"/>
+            <line class="tick" x1="92.1" y1="286.6" x2="13.1" y2="299.1" opacity="0.84"/>
+            <line class="tick" x1="90.9" y1="277.8" x2="11.4" y2="286.1" opacity="0.85"/>
+            <line class="tick" x1="90.2" y1="268.9" x2="10.3" y2="273.1" opacity="0.85"/>
+            <line class="tick" x1="90.0" y1="260.0" x2="10.0" y2="260.0" opacity="0.85"/>
+            <line class="tick" x1="90.2" y1="251.1" x2="10.3" y2="246.9" opacity="0.85"/>
+            <line class="tick" x1="90.9" y1="242.2" x2="11.4" y2="233.9" opacity="0.85"/>
+            <line class="tick" x1="92.1" y1="233.4" x2="13.1" y2="220.9" opacity="0.84"/>
+            <line class="tick" x1="93.7" y1="224.7" x2="15.5" y2="208.0" opacity="0.84"/>
+            <line class="tick" x1="95.8" y1="216.0" x2="18.5" y2="195.3" opacity="0.83"/>
+            <line class="tick" x1="98.3" y1="207.5" x2="22.2" y2="182.7" opacity="0.82"/>
+            <line class="tick" x1="101.3" y1="199.1" x2="26.6" y2="170.4" opacity="0.81"/>
+            <line class="tick" x1="104.7" y1="190.9" x2="31.6" y2="158.3" opacity="0.80"/>
+            <line class="tick" x1="108.5" y1="182.8" x2="37.2" y2="146.5" opacity="0.78"/>
+            <line class="tick" x1="112.8" y1="175.0" x2="43.5" y2="135.0" opacity="0.77"/>
+            <line class="tick" x1="117.4" y1="167.4" x2="50.3" y2="123.8" opacity="0.75"/>
+            <line class="tick" x1="122.5" y1="160.1" x2="57.7" y2="113.1" opacity="0.74"/>
+            <line class="tick" x1="127.9" y1="153.0" x2="65.7" y2="102.7" opacity="0.72"/>
+            <line class="tick" x1="133.7" y1="146.2" x2="74.2" y2="92.7" opacity="0.70"/>
+            <line class="tick" x1="139.8" y1="139.8" x2="83.2" y2="83.2" opacity="0.67"/>
+            <line class="tick" x1="146.2" y1="133.7" x2="92.7" y2="74.2" opacity="0.65"/>
+            <line class="tick" x1="153.0" y1="127.9" x2="102.7" y2="65.7" opacity="0.63"/>
+            <line class="tick" x1="160.1" y1="122.5" x2="113.1" y2="57.7" opacity="0.60"/>
+            <line class="tick" x1="167.4" y1="117.4" x2="123.8" y2="50.3" opacity="0.58"/>
+            <line class="tick" x1="175.0" y1="112.8" x2="135.0" y2="43.5" opacity="0.55"/>
+            <line class="tick" x1="182.8" y1="108.5" x2="146.5" y2="37.2" opacity="0.52"/>
+            <line class="tick" x1="190.9" y1="104.7" x2="158.3" y2="31.6" opacity="0.49"/>
+            <line class="tick" x1="199.1" y1="101.3" x2="170.4" y2="26.6" opacity="0.47"/>
+            <line class="tick" x1="207.5" y1="98.3" x2="182.7" y2="22.2" opacity="0.44"/>
+            <line class="tick" x1="216.0" y1="95.8" x2="195.3" y2="18.5" opacity="0.41"/>
+            <line class="tick" x1="224.7" y1="93.7" x2="208.0" y2="15.5" opacity="0.37"/>
+            <line class="tick" x1="233.4" y1="92.1" x2="220.9" y2="13.1" opacity="0.34"/>
+            <line class="tick" x1="242.2" y1="90.9" x2="233.9" y2="11.4" opacity="0.31"/>
+            <line class="tick" x1="251.1" y1="90.2" x2="246.9" y2="10.3" opacity="0.28"/>
+            <line class="tick" x1="260.0" y1="90.0" x2="260.0" y2="10.0" opacity="0.25"/>
+            </g>
+            <path class="lead-line" d="M0 20H150L300 150"/>
+            <path class="lead-line" d="M0 220H300"/>
+            <path class="lead-line" d="M0 420H150L300 290"/>
+            <circle class="lead-dot" cx="300" cy="150" r="5"/>
+            <circle class="lead-dot" cx="300" cy="220" r="5"/>
+            <circle class="lead-dot" cx="300" cy="290" r="5"/>
+          </svg>
+          <ol>
+            <li class="challenge" style="--row:1">
+              <div class="challenge__problem">
+                <span class="challenge__n" aria-hidden="true">01</span>
+                <h3>Owners describe problems, not software categories</h3>
+                <span class="pill">From buyer interviews</span>
+              </div>
+              <div class="challenge__response glass">
+                <span class="challenge__badge" aria-hidden="true">1</span><span class="challenge__tag">So I</span>
+                <p>Wrote every option as a real situation, like late billing, never “Do you need an ERP?”</p>
+              </div>
+            </li>
+            <li class="challenge" style="--row:2">
+              <div class="challenge__problem">
+                <span class="challenge__n" aria-hidden="true">02</span>
+                <h3>A wrong pick feels expensive and hard to undo</h3>
+                <span class="pill">From buyer interviews</span>
+              </div>
+              <div class="challenge__response glass">
+                <span class="challenge__badge" aria-hidden="true">2</span><span class="challenge__tag">So I</span>
+                <p>Added an “I’m not sure” answer, so nobody guesses just to move on</p>
+              </div>
+            </li>
+            <li class="challenge" style="--row:3">
+              <div class="challenge__problem">
+                <span class="challenge__n" aria-hidden="true">03</span>
+                <h3>Paid listings made every ranking feel bought</h3>
+                <span class="pill">From buyer interviews</span>
+              </div>
+              <div class="challenge__response glass">
+                <span class="challenge__badge" aria-hidden="true">3</span><span class="challenge__tag">So I</span>
+                <p>Showed a match score and a SoftwareHunt rating, never a sponsored order</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Personas -->
+    <section class="section" id="personas" aria-labelledby="personas-title">
+      <div class="container reveal">
+        <header class="section-head section-head--tight">
+          <p class="eyebrow">Personas</p>
+          <h2 class="title" id="personas-title">The four buyers we <span class="hl">designed for.</span></h2>
+        </header>
+
+        <div class="orbit">
+          <svg class="orbit__rings" viewBox="0 0 720 720" aria-hidden="true">
+            <circle class="ring" cx="360" cy="360" r="340"/>
+            <circle class="ring ring--dash" cx="360" cy="360" r="220"/>
+            <circle class="node" cx="360" cy="20" r="5"/><circle class="node" cx="700" cy="360" r="5"/><circle class="node" cx="360" cy="700" r="5"/><circle class="node" cx="20" cy="360" r="5"/>
+          </svg>
+          <p class="orbit__core glass">SME owner in a Tier II or III city</p>
+          <article class="persona persona--fb glass">
+            <span class="persona__avatar" aria-hidden="true">FB</span>
+            <div><h3>First-time buyer</h3><p>Cautious, new to software categories</p></div>
+          </article>
+          <article class="persona persona--oo glass">
+            <span class="persona__avatar" aria-hidden="true">OO</span>
+            <div><h3>Over-extended operator</h3><p>Multitasking and decision-fatigued</p></div>
+          </article>
+          <article class="persona persona--sa glass">
+            <span class="persona__avatar" aria-hidden="true">SA</span>
+            <div><h3>Sceptical accountant</h3><p>Risk-averse, focused on compliance</p></div>
+          </article>
+          <article class="persona persona--ao glass">
+            <span class="persona__avatar" aria-hidden="true">AO</span>
+            <div><h3>Ambitious owner</h3><p>Growth-driven and tech-forward</p></div>
+          </article>
+        </div>
+        <p class="source source--gap">From buyer interviews done with my UX teammate at Pangolin.</p>
+      </div>
+    </section>
+
+    <!-- 11 · Contents + tablet -->
+    <section class="section sh-contents" aria-labelledby="contents-title">
+      <div class="container reveal">
+        <h2 class="statement statement--gap" id="contents-title">In this case study <span class="hl">we’ll see:</span></h2>
+        <nav aria-label="Chapters">
+          <ol class="contents">
+            <li><a href="#chapter-1"><b><span>01</span>Find my fit</b><small>Start with the problem, not the category</small></a></li>
+            <li><a href="#chapter-2"><b><span>02</span>Compare side by side</b><small>Make the ranking explain itself</small></a></li>
+            <li><a href="#chapter-3"><b><span>03</span>The admin panel</b><small>The side buyers never see</small></a></li>
+            <li><a href="#chapter-4"><b><span>04</span>The design system</b><small>One kit for both sides of the product</small></a></li>
+          </ol>
+        </nav>
+        <figure class="photo">
+          <img src="../assets/img/softwarehunt/tablet-product.jpg" width="1800" height="1199" alt="A tablet on a stand showing a SoftwareHunt product page for a CRM tool" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="section chapter-c glow glow--chapter" id="chapter-1" aria-labelledby="chapter-1-title">
+      <div class="container reveal">
+        <p class="chapter-c__n" aria-hidden="true">01</p>
+        <p class="eyebrow">Chapter 1</p>
+        <h2 class="chapter-c__title" id="chapter-1-title">Start with the problem, <span class="hl">not the category.</span></h2>
+        <p class="address glass"><span>softwarehunt.com</span></p>
+      </div>
+    </section>
+
+    <!-- 12 · Find my fit -->
+    <section class="section glow glow--figure" id="find-my-fit" aria-labelledby="find-my-fit-title">
+      <div class="container reveal">
+        <h3 class="eyebrow eyebrow--figure" id="find-my-fit-title">Find my fit</h3>
+      <figure class="annot" style="--h:830;--win-w:71.9%" aria-label="The CRM category page with five numbered notes">
+        <div class="annot__stage">
+          <div class="window">
+            <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com/category/crm</span></div>
+            <div class="window__view"><img src="../assets/img/softwarehunt/screen-category.png" width="1760" height="1600" alt="SoftwareHunt CRM category page: a four-step finder, a list of ready-made lists, and a comparison of four products below" loading="lazy"></div>
+          </div>
+          <span class="annot__pin" style="--x:77.05%;--y:14.34%" aria-hidden="true"><span>1</span></span>
+          <span class="annot__pin" style="--x:48.64%;--y:30.96%" aria-hidden="true"><span>2</span></span>
+          <span class="annot__pin" style="--x:10.45%;--y:36.87%" aria-hidden="true"><span>3</span></span>
+          <span class="annot__pin" style="--x:47.95%;--y:39.88%" aria-hidden="true"><span>4</span></span>
+          <span class="annot__pin" style="--x:7.73%;--y:53.86%" aria-hidden="true"><span>5</span></span>
+        </div>
+        <svg class="annot__leaders" viewBox="0 0 1224 830" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M678 119H922"/><path d="M428 257H922"/><path d="M92 306H887L922 341"/><path d="M422 331H887L922 425"/><path d="M68 447H887L922 509"/>
+        </svg>
+        <ol class="annot__list">
+          <li class="callout glass" style="--ty:10.24%">Or skip to a ready-made list</li>
+          <li class="callout glass" style="--ty:26.87%">Four dots, so it never feels long</li>
+          <li class="callout glass" style="--ty:36.99%">One question per step</li>
+          <li class="callout glass" style="--ty:47.11%">Back is always one click away</li>
+          <li class="callout glass" style="--ty:57.23%">The list narrows as you answer</li>
+        </ol>
+      </figure>
+      </div>
+    </section>
+
+    <!-- 13 · Question writing -->
+    <section class="section duo" id="question-writing" aria-labelledby="question-writing-title">
+      <div class="duo__text reveal">
+        <div class="section-head">
+          <p class="eyebrow">Question writing</p>
+          <h2 class="title" id="question-writing-title">Nobody searches for ERP. They search for <span class="hl">late payments.</span></h2>
+          <p class="lead">Interviews showed owners start with symptoms, so the questions do too.</p>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Phrase every option as a business situation, so owners answer without knowing software names.</p>
+      </div>
+      <div class="duo__panel">
+        <div class="window">
+          <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com</span></div>
+          <div class="window__view"><img src="../assets/img/softwarehunt/screen-home.png" width="915" height="705" alt="The SoftwareHunt home page finder with business needs, pain points and a Get started button, above a row of client logos" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · Explorations (dark) -->
+    <section class="section section--navy glow glow--right-dark" id="explorations" aria-labelledby="explorations-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Explorations</p>
+          <h2 class="title" id="explorations-title">Three ways to ask, <span class="hl">one that stayed short.</span></h2>
+        </header>
+
+        <div class="options options--3">
+          <article class="option">
+            <h3 class="option__label">Option 01 · One long form</h3>
+            <div class="wire wire--dark wire--long" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>Everything at once. Quick to build, tiring to face.</p>
+          </article>
+          <article class="option">
+            <h3 class="option__label">Option 02 · A chat</h3>
+            <div class="wire wire--dark wire--chat" aria-hidden="true"><i style="--w:55%"></i><i style="--w:55%"></i><i style="--w:46%"></i><i style="--w:46%"></i><i style="--w:61%"></i></div>
+            <p>One question at a time. Friendly, but slow to look back on.</p>
+          </article>
+          <article class="option option--chosen">
+            <h3 class="option__label">Option 03 · A 4-step wizard</h3>
+            <div class="wire wire--dark wire--steps" aria-hidden="true">
+              <span class="wire__dots"><i></i><i></i><i></i><i></i></span>
+              <span class="wire__line" style="--w:60%"></span>
+              <span class="wire__input"></span><span class="wire__input"></span>
+              <span class="wire__row"><i></i><i></i></span>
+            </div>
+            <p>Five inputs at most per step. Short and easy to change.</p>
+          </article>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Four steps of five inputs at most, so each screen is answerable at a glance.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="section chapter-c glow glow--chapter" id="chapter-2" aria-labelledby="chapter-2-title">
+      <div class="container reveal">
+        <p class="chapter-c__n" aria-hidden="true">02</p>
+        <p class="eyebrow">Chapter 2</p>
+        <h2 class="chapter-c__title" id="chapter-2-title">Make the ranking <span class="hl">explain itself.</span></h2>
+        <p class="address glass"><span>softwarehunt.com/category/manufacturing-and-industrial</span></p>
+      </div>
+    </section>
+
+    <!-- 15 · Comparison, annotated -->
+    <section class="section glow glow--figure" id="compare" aria-labelledby="compare-title">
+      <div class="container reveal">
+        <h3 class="eyebrow eyebrow--figure" id="compare-title">Compare</h3>
+      <figure class="annot" style="--h:830;--win-w:71.9%" aria-label="The comparison table with six numbered notes">
+        <div class="annot__stage">
+          <div class="window">
+            <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com/category/crm</span></div>
+            <div class="window__view"><img src="../assets/img/softwarehunt/screen-compare.png" width="1760" height="1600" alt="SoftwareHunt comparison table: four software products side by side with match scores, prices and rating rows" loading="lazy"></div>
+          </div>
+          <span class="annot__pin" style="--x:23.98%;--y:10.00%" aria-hidden="true"><span>1</span></span>
+          <span class="annot__pin" style="--x:17.39%;--y:10.00%" aria-hidden="true"><span>2</span></span>
+          <span class="annot__pin" style="--x:73.07%;--y:10.00%" aria-hidden="true"><span>3</span></span>
+          <span class="annot__pin" style="--x:88.07%;--y:10.00%" aria-hidden="true"><span>4</span></span>
+          <span class="annot__pin" style="--x:32.61%;--y:26.51%" aria-hidden="true"><span>5</span></span>
+          <span class="annot__pin" style="--x:8.86%;--y:42.77%" aria-hidden="true"><span>6</span></span>
+        </div>
+        <svg class="annot__leaders" viewBox="0 0 1224 830" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M211 83H922"/><path d="M153 83H887L922 167"/><path d="M643 83H887L922 251"/><path d="M775 83H887L922 335"/><path d="M287 220H887L922 419"/><path d="M78 355H887L922 503"/>
+        </svg>
+        <ol class="annot__list">
+          <li class="callout glass" style="--ty:5.90%">Best fit or lowest price</li>
+          <li class="callout glass" style="--ty:16.02%">A list to skim, a table to check</li>
+          <li class="callout glass" style="--ty:26.14%">Filter by what you actually need</li>
+          <li class="callout glass" style="--ty:36.27%">Share it with your partner</li>
+          <li class="callout glass" style="--ty:46.39%">Match %, not who paid most</li>
+          <li class="callout glass" style="--ty:56.51%">One rating, same rows for all</li>
+        </ol>
+      </figure>
+      </div>
+    </section>
+
+    <!-- 16 · Head to head -->
+    <section class="section duo" id="head-to-head" aria-labelledby="head-to-head-title">
+      <div class="duo__text reveal">
+        <div class="section-head">
+          <p class="eyebrow">Head to head</p>
+          <h2 class="title" id="head-to-head-title">Two tools, one screen, <span class="hl">the same rows.</span></h2>
+          <p class="lead">Ticks and crosses line up, so the gap shows before you read a word.</p>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Compare two products row by row with ticks and crosses, so differences show without reading.</p>
+      </div>
+      <div class="duo__panel">
+        <div class="window">
+          <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com/compare</span></div>
+          <div class="window__view"><img src="../assets/img/softwarehunt/screen-1to1.png" width="1220" height="1280" alt="A one-to-one comparison: feature rows with Yes and No marks, then a pricing row" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · Two personas, two views (dark) -->
+    <section class="section section--navy glow glow--centre-dark" id="two-views" aria-labelledby="two-views-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Two personas</p>
+          <h2 class="title" id="two-views-title">The same results, <span class="hl">read two different ways.</span></h2>
+        </header>
+
+        <div class="views">
+          <figure class="views__item">
+            <figcaption class="pill">First-time buyer · <b>List view</b></figcaption>
+            <div class="window">
+              <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com/category/crm</span></div>
+              <div class="window__view"><img src="../assets/img/softwarehunt/screen-list.png" width="1776" height="1260" alt="The list view: each software as a card with its rating, price and an overview" loading="lazy"></div>
+            </div>
+          </figure>
+          <figure class="views__item">
+            <figcaption class="pill">Sceptical accountant · <b>Table view</b></figcaption>
+            <div class="window">
+              <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com/category/crm</span></div>
+              <div class="window__view"><img src="../assets/img/softwarehunt/screen-table.png" width="1776" height="1260" alt="The table view: four products as columns with matching rows of facts" loading="lazy"></div>
+            </div>
+          </figure>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Keep both views, because our personas scan and verify in very different ways.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="section chapter-c glow glow--chapter" id="chapter-3" aria-labelledby="chapter-3-title">
+      <div class="container reveal">
+        <p class="chapter-c__n" aria-hidden="true">03</p>
+        <p class="eyebrow">Chapter 3</p>
+        <h2 class="chapter-c__title" id="chapter-3-title">The side buyers <span class="hl">never see.</span></h2>
+        <p class="address glass"><span>softwarehunt.com/admin</span></p>
+      </div>
+    </section>
+
+    <!-- 18 · Admin panel -->
+    <section class="section glow glow--figure" id="admin" aria-labelledby="admin-title">
+      <div class="container reveal">
+        <h3 class="eyebrow eyebrow--figure" id="admin-title">Admin panel</h3>
+      <figure class="annot" style="--h:668;--win-w:70.26%" aria-label="The blurred admin dashboard with four numbered notes">
+        <div class="annot__stage">
+          <div class="window">
+            <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">softwarehunt.com/admin</span></div>
+            <div class="window__view"><img src="../assets/img/softwarehunt/screen-admin-blurred.png" width="1720" height="1280" alt="A blurred, dummy-data admin dashboard with a side menu, three summary cards, a bar chart and a table" loading="lazy"><div class="nda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Blurred on purpose · under NDA</div></div>
+          </div>
+          <span class="annot__pin" style="--x:34.88%;--y:16.17%" aria-hidden="true"><span>1</span></span>
+          <span class="annot__pin" style="--x:20.35%;--y:23.35%" aria-hidden="true"><span>2</span></span>
+          <span class="annot__pin" style="--x:68.60%;--y:34.88%" aria-hidden="true"><span>3</span></span>
+          <span class="annot__pin" style="--x:20.35%;--y:47.31%" aria-hidden="true"><span>4</span></span>
+        </div>
+        <svg class="annot__leaders" viewBox="0 0 1224 668" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M300 108H922"/><path d="M175 156H887L922 198"/><path d="M590 233H887L922 288"/><path d="M175 316H887L922 378"/>
+        </svg>
+        <ol class="annot__list">
+          <li class="callout glass" style="--ty:11.08%">Listings, visits and leads at a glance</li>
+          <li class="callout glass" style="--ty:24.55%">Vendors and partner requests in one place</li>
+          <li class="callout glass" style="--ty:38.02%">Trending industries from real searches</li>
+          <li class="callout glass" style="--ty:51.50%">Blogs without a developer</li>
+        </ol>
+      </figure>
+        <p class="source source--gap-lg">Dummy numbers, blurred on purpose. The real admin panel is under NDA.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="section chapter-c glow glow--chapter" id="chapter-4" aria-labelledby="chapter-4-title">
+      <div class="container reveal">
+        <p class="chapter-c__n" aria-hidden="true">04</p>
+        <p class="eyebrow">Chapter 4</p>
+        <h2 class="chapter-c__title" id="chapter-4-title">One kit for both sides <span class="hl">of the product.</span></h2>
+        <p class="address glass"><span>figma.com/softwarehunt-design-system</span></p>
+      </div>
+    </section>
+
+    <!-- 20 · Design system board -->
+    <section class="section sh-system glow glow--system" id="design-system" aria-labelledby="design-system-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Design system</p>
+          <h2 class="title" id="design-system-title">Everything the screens <span class="hl">are made of.</span></h2>
+        </header>
+
+        <div class="board">
+          <section class="tile" aria-labelledby="tile-colour">
+            <h3 class="tile__label" id="tile-colour">Colour</h3>
+            <div class="swatches">
+              <div class="swatch" style="--c:#56047e">Indigo<code>#56047E</code></div>
+              <div class="swatch" style="--c:#c1096c">Magenta dye<code>#C1096C</code></div>
+              <div class="swatch" style="--c:#2c2c2c">Jet black<code>#2C2C2C</code></div>
+            </div>
+            <div class="ramp-rows" aria-hidden="true">
+              <ul>
+          <li style="--c:#f8ebff"></li>
+          <li style="--c:#ddc5ea"></li>
+          <li style="--c:#c29ed4"></li>
+          <li style="--c:#a778bf"></li>
+          <li style="--c:#8c51a9"></li>
+          <li style="--c:#712b94"></li>
+          <li style="--c:#56047e"></li>
+          <li style="--c:#450365"></li>
+          <li style="--c:#34034c"></li>
+          <li style="--c:#230233"></li>
+              </ul>
+              <ul>
+          <li style="--c:#ffebf6"></li>
+          <li style="--c:#f5c5df"></li>
+          <li style="--c:#eaa0c8"></li>
+          <li style="--c:#e07ab1"></li>
+          <li style="--c:#d6549a"></li>
+          <li style="--c:#cb2f83"></li>
+          <li style="--c:#c1096c"></li>
+          <li style="--c:#920752"></li>
+          <li style="--c:#620437"></li>
+          <li style="--c:#33021d"></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="tile" aria-labelledby="tile-type">
+            <h3 class="tile__label" id="tile-type">Type · Open Sans · base 20 · scale 1.333</h3>
+            <div class="specimen">
+              <p class="specimen__aa" aria-hidden="true">Aa</p>
+              <dl>
+                <div><dt>Display</dt><dd>84</dd></div>
+                <div><dt>Heading 1</dt><dd>63</dd></div>
+                <div><dt>Heading 2</dt><dd>47</dd></div>
+                <div><dt>Heading 3</dt><dd>36</dd></div>
+                <div><dt>Title</dt><dd>27</dd></div>
+                <div><dt>Body</dt><dd>20</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="tile tile--wide" aria-labelledby="tile-nav">
+            <h3 class="tile__label" id="tile-nav">Navigation</h3>
+            <div class="nav-sample" aria-hidden="true">
+              <img src="../assets/img/softwarehunt/logo-wordmark.png" width="900" height="72" alt="">
+              <ul><li>Industries ⌄</li><li>About Us</li><li>For Partners</li></ul>
+              <span class="go">Contact Us</span>
+            </div>
+          </section>
+
+          <section class="tile" aria-labelledby="tile-cards">
+            <h3 class="tile__label" id="tile-cards">Product cards · match badge</h3>
+            <div class="crop-shot" style="--ratio:520/180;--w:169.23%;--l:-43.27%;--t:-275%"><img src="../assets/img/softwarehunt/screen-category.png" width="1760" height="1600" alt="Product cards for Software A and B, each with a logo, a green match badge and a monthly price" loading="lazy"></div>
+          </section>
+
+          <section class="tile" aria-labelledby="tile-rows">
+            <h3 class="tile__label" id="tile-rows">Comparison rows</h3>
+            <div class="crop-shot" style="--ratio:520/180;--w:169.23%;--l:-13.08%;--t:-344.4%"><img src="../assets/img/softwarehunt/screen-category.png" width="1760" height="1600" alt="Comparison rows for deals, rating, priority and basic info, with alternating column tints" loading="lazy"></div>
+          </section>
+        </div>
+        <p class="board-note">Built on shadcn/ui · Open Sans · 2 brand ramps of 10 steps</p>
+      </div>
+    </section>
+
+    <!-- 21 · Foundations -->
+    <section class="section duo" id="foundations" aria-labelledby="foundations-title">
+      <div class="duo__text reveal">
+        <div class="section-head">
+          <p class="eyebrow">Foundations</p>
+          <h2 class="title" id="foundations-title">Built on shadcn/ui, <span class="hl">styled to feel like SoftwareHunt.</span></h2>
+          <p class="lead">Familiar parts for the developers, in SoftwareHunt colours and type.</p>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Start from shadcn/ui components, so the developers built with parts they already knew.</p>
+      </div>
+      <div class="duo__panel">
+        <div class="window">
+          <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="window__url">Navigation components</span></div>
+          <div class="window__view"><img src="../assets/img/softwarehunt/screen-shadcn.png" width="1220" height="1200" alt="The shadcn/ui navigation menu component, open on its Getting started panel" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 · Colour ramps (dark) -->
+    <section class="section section--navy glow glow--right-dark" id="colour" aria-labelledby="colour-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Colour</p>
+          <h2 class="title" id="colour-title">Each brand colour got <span class="hl">exactly one job.</span></h2>
+        </header>
+
+        <div class="ramps">
+          <article class="ramp">
+            <ul aria-hidden="true">
+            <li style="--i:0;--c:#f8ebff"></li>
+            <li style="--i:1;--c:#ddc5ea"></li>
+            <li style="--i:2;--c:#c29ed4"></li>
+            <li style="--i:3;--c:#a778bf"></li>
+            <li style="--i:4;--c:#8c51a9"></li>
+            <li style="--i:5;--c:#712b94"></li>
+            <li style="--i:6;--c:#56047e"></li>
+            <li style="--i:7;--c:#450365"></li>
+            <li style="--i:8;--c:#34034c"></li>
+            <li style="--i:9;--c:#230233"></li>
+            </ul>
+            <h3>Indigo</h3>
+            <p>#56047E · base of 10 steps</p>
+            <p>Actions and trust</p>
+          </article>
+          <article class="ramp">
+            <ul aria-hidden="true">
+            <li style="--i:0;--c:#ffebf6"></li>
+            <li style="--i:1;--c:#f5c5df"></li>
+            <li style="--i:2;--c:#eaa0c8"></li>
+            <li style="--i:3;--c:#e07ab1"></li>
+            <li style="--i:4;--c:#d6549a"></li>
+            <li style="--i:5;--c:#cb2f83"></li>
+            <li style="--i:6;--c:#c1096c"></li>
+            <li style="--i:7;--c:#920752"></li>
+            <li style="--i:8;--c:#620437"></li>
+            <li style="--i:9;--c:#33021d"></li>
+            </ul>
+            <h3>Magenta dye</h3>
+            <p>#C1096C · base of 10 steps</p>
+            <p>Energy, used sparingly</p>
+          </article>
+          <article class="ramp">
+            <ul aria-hidden="true">
+            <li style="--i:4;--c:#f5f5f5"></li>
+            <li style="--i:5;--c:#e5e5e5"></li>
+            <li style="--i:6;--c:#e0e0e0"></li>
+            <li style="--i:7;--c:#555555"></li>
+            <li style="--i:8;--c:#2c2c2c"></li>
+            <li style="--i:9;--c:#161616"></li>
+            </ul>
+            <h3>Jet black</h3>
+            <p>#2C2C2C · 6 neutrals</p>
+            <p>Text and depth</p>
+          </article>
+        </div>
+        <p class="decision-note"><b>Decision:</b> Give each colour one job, so indigo always means you can act on it.</p>
+      </div>
+    </section>
+
+    <!-- 23 · Page wall -->
+    <section class="section glow glow--wall" id="pages" aria-labelledby="pages-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Every page</p>
+          <h2 class="title" id="pages-title">Eight of the desktop pages, <span class="hl">one kit.</span></h2>
+        </header>
+
+        <div class="wall">
+          <figure><figcaption>Home</figcaption><img src="../assets/img/softwarehunt/page-home.png" width="140" height="709" alt="Home page, full length" loading="lazy"></figure>
+          <figure><figcaption>Category</figcaption><img src="../assets/img/softwarehunt/page-category.png" width="140" height="438" alt="Category page, full length" loading="lazy"></figure>
+          <figure><figcaption>List view</figcaption><img src="../assets/img/softwarehunt/page-list.png" width="140" height="417" alt="List view page, full length" loading="lazy"></figure>
+          <figure><figcaption>1:1 compare</figcaption><img src="../assets/img/softwarehunt/page-compare.png" width="140" height="396" alt="One-to-one compare page, full length" loading="lazy"></figure>
+          <figure><figcaption>Product</figcaption><img src="../assets/img/softwarehunt/page-product.png" width="140" height="518" alt="Product page, full length" loading="lazy"></figure>
+          <figure><figcaption>Vendor</figcaption><img src="../assets/img/softwarehunt/page-vendor.png" width="140" height="517" alt="Vendor page, full length" loading="lazy"></figure>
+          <figure><figcaption>About</figcaption><img src="../assets/img/softwarehunt/page-about.png" width="140" height="467" alt="About page, full length" loading="lazy"></figure>
+          <figure><figcaption>Blog</figcaption><img src="../assets/img/softwarehunt/page-blog.png" width="140" height="305" alt="Blog page, full length" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 · The end -->
+    <section class="section section--navy the-end glow glow--end" aria-labelledby="the-end-title">
+      <div class="container">
+        <h2 id="the-end-title">The End</h2>
+        <svg class="the-end__heart" viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M24 44C8 31 0 22 0 12.5 0 5.5 5.4 0 12.2 0 17 0 21.4 2.6 24 6.8 26.6 2.6 31 0 35.8 0 42.6 0 48 5.5 48 12.5 48 22 40 31 24 44Z"/></svg>
+        <p class="the-end__logo"><img src="../assets/img/softwarehunt/logo-wordmark.png" width="900" height="72" alt="SoftwareHunt"></p>
+        <p class="the-end__credit">Client project, designed during my time at Pangolin. Live at softwarehunt.com.<br>UX with one teammate, UI by me. Screens use sample data; the admin panel is blurred under NDA.</p>
+        <ul class="cluster">
+          <li class="pill">UI/UX designer</li>
+          <li class="pill">Desktop web</li>
+          <li class="pill">Live product</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <p class="site-footer__credit">Client work for SoftwareHunt at Pangolin. Screens show sample data.</p>
+      <a class="site-footer__next" href="../index.html#work">
+        <span class="eyebrow">More work</span>
+        <span class="site-footer__next-title">Back to all case studies</span>
+        <span class="link-arrow" style="color: var(--sky)">See the work</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/case-study.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Theme: SoftwareHunt
+   The system layer names its brand tokens after the first case study
+   (navy, blue, sky). A theme re-points those names at another brand, so the
+   same components, layout and type render in a different palette without
+   touching a single component rule.
+   ========================================================================== */
+
+@font-face { font-family: "Open Sans"; src: url("../../fonts/cs/open-sans.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  /* brand: indigo, magenta dye, jet black (the client's own palette) */
+  --indigo-50: #f8ebff;
+  --indigo-100: #ddc5ea;
+  --indigo-200: #c29ed4;
+  --indigo-400: #8c51a9;
+  --indigo-600: #56047e;
+  --indigo-800: #34034c;
+  --magenta: #c1096c;
+  --jet: #2c2c2c;
+
+  /* re-point the system tokens */
+  --navy: #12081a;
+  --navy-2: #1d0f2b;
+  --navy-3: #2a1640;
+  --steel: var(--indigo-400);
+  --blue: var(--indigo-600);
+  --sky: var(--indigo-200);
+  --baby: var(--indigo-100);
+  --sun: #f7b84b;
+  --sea: #3ca66a;
+
+  --ink: #17121f;
+  --muted: #6e6879;          /* darker than the Figma grey so small text passes AA on white */
+  --faint: #8a8494;
+  --line: #ece7f1;
+  --tint: #fbfafd;
+  --tint-blue: #f4eff9;
+
+  --on-navy-muted: #b6adc1;
+  --on-navy-soft: #e8e2ee;
+  --on-navy-line: rgba(255, 255, 255, .14);
+
+  /* sample-data colours used inside the product screens */
+  --good: #22c55e;
+  --good-tint: #c7ecd5;
+  --warn-tint: #fbd9a5;
+
+  /* depth */
+  --shadow-card: 0 18px 44px rgba(31, 5, 51, .08);
+  --shadow-soft: 0 18px 44px rgba(31, 5, 51, .08);
+  --shadow-media: 0 24px 60px rgba(31, 5, 51, .12);
+  --shadow-window: 0 30px 70px rgba(31, 5, 51, .14);
+
+  /* type: this case study sets its section titles a little larger than the base scale */
+  --text-display: clamp(2.25rem, 1.15rem + 4.1vw, 4.75rem);   /* 36 → 76 */
+  --text-statement: clamp(1.75rem, 1.05rem + 2.5vw, 3.25rem); /* 28 → 52 */
+  --text-chapter: clamp(2.125rem, 1.2rem + 3.6vw, 4rem);      /* 34 → 64 */
+  --text-numeral: clamp(8rem, 4.5rem + 14vw, 12.5rem);        /* 128 → 200 */
+  --text-eyebrow: clamp(.8125rem, .6rem + .6vw, 1.375rem);    /* 13 → 22 */
+  --text-big: clamp(3.5rem, 2rem + 4.4vw, 5.5rem);            /* 56 → 88, chart numbers */
+  --tracking-label: .08em;
+  --font-specimen: "Open Sans", system-ui, sans-serif;
+}
+
+body.sh { background: var(--tint); }
