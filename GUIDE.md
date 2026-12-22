@@ -1,6 +1,5 @@
 # Putting this portfolio on GitHub with your Hostinger domain
 
-Replace `uxadil.com` with your real domain and `abduladil10` with your GitHub username.
 
 ## Part 1: Publish the folder to GitHub (GitHub Desktop, already installed)
 
