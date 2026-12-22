@@ -46,6 +46,8 @@
 .kpi__icon svg { width: 60%; height: 60%; }
 .kpi__value { position: relative; font-weight: 500; font-size: 1.75cqw; line-height: 1.1; letter-spacing: -.01em; }
 .kpi__label { position: relative; font-weight: 400; font-size: .85cqw; letter-spacing: -.02em; text-transform: uppercase; }
+.kpi__note { position: relative; font: 500 .7cqw/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+.hero-note { margin-top: var(--space-4); font: 500 var(--text-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; opacity: .65; text-align: center; }
 .kpi--sun { --kpi-tone: #ffb703; --kpi-tone-solid: #ffb703; left: 6.4%; top: 50%; }
 .kpi--sea { --kpi-tone: #54cc8b; --kpi-tone-solid: #54cc8b; right: 7.4%; top: 21.6%; }
 .kpi--sea .kpi__value { font-size: 2cqw; }

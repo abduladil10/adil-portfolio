@@ -161,7 +161,7 @@
   }
 
   // ---- Work thumbnails: the picture eases from 1.25x down to 1x as its card scrolls up the screen
-  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.pcard__img img'));
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.proj__img img'));
   if (thumbs.length) {
     var state = thumbs.map(function () { return 1.25; });
     var ticking = false;
