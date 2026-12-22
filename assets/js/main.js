@@ -110,6 +110,7 @@
     spring(document.querySelector('.me'), -100, rise);
     spring(lede, 20, rise);
     spring(document.querySelector('.cue'), 20, rise);
+    spring(document.getElementById('ctas'), 20, rise);
     spring(document.getElementById('work'), 80, rise);
   }
 
@@ -160,30 +161,85 @@
     fades.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ---- Work thumbnails: the picture eases from 1.25x down to 1x as its card scrolls up the screen
-  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.proj__img img'));
-  if (thumbs.length) {
-    var state = thumbs.map(function () { return 1.25; });
-    var ticking = false;
-    var targetFor = function (img) {
-      var top = img.parentElement.getBoundingClientRect().top, vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (top - 0.6 * vh) / (0.5 * vh)));
-      return 1 + 0.25 * p;
+  // ---- Nav, top left: moves up to the top edge once the page scrolls, and marks the section you are in
+  var sitenav = document.getElementById('sitenav');
+  if (sitenav) {
+    var navLinks = Array.prototype.slice.call(sitenav.querySelectorAll('a[href^="#"]'));
+    var navTargets = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var navTick = false;
+    var navUpdate = function () {
+      navTick = false;
+      sitenav.classList.toggle('stuck', window.scrollY > 60);
+      var line = window.innerHeight * 0.4, cur = -1;
+      navTargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+      navLinks.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
-    var update = function () {
-      var busy = false;
-      thumbs.forEach(function (img, i) {
-        var t = reduce ? 1 : targetFor(img);
-        state[i] += (t - state[i]) * (reduce ? 1 : 0.14);
-        if (Math.abs(t - state[i]) > 0.001) busy = true; else state[i] = t;
-        img.style.transform = 'scale(' + state[i].toFixed(4) + ')';
+    window.addEventListener('scroll', function () { if (!navTick) { navTick = true; requestAnimationFrame(navUpdate); } }, { passive: true });
+    window.addEventListener('resize', navUpdate);
+    navUpdate();
+  }
+
+  // ---- Work: on roomy screens the section pins and shows one project at a time.
+  //      The image wipes up to the next one and the text fades over; scrolling back reverses it.
+  //      On narrow or short screens, or with reduced motion, it stays a simple stacked list.
+  var work = document.getElementById('work');
+  if (work) {
+    var slides = Array.prototype.slice.call(work.querySelectorAll('.proj'));
+    var bars = Array.prototype.slice.call(work.querySelectorAll('.work__bar'));
+    var nowEl = document.getElementById('workNow');
+    var N = slides.length, pinned = false, queued = false;
+    var roomy = window.matchMedia('(min-width: 1000px) and (min-height: 700px)');
+    var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
+    var ease = function (t) { return t * t * (3 - 2 * t); };
+    var wipe = function (k, u) { return k === 0 ? 1 : ease(clamp01((u - (k - 0.6)) / 0.4)); };
+
+    var renderWork = function () {
+      queued = false;
+      if (!pinned) return;
+      var unit = window.innerHeight * 1.2;
+      var u = Math.min(N - 1 + 0.4, Math.max(0, -work.getBoundingClientRect().top / unit));
+      var w = slides.map(function (_, k) { return wipe(k, u); });
+      var best = 0, bestO = -1;
+      slides.forEach(function (el, k) {
+        // the old text fades out in the first half of the wipe, the new text fades in during the second half
+        var o = (k === 0 ? 1 : clamp01((w[k] - 0.5) * 2)) * (1 - (k < N - 1 ? clamp01(w[k + 1] * 2) : 0));
+        var media = el.querySelector('.proj__media'), text = el.querySelector('.proj__text');
+        if (k > 0) media.style.clipPath = 'inset(' + ((1 - w[k]) * 100).toFixed(2) + '% 0 0 0 round 28px)';
+        text.style.opacity = o.toFixed(3);
+        text.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        if (o > bestO) { bestO = o; best = k; }
+        if (bars[k]) bars[k].style.setProperty('--fill', w[k].toFixed(3));
       });
-      if (busy) requestAnimationFrame(update); else ticking = false;
+      slides.forEach(function (el, k) { el.querySelector('.proj__text').inert = k !== best; });
+      if (nowEl) nowEl.textContent = ('0' + (best + 1)).slice(-2);
     };
-    var kick = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', kick);
-    kick();
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(renderWork); } };
+
+    var reset = function () {
+      slides.forEach(function (el) {
+        var media = el.querySelector('.proj__media'), text = el.querySelector('.proj__text');
+        media.style.clipPath = ''; text.style.opacity = ''; text.style.visibility = ''; text.inert = false;
+      });
+      bars.forEach(function (b) { b.style.removeProperty('--fill'); });
+    };
+    var setMode = function () {
+      var want = roomy.matches && !reduce;
+      if (want === pinned) { if (pinned) queue(); return; }
+      pinned = want;
+      work.classList.toggle('work--pinned', pinned);
+      if (pinned) queue(); else reset();
+    };
+    setMode();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', setMode);
+    if (roomy.addEventListener) roomy.addEventListener('change', setMode);
+
+    bars.forEach(function (b, k) {
+      b.addEventListener('click', function () {
+        var top = work.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top + k * window.innerHeight * 1.2 + 1, behavior: 'smooth' });
+      });
+    });
   }
 
   // ---- Seamless logo marquee

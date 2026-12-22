@@ -54,6 +54,13 @@
     <time class="clock" id="clock" aria-hidden="true">--:--:-- --</time>
   </header>
 
+  <nav class="sitenav" id="sitenav" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="https://drive.google.com/file/d/1szPaxB3lbcaclzq1DuieveKnER1lqprM/view?usp=sharing" target="_blank" rel="noopener">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
   <main id="top">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
@@ -65,75 +72,81 @@
         <p class="hero__lede" id="lede">
           <span class="w">I</span><span class="w">design</span><span class="w">web</span><span class="w">and</span><span class="w">mobile</span><span class="w">products,</span><span class="w">from</span><span class="w">research</span><span class="w">to</span><span class="w">development.</span><span class="w">Based</span><span class="w">in</span><span class="w">Ajman,</span><span class="w">UAE.</span><span class="w">Designing</span><span class="w">since</span><span class="w">2021.</span>
         </p>
+        <div class="hero__ctas" id="ctas">
+          <a class="hbtn hbtn--solid" href="#work">See the work</a>
+          <a class="hbtn hbtn--line" href="#contact">Get in touch</a>
+        </div>
       </div>
       <div class="hero__art" id="heroArt" aria-hidden="true"></div>
       <div class="cue" aria-hidden="true"><span>Scroll to explore</span><i class="cue__dot"><b class="cue__arrow"><svg viewBox="0 0 24 24"><path d="M 20.031 9.531 L 12.531 17.031 C 12.39 17.171 12.199 17.251 12 17.251 C 11.801 17.251 11.61 17.171 11.469 17.031 L 3.969 9.531 C 3.676 9.238 3.676 8.762 3.969 8.469 C 4.262 8.176 4.738 8.176 5.031 8.469 L 12 15.44 L 18.969 8.469 C 19.262 8.176 19.738 8.176 20.031 8.469 C 20.324 8.762 20.324 9.238 20.031 9.531 Z"/></svg></b></i></div>
     </section>
 
     <!-- Work -->
-    <section class="work" id="work" aria-labelledby="work-title">
-      <span class="tag" id="work-title">Work</span>
-      <div class="projects">
-        <article class="proj" aria-labelledby="proj-carbonminus">
-          <a class="proj__img" href="works/carbonminus.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/carbonminus.jpg" width="1400" height="722" loading="lazy" decoding="async" alt="CarbonMinus energy dashboard on a tablet"></a>
-          <div class="proj__body">
-            <p class="proj__count">01 / 04</p>
-            <h3 id="proj-carbonminus">CarbonMinus</h3>
-            <p class="proj__line">Industrial energy and carbon data, easy to act on</p>
-            <dl class="proj__meta">
-              <div><dt>Type</dt><dd>Client work. Designed during my time at Pangolin</dd></div>
-              <div><dt>Role</dt><dd>UI/UX designer</dd></div>
-              <div><dt>Platforms</dt><dd>Web app, website, mobile web</dd></div>
-            </dl>
-            <p class="proj__decision"><b>Decision</b>Refresh the dashboard, but keep it familiar for existing users.</p>
-            <a class="proj__go" href="works/carbonminus.html">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span class="visually-hidden">: CarbonMinus</span></a>
-          </div>
-        </article>
-        <article class="proj" aria-labelledby="proj-softwarehunt">
-          <a class="proj__img" href="works/softwarehunt.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/softwarehunt.jpg" width="1400" height="737" loading="lazy" decoding="async" alt="SoftwareHunt landing page on a laptop"></a>
-          <div class="proj__body">
-            <p class="proj__count">02 / 04</p>
-            <h3 id="proj-softwarehunt">SoftwareHunt</h3>
-            <p class="proj__line">A guided way for Indian SMEs to pick software</p>
-            <dl class="proj__meta">
-              <div><dt>Type</dt><dd>Client work, live. Designed during my time at Pangolin</dd></div>
-              <div><dt>Role</dt><dd>UI/UX designer</dd></div>
-              <div><dt>Platforms</dt><dd>Desktop web</dd></div>
-            </dl>
-            <p class="proj__decision"><b>Decision</b>Start with the problem, not the category.</p>
-            <a class="proj__go" href="works/softwarehunt.html">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span class="visually-hidden">: SoftwareHunt</span></a>
-          </div>
-        </article>
-        <article class="proj" aria-labelledby="proj-medovia">
-          <a class="proj__img" href="works/medovia.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/medovia.jpg" width="1400" height="830" loading="lazy" decoding="async" alt="Medovia exam practice app on a foldable phone"></a>
-          <div class="proj__body">
-            <p class="proj__count">03 / 04</p>
-            <h3 id="proj-medovia">Medovia</h3>
-            <p class="proj__line">Exam prep for doctors who study between shifts</p>
-            <dl class="proj__meta">
-              <div><dt>Type</dt><dd>Self-initiated, 2026</dd></div>
-              <div><dt>Role</dt><dd>Product designer</dd></div>
-              <div><dt>Platforms</dt><dd>Foldable, phone, web</dd></div>
-            </dl>
-            <p class="proj__decision"><b>Decision</b>Short sessions that remember, over full mock exams.</p>
-            <a class="proj__go" href="works/medovia.html">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span class="visually-hidden">: Medovia</span></a>
-          </div>
-        </article>
-        <article class="proj" aria-labelledby="proj-voltnook">
-          <a class="proj__img" href="works/voltnook.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/voltnook.jpg" width="1400" height="937" loading="lazy" decoding="async" alt="VoltNook charging app on a phone"></a>
-          <div class="proj__body">
-            <p class="proj__count">04 / 04</p>
-            <h3 id="proj-voltnook">VoltNook</h3>
-            <p class="proj__line">Fair EV charging for shared apartment bays</p>
-            <dl class="proj__meta">
-              <div><dt>Type</dt><dd>Self-initiated, 2026</dd></div>
-              <div><dt>Role</dt><dd>Product designer</dd></div>
-              <div><dt>Platforms</dt><dd>iOS, light and dark</dd></div>
-            </dl>
-            <p class="proj__decision"><b>Decision</b>One finish time beats four time slots.</p>
-            <a class="proj__go" href="works/voltnook.html">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span class="visually-hidden">: VoltNook</span></a>
-          </div>
-        </article>
+    <section class="work" id="work" aria-labelledby="work-title" style="--n:4">
+      <h2 class="visually-hidden" id="work-title">Work</h2>
+      <div class="work__stage">
+        <div class="projects">
+          <article class="proj" data-i="0" aria-labelledby="proj-carbonminus">
+            <div class="proj__text">
+              <h3 id="proj-carbonminus">CarbonMinus</h3>
+              <p class="proj__line">Industrial energy and carbon data, easy to act on</p>
+              <dl class="proj__meta">
+                <div><dt>Type</dt><dd>Client work. Designed during my time at Pangolin</dd></div>
+                <div><dt>Role</dt><dd>UI/UX designer</dd></div>
+                <div><dt>Platforms</dt><dd>Web app, website, mobile web</dd></div>
+                <div><dt>Decision</dt><dd>Refresh the dashboard, but keep it familiar for existing users.</dd></div>
+              </dl>
+              <a class="proj__go" href="works/carbonminus.html">Read case study<span class="visually-hidden">: CarbonMinus</span></a>
+            </div>
+            <a class="proj__media" href="works/carbonminus.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/carbonminus.jpg" width="1400" height="722" loading="lazy" decoding="async" alt="CarbonMinus energy dashboard on a tablet"></a>
+          </article>
+          <article class="proj" data-i="1" aria-labelledby="proj-softwarehunt">
+            <div class="proj__text">
+              <h3 id="proj-softwarehunt">SoftwareHunt</h3>
+              <p class="proj__line">A guided way for Indian SMEs to pick software</p>
+              <dl class="proj__meta">
+                <div><dt>Type</dt><dd>Client work, live. Designed during my time at Pangolin</dd></div>
+                <div><dt>Role</dt><dd>UI/UX designer</dd></div>
+                <div><dt>Platforms</dt><dd>Desktop web</dd></div>
+                <div><dt>Decision</dt><dd>Start with the problem, not the category.</dd></div>
+              </dl>
+              <a class="proj__go" href="works/softwarehunt.html">Read case study<span class="visually-hidden">: SoftwareHunt</span></a>
+            </div>
+            <a class="proj__media" href="works/softwarehunt.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/softwarehunt.jpg" width="1400" height="968" loading="lazy" decoding="async" alt="SoftwareHunt landing page on a laptop"></a>
+          </article>
+          <article class="proj" data-i="2" aria-labelledby="proj-medovia">
+            <div class="proj__text">
+              <h3 id="proj-medovia">Medovia</h3>
+              <p class="proj__line">Exam prep for doctors who study between shifts</p>
+              <dl class="proj__meta">
+                <div><dt>Type</dt><dd>Self-initiated, 2026</dd></div>
+                <div><dt>Role</dt><dd>Product designer</dd></div>
+                <div><dt>Platforms</dt><dd>Foldable, phone, web</dd></div>
+                <div><dt>Decision</dt><dd>Short sessions that remember, over full mock exams.</dd></div>
+              </dl>
+              <a class="proj__go" href="works/medovia.html">Read case study<span class="visually-hidden">: Medovia</span></a>
+            </div>
+            <a class="proj__media" href="works/medovia.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/medovia.jpg" width="1400" height="830" loading="lazy" decoding="async" alt="Medovia exam practice app on a foldable phone"></a>
+          </article>
+          <article class="proj" data-i="3" aria-labelledby="proj-voltnook">
+            <div class="proj__text">
+              <h3 id="proj-voltnook">VoltNook</h3>
+              <p class="proj__line">Fair EV charging for shared apartment bays</p>
+              <dl class="proj__meta">
+                <div><dt>Type</dt><dd>Self-initiated, 2026</dd></div>
+                <div><dt>Role</dt><dd>Product designer</dd></div>
+                <div><dt>Platforms</dt><dd>iOS, light and dark</dd></div>
+                <div><dt>Decision</dt><dd>One finish time beats four time slots.</dd></div>
+              </dl>
+              <a class="proj__go" href="works/voltnook.html">Read case study<span class="visually-hidden">: VoltNook</span></a>
+            </div>
+            <a class="proj__media" href="works/voltnook.html" tabindex="-1" aria-hidden="true"><img src="assets/img/work/voltnook.jpg" width="1400" height="937" loading="lazy" decoding="async" alt="VoltNook charging app on a phone"></a>
+          </article>
+        </div>
+        <div class="work__ui" aria-label="Project navigation">
+          <span class="work__count" aria-live="polite"><b id="workNow">01</b> / 04</span>
+          <div class="work__bars"><button type="button" class="work__bar" data-go="0" aria-label="Go to project 1: CarbonMinus"><i></i></button><button type="button" class="work__bar" data-go="1" aria-label="Go to project 2: SoftwareHunt"><i></i></button><button type="button" class="work__bar" data-go="2" aria-label="Go to project 3: Medovia"><i></i></button><button type="button" class="work__bar" data-go="3" aria-label="Go to project 4: VoltNook"><i></i></button></div>
+        </div>
       </div>
     </section>
 
