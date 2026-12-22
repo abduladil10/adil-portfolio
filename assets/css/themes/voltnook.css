@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Theme: VoltNook
+   A dark, quiet product story with one electric green. Re-points the system
+   tokens so the same layout and component layers render in this palette.
+   ========================================================================== */
+
+:root {
+  --green: #00df81;
+  --green-soft: #2cc295;
+  --green-deep: #03624c;
+  --bg-a: #121212;
+  --bg-b: #191919;
+  --bg-c: #202020;
+  --card: #222222;
+  --card-line: #333333;
+  --text: #f1f7f6;
+
+  --navy: var(--bg-a);
+  --navy-2: var(--bg-b);
+  --navy-3: var(--bg-c);
+  --blue: var(--green);
+  --sky: var(--green);
+  --baby: #7af0bb;
+  --steel: var(--green);
+  --sun: var(--green);
+
+  --ink: var(--text);
+  --muted: #a6a6a6;
+  --faint: #8a8a8a;
+  --line: var(--card-line);
+  --paper: var(--bg-b);
+  --tint: var(--bg-a);
+  --tint-blue: var(--card);
+
+  --on-navy-muted: #a6a6a6;
+  --on-navy-soft: var(--text);
+  --on-navy-line: rgba(255, 255, 255, .12);
+
+  --shadow-card: none;
+  --shadow-soft: none;
+  --shadow-media: 0 30px 80px rgba(0, 0, 0, .5);
+
+  --text-display: clamp(2.25rem, 1.15rem + 4.2vw, 4.875rem);   /* 36 → 78 */
+  --text-statement: clamp(1.75rem, 1.05rem + 2.4vw, 3.6rem);   /* 28 → 58 */
+  --text-chapter: clamp(2.5rem, 1.3rem + 4.2vw, 4.125rem);     /* 40 → 66 */
+  --text-eyebrow: clamp(.8125rem, .6rem + .6vw, 1.4rem);       /* 13 → 22 */
+  --text-note: clamp(1.125rem, 1rem + .6vw, 1.5rem);           /* handwritten notes */
+  --tracking-label: .08em;
+}
+
+body.vn { background: var(--bg-a); color: var(--text); }

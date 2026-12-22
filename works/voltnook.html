@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoltNook: EV charging for shared apartment bays | Abdul Adil T P</title>
+  <meta name="description" content="A self-initiated case study: VoltNook, an iOS app for booking shared EV charging bays in apartment buildings. Ready-by booking, a queue that asks first, fault handling and a twenty-screen app flow.">
+  <meta name="theme-color" content="#121212">
+  <link rel="canonical" href="https://uxadil.com/works/voltnook.html">
+  <link rel="icon" href="../assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VoltNook: EV charging for shared apartment bays">
+  <meta property="og:description" content="One finish time instead of four slots, a queue that asks first, and a bay that frees when the charger sees the cable out.">
+  <meta property="og:url" content="https://uxadil.com/works/voltnook.html">
+  <meta property="og:image" content="https://uxadil.com/assets/img/voltnook/hero-phone.jpg">
+  <link rel="preload" href="../assets/fonts/cs/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/cs/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/system/tokens.css">
+  <link rel="stylesheet" href="../assets/css/themes/voltnook.css">
+  <link rel="stylesheet" href="../assets/css/system/base.css">
+  <link rel="stylesheet" href="../assets/css/system/layout.css">
+  <link rel="stylesheet" href="../assets/css/system/components.css">
+  <link rel="stylesheet" href="../assets/css/case-study-app.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="vn">
+  <a class="skip-link" href="#main">Skip to the case study</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__back" href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back to work
+      </a>
+      <span class="site-header__title">Case study · VoltNook</span>
+    </div>
+    <div class="site-header__progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- 01 · Hero -->
+    <section class="section vn-hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 class="display vn-hero__title" id="hero-title">EV charging for shared apartment bays</h1>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product designer</dd></div>
+          <div><dt>Scope</dt><dd>Research to UI</dd></div>
+          <div><dt>Platforms</dt><dd>iOS, light and dark</dd></div>
+          <div><dt>Type</dt><dd class="hl">Self-initiated, 2026</dd></div>
+        </dl>
+        <figure class="vn-hero__photo">
+          <img src="../assets/img/voltnook/hero-phone.jpg" width="1800" height="1230" alt="A hand holding an iPhone that shows the VoltNook home screen: eleven of fourteen bays free, with photos of bays 04, 01 and 02">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 · The problem -->
+    <section class="section s-a vn-problem" id="problem" aria-labelledby="problem-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">The problem</p>
+          <h2 class="title" id="problem-title">Apartments are where EV charging gets <span class="hl">hard</span></h2>
+        </header>
+        <div class="bento">
+          <div class="bento__home card">
+            <p>Can charge at home, US EV drivers</p>
+            <div class="bar-row"><span>Houses</span><b>94%</b><div class="bar-track" role="img" aria-label="94 percent"><i style="--v:94%"></i></div></div>
+            <div class="bar-row"><span>Apartments</span><b class="hl">About half</b><div class="bar-track bar-track--green" role="img" aria-label="About half"><i style="--v:50%"></i></div></div>
+            <p class="source">Source: Energy Innovation, multifamily EV charging report</p>
+          </div>
+          <article class="stat-card card">
+            <b>1 in 3</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p>EV owners in China rely on shared residential chargers</p>
+            <small>IEA Global EV Outlook 2026 (2025 survey)</small>
+          </article>
+          <article class="stat-card card">
+            <b>1 in 3</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p>US households live in multifamily buildings</p>
+            <small>Harvard Salata Institute, 2026</small>
+          </article>
+          <div class="cases">
+            <article class="case card"><p class="mono-label">India · 2022</p><p>A couple took their owners’ association to court over a blocked charger.</p><small>Onmanorama · Kerala, India · Aug 2022</small></article>
+            <article class="case card"><p class="mono-label">USA · 2026</p><p>Apartment buildings now share Level 2 bays through reservation software.</p><small>California Energy Commission · 2026</small></article>
+            <article class="case card"><p class="mono-label">India</p><p>Cars stay plugged in long after they are full, and block the next driver.</p><small>NoBrokerHood · India</small></article>
+          </div>
+        </div>
+        <p class="hand">real sources, paraphrased</p>
+      </div>
+    </section>
+
+    <!-- 04 · About -->
+    <section class="section s-b vn-about" id="about" aria-labelledby="about-title">
+      <div class="container reveal">
+        <h2 class="statement" id="about-title">VoltNook books shared EV bays in apartment buildings, <span class="dim">so neighbours stop guessing</span> <span class="hl">who is next.</span></h2>
+        <dl class="setting-stats card">
+          <div><dt>200</dt><dd>flats in one building</dd></div>
+          <div><dt>32</dt><dd>EVs, cars and scooters</dd></div>
+          <div><dt>8</dt><dd>shared bays</dd></div>
+        </dl>
+        <p class="mono-label">The setting is an assumption</p>
+        <figure class="photo-card"><img src="../assets/img/voltnook/garage.jpg" width="1700" height="956" alt="A basement garage with numbered bays 03, 04 and 05, wall chargers, and an SUV plugged in at bay 04" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 05 · Objective -->
+    <section class="section s-a" id="objective" aria-labelledby="objective-title">
+      <div class="container reveal objective2">
+        <div>
+          <p class="eyebrow">Objective</p>
+          <h2 id="objective-title">Let any resident see, book and hand over a bay without a group chat.</h2>
+        </div>
+        <div>
+          <p class="eyebrow">What I would measure</p>
+          <h2>Task success, time to book, errors and ease, 1 to 7.</h2>
+          <p class="note">Results pending until real sessions run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Why another booking app -->
+    <section class="section s-b" id="why-another" aria-labelledby="why-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Why another booking app</p>
+          <h2 class="title" id="why-title">Charging apps find a plug. None of them <span class="hl">share</span> one.</h2>
+        </header>
+        <div class="matrix card">
+          <table>
+            <caption class="visually-hidden">What public charging apps, residential booking tools, community apps and VoltNook each do.</caption>
+            <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Public charging apps</th><th scope="col">Residential booking tools</th><th scope="col">Community apps</th><th scope="col">VoltNook</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Built for</th><td data-label="Public charging apps">Finding a plug across a city</td><td data-label="Residential booking tools">Reserving a shared bay in a building</td><td data-label="Community apps">Clubhouse and court booking</td><td data-label="VoltNook">Fair turns at shared bays</td></tr>
+              <tr><th scope="row">Where it works</th><td data-label="Public charging apps">Public networks</td><td data-label="Residential booking tools">Mostly US and UK buildings</td><td data-label="Community apps">Housing-society apps</td><td data-label="VoltNook">Any building with shared bays</td></tr>
+              <tr><th scope="row">What it misses here</th><td data-label="Public charging apps">Neighbours and turns</td><td data-label="Residential booking tools">Scooters on wall sockets</td><td data-label="Community apps">Live charger state</td><td data-label="VoltNook">Ready by, a queue, an offline code</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Sources: public product pages and the California Energy Commission 2026 report. Feature detail still to verify hands-on.</p>
+      </div>
+    </section>
+
+    <!-- 07 · Hypothesis -->
+    <section class="section s-a vn-hyp" id="hypothesis" aria-labelledby="hypothesis-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Feature hypothesis</p>
+          <h2 class="title" id="hypothesis-title">For a shared bay, <span class="hl">one finish time</span> beats four time slots.</h2>
+        </header>
+        <div class="hyp">
+          <div class="hyp__old">
+            <p class="mono-label" style="color:#8c8c8c">What others give</p>
+            <ul><li>22:00 – 00:00</li><li>00:00 – 02:00</li><li>02:00 – 04:00</li><li>04:00 – 06:00</li></ul>
+          </div>
+          <div class="hyp__new">
+            <p class="mono-label">What we give</p>
+            <p>Ready by</p>
+            <b>07:00</b>
+          </div>
+        </div>
+        <p class="hand">one question,<br>not four bookings</p>
+      </div>
+    </section>
+
+    <!-- 08 · Two ways in -->
+    <section class="section s-b" id="two-ways" aria-labelledby="two-ways-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Two ways in</p>
+          <h2 class="title" id="two-ways-title">Book for tonight, or wait in line <span class="hl">right now</span></h2>
+        </header>
+        <div class="two-ways">
+          <div>
+            <article class="way card">
+              <h3 class="mono-label">Book ahead</h3>
+              <ol>
+                <li><b>When</b><span>Tonight, or up to 48 h ahead</span></li>
+                <li><b>You pick</b><span>A finish time: ready by 07:00</span></li>
+                <li><b>If you are late</b><span>10 minutes of grace</span></li>
+                <li><b>It ends</b><span>When the charger sees the cable out</span></li>
+              </ol>
+            </article>
+            <article class="way way--wait card">
+              <h3 class="mono-label">No bay free</h3>
+              <ol>
+                <li><b>When</b><span>Right now, every bay taken</span></li>
+                <li><b>You pick</b><span>Join the line, see your place</span></li>
+                <li><b>If you are late</b><span>10 minutes to accept an offer</span></li>
+                <li><b>It ends</b><span>With an offer, or you leave the line</span></li>
+              </ol>
+            </article>
+          </div>
+          <div class="two-ways__phones">
+            <img src="../assets/img/voltnook/phone-p04-pick.png" width="581" height="1081" alt="The pick a time screen with a ready by time of 07:00" loading="lazy">
+            <img src="../assets/img/voltnook/phone-p15-queue.png" width="640" height="1189" alt="The queue screen: you are 2nd in the queue" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Product strategy -->
+    <section class="section s-a vn-strategy" id="strategy" aria-labelledby="strategy-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Product strategy</p>
+          <h2 class="title" id="strategy-title">Two-hour slots were easier to build, and <span class="hl">wrong</span> for overnight</h2>
+        </header>
+        <div class="approaches">
+          <article class="approach card">
+            <h3>Approach 1 · Two-hour blocks</h3>
+            <p class="approach__big" aria-hidden="true">2h × 4</p>
+            <div class="approach__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>Four bookings for one night</p>
+          </article>
+          <article class="approach approach--chosen card">
+            <h3>Approach 2 · Ready by</h3>
+            <p class="approach__big" aria-hidden="true">07:00</p>
+            <div class="approach__strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>One question, the app fits the night</p>
+          </article>
+        </div>
+        <p class="decision-note"><b>Decision:</b> ready by is the default, with slots one tap away, because overnight sessions run 6 to 9 hours.</p>
+        <div class="phones-card card">
+          <img src="../assets/img/voltnook/phone-p05-review.png" width="581" height="1081" alt="The review booking screen with every rule on one card" loading="lazy">
+          <img src="../assets/img/voltnook/phone-p07-booked.png" width="581" height="1081" alt="The booked screen with a reference, a reminder and an offline bay code" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Challenges -->
+    <section class="section s-b" id="challenges" aria-labelledby="challenges-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Challenges</p>
+          <h2 class="title" id="challenges-title">Three problems every shared basement <span class="hl">keeps throwing</span></h2>
+        </header>
+        <div class="vn-challenges">
+          <article class="vn-challenge card"><div><h3>Problem 01</h3><p>Nobody can see when a bay frees up.</p></div><div><h4>So I</h4><p>Gave every bay a 24-hour strip you read before walking down.</p></div></article>
+          <article class="vn-challenge card"><div><h3>Problem 02</h3><p>Basements lose signal just as you plug in.</p></div><div><h4>So I</h4><p>Added a six-digit bay code that works offline.</p></div></article>
+          <article class="vn-challenge card"><div><h3>Problem 03</h3><p>Full cars stay parked and block the next neighbour.</p></div><div><h4>So I</h4><p>Freed the bay only when the charger sees the cable out.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Contents -->
+    <section class="section s-a vn-contents" aria-labelledby="contents-title">
+      <div class="container reveal">
+        <h2 id="contents-title">In this case study we’ll <span class="hl">see:</span></h2>
+        <nav aria-label="Chapters">
+          <ol>
+            <li><a href="#chapter-1">Ready by, not slots</a></li>
+            <li><a href="#chapter-2">A queue that asks first</a><span class="hand hand--left">rules are a proposal<br>for each building</span></li>
+            <li><a href="#chapter-3">When a bay fails</a></li>
+            <li><a href="#app-flow">The whole app, start to end</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="section s-c" id="chapter-1" aria-labelledby="chapter-1-title">
+      <div class="container reveal opener">
+        <div class="opener__text">
+          <p class="eyebrow">Chapter 1</p>
+          <h2 id="chapter-1-title">Ready by, not time slots</h2>
+        </div>
+        <div class="opener__phone"><img src="../assets/img/voltnook/phone-a1-pick.png" width="860" height="1580" alt="The pick a time screen, ready by 07:00" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section s-b flow-section" aria-labelledby="flow-1-title">
+      <div class="container reveal">
+        <header class="section-head"><h2 class="eyebrow" id="flow-1-title">The flow</h2></header>
+        <ol class="flow">
+          <li><img src="../assets/img/voltnook/phone-p02-bays.png" width="581" height="1081" alt="Bays on B1, a list of bays that fit your vehicle" loading="lazy"><p class="flow__cap"><b>01</b>Bays</p></li>
+          <li><img src="../assets/img/voltnook/phone-p03-bay04.png" width="581" height="1081" alt="Bay 04 with power, rate and today’s 24-hour strip" loading="lazy"><p class="flow__cap"><b>02</b>Bay 04</p></li>
+          <li><img src="../assets/img/voltnook/phone-p04-pick.png" width="581" height="1081" alt="Pick a time, ready by 07:00" loading="lazy"><p class="flow__cap"><b>03</b>Pick a time</p></li>
+          <li><img src="../assets/img/voltnook/phone-p05-review.png" width="581" height="1081" alt="Review booking" loading="lazy"><p class="flow__cap"><b>04</b>Review</p></li>
+          <li><img src="../assets/img/voltnook/phone-p07-booked.png" width="581" height="1081" alt="Booked, with a reference and an offline bay code" loading="lazy"><p class="flow__cap"><b>05</b>Booked</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bleed" aria-label="Photo of the pick a time screen in use">
+      <img src="../assets/img/voltnook/mock-pick-a-time.jpg" width="1800" height="1199" alt="A person holding a phone on a street covered in autumn leaves, showing the pick a time screen with 07:00" loading="lazy">
+    </section>
+
+    <section class="section s-a" id="annot-1" aria-labelledby="annot-1-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="annot-1-title">The pick a time screen, annotated</h2>
+        <div class="annot-phone">
+          <div class="annot-phone__side annot-phone__side--l">
+            <p class="hand hand--right" style="--y: 4%">slots stay one<br>tap away</p>
+            <p class="hand hand--right" style="--y: 24%">one finish time,<br>the app does the maths</p>
+            <p class="hand hand--right" style="--y: 66%">only bays that fit<br>your vehicle</p>
+          </div>
+          <div class="annot-phone__phone"><img src="../assets/img/voltnook/phone-a1-pick.png" width="860" height="1580" alt="The pick a time screen: a Time slot and Ready by toggle, a date row, 07:00, a night strip and three bays" loading="lazy"></div>
+          <div class="annot-phone__side annot-phone__side--r">
+            <p class="hand hand--left" style="--y: 12%">48 hours ahead,<br>no further</p>
+            <p class="hand hand--left" style="--y: 45%">the night as one<br>block, not four</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section s-b" id="review" aria-labelledby="review-title">
+      <div class="container reveal dec">
+        <div class="dec__text">
+          <p class="eyebrow">Review</p>
+          <h2 class="title" id="review-title">Every rule shows up before you confirm</h2>
+          <p class="lead">Grace period, cancel deadline and price sit on one card.</p>
+          <p class="decision-note"><b>Decision:</b> show the grace rule at review, so a late arrival is never a surprise.</p>
+        </div>
+        <div class="dec__phone"><img src="../assets/img/voltnook/phone-p05-review.png" width="581" height="1081" alt="The review booking screen" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section s-a" id="pickers" aria-labelledby="pickers-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Three ways to pick a time</p>
+          <h2 class="title" id="pickers-title">Three pickers, one of them asks what residents <span class="hl">actually know</span></h2>
+        </header>
+        <div class="pickers">
+          <article class="picker card"><h3>Option 1</h3><div class="picker__demo" aria-hidden="true"><div class="grid24"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p>A 24-slot grid</p></article>
+          <article class="picker card"><h3>Option 2</h3><div class="picker__demo" aria-hidden="true"><div class="range"><span>22:00</span><span style="color:#8c8c8c">→</span><span>07:00</span></div><div class="range-bar"></div></div><p>A time range picker</p></article>
+          <article class="picker picker--chosen card"><h3>Option 3</h3><div class="picker__demo" aria-hidden="true"><small>Ready by</small><span class="ready">07:00</span><div class="strip"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div><p>Ready by</p></article>
+        </div>
+        <p class="decision-note"><b>Decision:</b> ready by, because it asks the one thing residents know: when they leave.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="section s-green" id="chapter-2" aria-labelledby="chapter-2-title">
+      <div class="container reveal opener">
+        <div class="opener__text">
+          <p class="eyebrow">Chapter 2</p>
+          <h2 id="chapter-2-title">A queue that asks first</h2>
+        </div>
+        <div class="opener__phone"><img src="../assets/img/voltnook/phone-a2-queue.png" width="860" height="1580" alt="The queue screen, your place in line" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section s-b flow-section" aria-labelledby="flow-2-title">
+      <div class="container reveal">
+        <header class="section-head"><h2 class="eyebrow" id="flow-2-title">The flow</h2></header>
+        <ol class="flow flow--4">
+          <li><img src="../assets/img/voltnook/phone-p14-nobays.png" width="581" height="1081" alt="No bays free, with the next free times" loading="lazy"><p class="flow__cap"><b>01</b>No bays free</p></li>
+          <li><img src="../assets/img/voltnook/phone-p15-queue.png" width="640" height="1189" alt="In the queue, your place in line" loading="lazy"><p class="flow__cap"><b>02</b>In the queue</p></li>
+          <li><img src="../assets/img/voltnook/phone-p16-turn.png" width="581" height="1081" alt="Your turn, a bay held for ten minutes" loading="lazy"><p class="flow__cap"><b>03</b>Your turn</p></li>
+          <li><img src="../assets/img/voltnook/phone-x-ch2-booked.png" width="581" height="1081" alt="Booked, after accepting the offer" loading="lazy"><p class="flow__cap"><b>04</b>Booked</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section s-a" id="annot-2" aria-labelledby="annot-2-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="annot-2-title">The queue screen, annotated</h2>
+        <div class="annot-phone">
+          <div class="annot-phone__side annot-phone__side--l">
+            <p class="hand hand--right" style="--y: 6%">home stays<br>underneath</p>
+            <p class="hand hand--right" style="--y: 45%">a timer you can<br>read from the door</p>
+            <p class="hand hand--right" style="--y: 78%">the rule, in<br>one line</p>
+          </div>
+          <div class="annot-phone__phone"><img src="../assets/img/voltnook/phone-a2-queue.png" width="860" height="1580" alt="The your turn screen: a sheet over home, a ten minute timer and accept or pass buttons" loading="lazy"></div>
+          <div class="annot-phone__side annot-phone__side--r">
+            <p class="hand hand--left" style="--y: 29%">your turn, said<br>plainly first</p>
+            <p class="hand hand--left" style="--y: 67%">pass without<br>any guilt</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section s-b" id="in-the-queue" aria-labelledby="in-the-queue-title">
+      <div class="container reveal dec">
+        <div class="dec__text">
+          <p class="eyebrow">In the queue</p>
+          <h2 class="title" id="in-the-queue-title">No fake estimates, just your place in line</h2>
+          <p class="lead">Position is certain. A guessed wait time is not.</p>
+          <p class="decision-note"><b>Decision:</b> show position and hold a bay for 10 minutes, so offers stay fair when nobody can predict a finish.</p>
+        </div>
+        <div class="dec__phone"><img src="../assets/img/voltnook/phone-p15-queue.png" width="640" height="1189" alt="The in the queue screen" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section s-a" id="rejected" aria-labelledby="rejected-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Rejected flow 1/1</p>
+          <h2 class="title" id="rejected-title">Auto-assigning a bay at 02:00 wastes it</h2>
+        </header>
+        <ol class="reject">
+          <li>
+            <p class="mono-label">Step 1</p>
+            <div class="reject__scene card"><div class="notif"><small>VoltNook · now</small><b>Bay 06 assigned to you</b></div></div>
+            <p class="reject__time"><small>At</small>02:04</p>
+            <p>Bay 06 assigned to you</p>
+          </li>
+          <li>
+            <p class="mono-label">Step 2</p>
+            <div class="reject__scene card"><span class="zzz" aria-hidden="true">zzz</span></div>
+            <p class="reject__time"><small>At</small>02:04</p>
+            <p>The resident is asleep</p>
+          </li>
+          <li>
+            <p class="mono-label">Step 3</p>
+            <div class="reject__scene card"><div class="bay-card"><b>Bay 06</b><small>empty · 5 h</small></div></div>
+            <p class="reject__time"><small>At</small>07:00</p>
+            <p>Bay 06 sat empty all night</p>
+          </li>
+        </ol>
+        <p class="decision-note"><b>Decision:</b> ask first, because a bay given to someone asleep is a bay wasted.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="section s-c" id="chapter-3" aria-labelledby="chapter-3-title">
+      <div class="container reveal opener opener--photo">
+        <div class="photo-bg" aria-hidden="true"><img src="../assets/img/voltnook/chapter-3-bay.jpg" width="1024" height="1024" alt="" loading="lazy"></div>
+        <div class="opener__text">
+          <p class="eyebrow">Chapter 3</p>
+          <h2 id="chapter-3-title">When a bay fails at 2 am</h2>
+        </div>
+        <div class="opener__phone"><img src="../assets/img/voltnook/phone-a3-fault.png" width="860" height="1580" alt="The bay fault screen, moving you to the nearest bay" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section s-b flow-section" aria-labelledby="flow-3-title">
+      <div class="container reveal">
+        <header class="section-head"><h2 class="eyebrow" id="flow-3-title">The flow</h2></header>
+        <ol class="flow">
+          <li><img src="../assets/img/voltnook/phone-p11-live.png" width="581" height="1081" alt="A live charging session" loading="lazy"><p class="flow__cap"><b>01</b>Charging</p></li>
+          <li><img src="../assets/img/voltnook/phone-p12-extend.png" width="581" height="1081" alt="Extend is blocked because a neighbour is next" loading="lazy"><p class="flow__cap"><b>02</b>Extend, blocked</p></li>
+          <li><img src="../assets/img/voltnook/phone-p18-fault.png" width="581" height="1081" alt="Bay fault, with a move to the nearest bay" loading="lazy"><p class="flow__cap"><b>03</b>Bay fault</p></li>
+          <li><img src="../assets/img/voltnook/phone-x-ch3-moved.png" width="581" height="1081" alt="Moved and booked in the new bay" loading="lazy"><p class="flow__cap"><b>04</b>Moved, booked</p></li>
+          <li><img src="../assets/img/voltnook/phone-p13-done.png" width="640" height="1189" alt="Session done, full and still parked" loading="lazy"><p class="flow__cap"><b>05</b>Session done</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bleed" aria-label="Photo of a live charging session">
+      <img src="../assets/img/voltnook/mock-live-session.jpg" width="1800" height="1200" alt="A phone held next to a charging cable, showing a live VoltNook session" loading="lazy">
+    </section>
+
+    <section class="section s-a" id="annot-3" aria-labelledby="annot-3-title">
+      <div class="container reveal">
+        <h2 class="visually-hidden" id="annot-3-title">The bay fault screen, annotated</h2>
+        <div class="annot-phone">
+          <div class="annot-phone__side annot-phone__side--l">
+            <p class="hand hand--right" style="--y: 21%">never counted as<br>a no-show</p>
+            <p class="hand hand--right" style="--y: 58%">building management<br>is told for you</p>
+          </div>
+          <div class="annot-phone__phone"><img src="../assets/img/voltnook/phone-a3-fault.png" width="860" height="1580" alt="The bay fault screen: what happened in plain words, the nearest bay that fits and what management has been told" loading="lazy"></div>
+          <div class="annot-phone__side annot-phone__side--r">
+            <p class="hand hand--left" style="--y: 8%">says what happened,<br>in plain words</p>
+            <p class="hand hand--left" style="--y: 43%">the nearest bay<br>that fits your car</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section s-b" id="release" aria-labelledby="release-title">
+      <div class="container reveal dec">
+        <div class="dec__text">
+          <p class="eyebrow">Release</p>
+          <h2 class="title" id="release-title">A bay frees when the cable is out, not when you tap</h2>
+          <p class="lead">Full, still parked sits between charging and free.</p>
+          <p class="decision-note"><b>Decision:</b> wait for the charger, so the next neighbour never finds a blocked bay.</p>
+        </div>
+        <div class="dec__phone"><img src="../assets/img/voltnook/phone-p13-done.png" width="640" height="1189" alt="The session done screen: full, still parked, until the charger sees the cable out" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- App flow -->
+    <section class="section s-c app-intro" id="app-flow" aria-labelledby="app-flow-title">
+      <div class="container reveal">
+        <p class="eyebrow">The app flow</p>
+        <h2 id="app-flow-title">One resident, start to end: twenty screens in five parts</h2>
+        <p class="lead">Each part follows the same evening for Arjun and Bay 04. Edge cases sit where they happen.</p>
+        <nav aria-label="Parts of the app flow">
+          <ol class="parts">
+            <li><a href="#flow-find"><b>01</b>Find and book</a></li>
+            <li><a href="#flow-after"><b>02</b>After booking</a></li>
+            <li><a href="#flow-charge"><b>03</b>Charge</a></li>
+            <li><a href="#flow-queue"><b>04</b>No bay free</a></li>
+            <li><a href="#flow-faults"><b>05</b>Faults and you</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section s-a app-row" id="flow-find" aria-labelledby="flow-find-title">
+      <div class="container reveal">
+        <header class="section-head"><p class="eyebrow">App flow · 01 / 05</p><h2 id="flow-find-title">Find a bay and book it, ready by morning</h2></header>
+        <ol class="flow">
+          <li><img src="../assets/img/voltnook/phone-p01-home.png" width="581" height="1081" alt="Home: free bays at a glance with a photo of every bay" loading="lazy"><p class="flow__cap"><b>01</b>Home</p><p class="flow__desc">Free bays at a glance, with a photo of every bay.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p02-bays.png" width="581" height="1081" alt="Bays on B1" loading="lazy"><p class="flow__cap"><b>02</b>Bays on B1</p><p class="flow__desc">Only bays that fit your car and connector.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p03-bay04.png" width="581" height="1081" alt="Bay 04" loading="lazy"><p class="flow__cap"><b>03</b>Bay 04</p><p class="flow__desc">Power, rate and today’s 24-hour strip before you commit.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p04-pick.png" width="581" height="1081" alt="Pick a time" loading="lazy"><p class="flow__cap"><b>04</b>Pick a time</p><p class="flow__desc">Say when you leave. The app fits the session.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p05-review.png" width="581" height="1081" alt="Review booking" loading="lazy"><p class="flow__cap"><b>05</b>Review</p><p class="flow__desc">Grace period, cancel deadline and charge on one card.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section s-b app-row" id="flow-after" aria-labelledby="flow-after-title">
+      <div class="container reveal">
+        <header class="section-head"><p class="eyebrow">App flow · 02 / 05</p><h2 id="flow-after-title">Booked, and still easy to change</h2></header>
+        <ol class="flow flow--4">
+          <li><img src="../assets/img/voltnook/phone-p06-taken.png" width="581" height="1081" alt="Slot just taken, with the closest fits" loading="lazy"><p class="flow__cap"><b>06</b>Slot just taken</p><p class="flow__desc">If a neighbour books first, you see the closest fits instead.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p07-booked.png" width="581" height="1081" alt="Booked" loading="lazy"><p class="flow__cap"><b>07</b>Booked</p><p class="flow__desc">A reference, a reminder and an offline bay code.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p08-details.png" width="581" height="1081" alt="Booking details" loading="lazy"><p class="flow__cap"><b>08</b>Booking details</p><p class="flow__desc">Countdown, grace rule and the code in one place.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p09-cancel.png" width="581" height="1081" alt="Cancel" loading="lazy"><p class="flow__cap"><b>09</b>Cancel</p><p class="flow__desc">One confirm, and the bay goes back to neighbours.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section s-a app-row" id="flow-charge" aria-labelledby="flow-charge-title">
+      <div class="container reveal">
+        <header class="section-head"><p class="eyebrow">App flow · 03 / 05</p><h2 id="flow-charge-title">Plug in, tap once, go upstairs</h2></header>
+        <ol class="flow flow--4">
+          <li><img src="../assets/img/voltnook/phone-p10-start.png" width="581" height="1081" alt="Start at the bay" loading="lazy"><p class="flow__cap"><b>10</b>Start at the bay</p><p class="flow__desc">Scan the bay QR, or type the code with no signal.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p11-live.png" width="581" height="1081" alt="Live session" loading="lazy"><p class="flow__cap"><b>11</b>Live session</p><p class="flow__desc">Charge, energy and cost, on track for ready by 07:00.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p12-extend.png" width="581" height="1081" alt="Extend, blocked" loading="lazy"><p class="flow__cap"><b>12</b>Extend, blocked</p><p class="flow__desc">A neighbour is next, so extending is not offered.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p13-done.png" width="640" height="1189" alt="Session done" loading="lazy"><p class="flow__cap"><b>13</b>Session done</p><p class="flow__desc">Full, still parked, until the charger sees the cable out.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section s-b app-row" id="flow-queue" aria-labelledby="flow-queue-title">
+      <div class="container reveal">
+        <header class="section-head"><p class="eyebrow">App flow · 04 / 05</p><h2 id="flow-queue-title">Every bay is taken, so you wait in line</h2></header>
+        <ol class="flow flow--4">
+          <li><img src="../assets/img/voltnook/phone-p14-nobays.png" width="581" height="1081" alt="No bays free" loading="lazy"><p class="flow__cap"><b>14</b>No bays free</p><p class="flow__desc">Real next-free times, with the queue one tap away.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p15-queue.png" width="640" height="1189" alt="In the queue" loading="lazy"><p class="flow__cap"><b>15</b>In the queue</p><p class="flow__desc">Your place in line, never a guessed wait.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p16-turn.png" width="581" height="1081" alt="Your turn" loading="lazy"><p class="flow__cap"><b>16</b>Your turn</p><p class="flow__desc">A bay is held for you for 10 minutes.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p17-expired.png" width="581" height="1081" alt="Offer expired" loading="lazy"><p class="flow__cap"><b>17</b>Offer expired</p><p class="flow__desc">No answer moves the offer on. You keep your place.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section s-a app-row" id="flow-faults" aria-labelledby="flow-faults-title">
+      <div class="container reveal">
+        <header class="section-head"><p class="eyebrow">App flow · 05 / 05</p><h2 id="flow-faults-title">Faults, history and your own rules</h2></header>
+        <ol class="flow flow--3">
+          <li><img src="../assets/img/voltnook/phone-p18-fault.png" width="581" height="1081" alt="Bay fault" loading="lazy"><p class="flow__cap"><b>18</b>Bay fault</p><p class="flow__desc">A fault is never a no-show. Move to the nearest fit.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p19-activity.png" width="581" height="1081" alt="Activity" loading="lazy"><p class="flow__cap"><b>19</b>Activity</p><p class="flow__desc">Every session with energy and cost, month by month.</p></li>
+          <li><img src="../assets/img/voltnook/phone-p20-profile.png" width="581" height="1081" alt="Profile" loading="lazy"><p class="flow__cap"><b>20</b>Profile</p><p class="flow__desc">Your car decides which bays you see. Language and rules live here.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- On the wrist -->
+    <section class="watch" aria-labelledby="watch-title">
+      <img src="../assets/img/voltnook/mock-watch.jpg" width="1800" height="1350" alt="A wrist with a smartwatch showing the VoltNook charging status" loading="lazy">
+      <div class="watch__text">
+        <p class="eyebrow">On the wrist</p>
+        <h2 id="watch-title">A glance at 2 am, no phone needed</h2>
+      </div>
+    </section>
+
+    <!-- Every status -->
+    <section class="section s-b vn-status" id="statuses" aria-labelledby="statuses-title">
+      <div class="container reveal">
+        <header class="section-head">
+          <p class="eyebrow">Every status</p>
+          <h2 class="title" id="statuses-title">Each status says what <span class="hl">happens next</span></h2>
+        </header>
+        <ul class="statuses">
+          <li class="status status--available card"><i aria-hidden="true"></i><div><b>Available</b><small>Book now</small></div></li>
+          <li class="status status--charging card"><i aria-hidden="true"></i><div><b>Charging</b><small>Free at 23:30</small></div></li>
+          <li class="status status--reserved card"><i aria-hidden="true"></i><div><b>Reserved</b><small>From 22:00</small></div></li>
+          <li class="status status--full card"><i aria-hidden="true"></i><div><b>Full, still parked</b><small>Move by 07:15</small></div></li>
+          <li class="status status--down card"><i aria-hidden="true"></i><div><b>Unavailable</b><small>Fault, moved you</small></div></li>
+        </ul>
+        <p class="source">Every status pairs an icon with a word, never colour alone.</p>
+      </div>
+    </section>
+
+    <!-- The End -->
+    <section class="section s-a vn-end" aria-labelledby="the-end-title">
+      <div class="container">
+        <svg class="vn-end__heart" viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M24 44C8 31 0 22 0 12.5 0 5.5 5.4 0 12.2 0 17 0 21.4 2.6 24 6.8 26.6 2.6 31 0 35.8 0 42.6 0 48 5.5 48 12.5 48 22 40 31 24 44Z"/></svg>
+        <h2 id="the-end-title">The End</h2>
+        <p class="vn-end__logo">voltnook</p>
+        <p>Self-initiated concept. Screens use sample data; people, buildings and prices are illustrative. Research from IEA, Energy Innovation, Harvard Salata Institute and public news coverage; usability results pending.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <p class="site-footer__credit">Self-initiated concept. Screens use sample data.</p>
+      <a class="site-footer__next" href="../index.html#work">
+        <span class="eyebrow">More work</span>
+        <span class="site-footer__next-title">Back to all case studies</span>
+        <span class="link-arrow" style="color: var(--green)">See the work</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/case-study.js"></script>
+</body>
+</html>
