@@ -54,19 +54,33 @@
   tick();
   setInterval(tick, 1000);
 
-  // ---- Hero animation (Lottie, canvas). Lottie sizes the canvas itself, so it is never stretched.
+  // ---- Hero animation (Lottie, canvas). Like the Framer page, phones get their own version of the animation
+  //      (a different shape, 709 x 450, with the figure walking the other way); tablet and desktop share the wide one (800 x 450).
+  //      The box around it always has the animation's own proportions, so it is never stretched.
   function startHero() {
     var box = document.getElementById('heroArt');
     if (!window.lottie || !box) return;
-    var anim = window.lottie.loadAnimation({
-      container: box,
-      renderer: 'canvas',
-      loop: true,
-      autoplay: !reduce,
-      path: 'assets/lottie/hero.json',
-      rendererSettings: { preserveAspectRatio: 'xMidYMid meet', clearCanvas: true }
-    });
-    if (reduce) anim.addEventListener('DOMLoaded', function () { anim.goToAndStop(150, true); });
+    var phone = window.matchMedia('(max-width: 809.98px)');
+    var anim = null, isPhone = null;
+    function load() {
+      if (anim && phone.matches === isPhone) return;
+      if (anim) anim.destroy();
+      isPhone = phone.matches;
+      box.textContent = '';
+      anim = window.lottie.loadAnimation({
+        container: box,
+        renderer: 'canvas',
+        loop: true,
+        autoplay: !reduce,
+        path: isPhone ? 'assets/lottie/hero-mobile.json' : 'assets/lottie/hero.json',
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet', clearCanvas: true }
+      });
+      if (reduce) anim.addEventListener('DOMLoaded', function () { anim.goToAndStop(150, true); });
+    }
+    load();
+    if (phone.addEventListener) phone.addEventListener('change', load);
+    var rz;
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (anim) anim.resize(); }, 120); });
   }
   startHero();
 
@@ -191,9 +205,9 @@
     var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
     var ease = function (t) { return t * t * (3 - 2 * t); };
     // The frame stays put. A project is revealed by a wipe up over the previous one (enter), and its picture
-    // zooms in slowly inside the frame as you scroll (zoom): fully zoomed out when it arrives, zoomed in by the time the next one turns over it.
+    // zooms in slowly inside the frame as you scroll (zoom): fully zoomed out when it has arrived, then zooming in until the next one turns over it.
     var enter = function (k, u) { return k === 0 ? 1 : ease(clamp01((u - (k - 0.35)) / 0.35)); };
-    var zoom = function (k, u) { var from = k === 0 ? 0 : k - 0.35; return ease(clamp01((u - from) / 0.8)); };
+    var zoom = function (k, u) { return ease(clamp01((u - k) / 0.55)); };
     var ZOOM = 0.3;
 
     // The scroll position is followed with a little easing, so the wipe glides even when the wheel moves in steps.
@@ -259,7 +273,7 @@
     bars.forEach(function (b, k) {
       b.addEventListener('click', function () {
         var top = work.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (k + 0.45) * window.innerHeight * 1.2, behavior: 'smooth' });
+        window.scrollTo({ top: top + (k + 0.55) * window.innerHeight * 1.2, behavior: 'smooth' });
       });
     });
   }

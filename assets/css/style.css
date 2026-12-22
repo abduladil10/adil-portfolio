@@ -107,8 +107,8 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .hero__lede .br { flex-basis: 100%; width: 0; height: 0; }
 .hero__lede .br--m { display: none; }
 .hero__lede .ic { width: 24px; height: 24px; flex: none; }
-.hero__art { position: absolute; right: 0; top: 243.8px; width: 444px; height: 250px; }
-.hero__art canvas { display: block; width: 100% !important; height: 100% !important; }
+.hero__art { position: absolute; right: 0; top: 243.8px; width: 444px; height: auto; aspect-ratio: 800 / 450; }
+.hero__art canvas { display: block; width: 100% !important; height: 100% !important; object-fit: contain; }
 .cue { position: absolute; left: 8px; top: 706px; display: flex; align-items: center; gap: 12px; font: 14px/15px var(--f-mono); color: var(--ink-3); }
 .cue__dot { position: relative; display: block; width: 48px; height: 48px; border-radius: 28px; overflow: hidden; background: rgb(247, 247, 248); }
 .cue__dot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(166% 126%, rgba(0,0,0,0) 0%, var(--panel) 79%); }
@@ -277,11 +277,12 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 
 /* ---------- tablet: 810 to 1199, as on the Framer page ---------- */
 @media (max-width: 1199.98px) {
+  .sitenav { top: 10px; }
   .hero { height: 740px; }
   .hero__text { padding-top: 251px; gap: 61px; }
   .hero__title { font-size: 96px; }
   .hero__title .line:first-child { margin-bottom: 3.6px; }
-  .hero__art { top: 216px; width: 320px; height: 180px; }
+  .hero__art { top: 216px; width: 320px; }
   .cue { top: 662px; }
   .about { display: block; padding: 0 0 96px; }
   .about::before { display: none; }
@@ -298,12 +299,12 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 @media (max-width: 809.98px) {
   :root { --gutter: 16px; }
   body { font-size: 16px; }
-  .top { top: 37px; }
-  .sitenav { top: 99px; }
-  .sitenav a { padding: 8px 13px; font-size: 14px; }
+  .top { top: 64px; }
+  .sitenav { top: 8px; left: var(--gutter); right: var(--gutter); justify-content: space-between; }
+  .sitenav a { flex: 1; text-align: center; padding: 8px 6px; font-size: 14px; }
   .clock { display: none; }
   .hero { margin-top: 8px; height: 844px; }
-  .hero__art { left: 0; right: auto; top: 146px; width: 88.63%; height: 201px; }
+  .hero__art { left: 0; right: auto; top: 146px; width: 88.63%; aspect-ratio: 709 / 450; }
   .hero__text { padding-top: 405px; gap: 28px; }
   .hero__title { font-size: 64px; }
   .hero__title .line:first-child { margin-bottom: 5.4px; }
