@@ -291,6 +291,6 @@ open('/Users/adil/adil-portfolio-site/works/softwarehunt.html', 'w').write(page(
     title='SoftwareHunt: guided software discovery for Indian SMEs | Abdul Adil',
     desc='Case study: how I designed a guided way for Indian SMEs to find the right software, during my time at Pangolin.',
     slug='softwarehunt', accent_vars='--accent:#56047e;--accent-soft:#c29ed4;--accent-tint:#f4eff9;--accent-glow:rgba(150,70,190,.24)',
-    body=body, nav=nav, dark_top=False,
+    body=body, nav=nav, dark_top=False, css=['/assets/css/ws-scale.css'], body_class='ws',
     next_card={'href': '/works/medovia', 'img': IMG + 'next-cover.jpg', 'name': 'Medovia', 'og': '/assets/img/softwarehunt/hero.jpg'}))
 print('ok', len(body) // 1024, 'KB html')

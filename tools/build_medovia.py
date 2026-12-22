@@ -237,6 +237,6 @@ open('/Users/adil/adil-portfolio-site/works/medovia.html', 'w').write(page(
     title='Medovia: exam prep for doctors who study between shifts | Abdul Adil',
     desc='Case study: a self-initiated learning app for doctors preparing for the DHA licensing exam, designed around short sessions that remember.',
     slug='medovia', accent_vars='--accent:#9a6700;--accent-soft:#ffd43b;--accent-glow:rgba(255,212,59,.3)',
-    body=''.join(out), nav=nav, css=['/assets/css/medovia.css'],
+    body=''.join(out), nav=nav, css=['/assets/css/medovia.css', '/assets/css/ws-scale.css'], body_class='ws',
     next_card={'href': '/works/voltnook', 'img': IMG + 'next-cover.jpg', 'name': 'VoltNook', 'og': '/assets/img/medovia/hero.jpg'}))
 print('ok', sum(len(x) for x in out) // 1024, 'KB')
