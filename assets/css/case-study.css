@@ -475,14 +475,6 @@
 @media (max-width: 30rem) { .stats { grid-template-columns: 1fr; } }
 .source-note { margin-block-start: var(--space-7); font-size: var(--text-small); color: var(--on-navy-muted); max-inline-size: 60ch; }
 
-.looking-back { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 36rem); }
-.looking-back .card { background: var(--navy-2); border: 1px solid var(--on-navy-line); padding: clamp(var(--space-5), 1rem + 1.6vw, 2.5rem); border-radius: var(--radius-lg); gap: var(--space-5); }
-.looking-back .eyebrow { color: var(--sky); }
-.looking-back ul { display: grid; gap: var(--space-4); }
-.looking-back li { display: flex; gap: var(--space-3); align-items: baseline; color: var(--on-navy-soft); line-height: 1.45; }
-.looking-back li::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--sky); transform: translateY(-.1rem); }
-@media (max-width: 48rem) { .looking-back { grid-template-columns: 1fr; } }
-
 /* ---- 44 the end ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
 
 .the-end { display: grid; justify-items: center; gap: var(--space-6); text-align: center; padding-block: clamp(5rem, 3rem + 10vw, 11rem); background-image: linear-gradient(var(--on-navy-line) 1px, transparent 1px), linear-gradient(90deg, var(--on-navy-line) 1px, transparent 1px); background-size: 80px 80px; background-color: var(--navy); }
@@ -491,5 +483,3 @@
 .the-end img { width: clamp(8rem, 6rem + 8vw, 13rem); }
 .the-end p { color: var(--on-navy-muted); max-inline-size: 44rem; font-size: var(--text-small); }
 
-/* Two navy sections in a row are separated by a hairline instead of a double padding */
-.section--seam { border-block-start: 1px solid var(--on-navy-line); }
