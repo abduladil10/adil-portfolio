@@ -6,7 +6,6 @@
 
 @font-face { font-family: "Urbanist"; src: url("../../fonts/cs/urbanist.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../../fonts/cs/inter.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("../../fonts/cs/jetbrains-mono.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
 @font-face { font-family: "Caveat"; src: url("../../fonts/cs/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 /* Specimen fonts: only used where the case study shows the product's own type */
 @font-face { font-family: "Lora"; src: url("../../fonts/cs/lora.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
@@ -46,7 +45,8 @@
   /* ---- type families ---- */
   --font-display: "Urbanist", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* a drawn arrow, used as a mask so it centres exactly and takes any colour */
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
   --font-hand: "Caveat", "Bradley Hand", cursive;
 
   /* ---- type scale: fluid between a 390px phone and a 1400px desktop ---- */
@@ -58,7 +58,7 @@
   --text-lead: clamp(1.125rem, .95rem + .75vw, 1.5rem);     /* 18 → 24 */
   --text-body: clamp(1rem, .95rem + .2vw, 1.125rem);        /* 16 → 18 */
   --text-small: .9375rem;                                    /* 15 */
-  --text-label: .8125rem;                                    /* 13, mono caps */
+  --text-label: .8125rem;                                    /* 13, labels */
   --text-numeral: clamp(7rem, 4rem + 11vw, 16.25rem);       /* chapter numbers */
 
   --leading-tight: 1.08;
@@ -66,7 +66,7 @@
   --leading-body: 1.6;
   --tracking-display: -.03em;
   --tracking-heading: -.02em;
-  --tracking-label: .12em;
+  --tracking-label: .01em;
 
   /* ---- spacing scale (4px base) ---- */
   --space-1: .25rem;

@@ -45,7 +45,7 @@
   --text-chapter: clamp(2.5rem, 1.3rem + 4.2vw, 4.125rem);     /* 40 → 66 */
   --text-eyebrow: clamp(.8125rem, .6rem + .6vw, 1.4rem);       /* 13 → 22 */
   --text-note: clamp(1.125rem, 1rem + .6vw, 1.5rem);           /* handwritten notes */
-  --tracking-label: .08em;
+  --tracking-label: .01em;
 }
 
 body.vn { background: var(--bg-a); color: var(--text); }

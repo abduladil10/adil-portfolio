@@ -49,7 +49,7 @@
   --text-eyebrow: clamp(.8125rem, .6rem + .6vw, 1.375rem);    /* 13 → 22 */
   --text-big: clamp(2.75rem, 1.8rem + 3vw, 4rem);             /* numbers */
   --text-note: clamp(1.25rem, 1.05rem + .7vw, 1.75rem);       /* handwritten notes */
-  --tracking-label: .08em;
+  --tracking-label: .01em;
 }
 
 body.md { background: var(--paper-1); }

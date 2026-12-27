@@ -34,7 +34,7 @@
 .section .lead { color: var(--section-muted); }
 
 /* Heading block that opens most sections: eyebrow, title, optional lead */
-.section-head { display: grid; gap: var(--space-4); margin-block-end: clamp(var(--space-6), 2rem + 3vw, var(--space-8)); }
+.section-head { display: grid; gap: .875rem; margin-block-end: clamp(var(--space-6), 2rem + 3vw, var(--space-8)); }
 .section-head .lead { margin-block-start: var(--space-1); }
 
 /* ---- flow ---------------------------------------------------------------- */
