@@ -95,10 +95,10 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .me__text { display: flex; flex-direction: column; gap: 4px; }
 .me__name { font: 700 14px/16.8px var(--f-body); letter-spacing: .04em; color: var(--ink-2); }
 .me__mail { font: 400 14px/18.5px var(--f-body); color: var(--ink-3); }
-/* neumorphic capsule: raised from the page, with a pressed-in well for hours, minutes and seconds.
-   Drawn at 56px and scaled to 40px, under the menu's height, so it stays quiet next to the title */
-.clock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.72); display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 7px; border-radius: 999px; background: #f4f4f7; box-shadow: 4px 4px 12px #dedee6, -4px -4px 12px #fff; font: 500 24px/1 var(--f-tight); letter-spacing: -.01em; color: var(--ink-2); }
-.clock__well { display: flex; align-items: center; height: 42px; padding: 0 4px; border-radius: 12px; overflow: hidden; background: #f1f1f5; box-shadow: inset 2px 2px 5px #dadae2, inset -2px -2px 5px #fff; }
+/* clock: hours, minutes and seconds in three flat cells, each with the same thin outline as the menu.
+   Drawn at 56px and scaled down, so it stays quiet next to the title */
+.clock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.72); display: flex; align-items: center; gap: 6px; height: 56px; font: 500 24px/1 var(--f-tight); letter-spacing: -.01em; color: var(--ink-2); }
+.clock__well { display: flex; align-items: center; height: 42px; padding: 0 4px; border-radius: 12px; overflow: hidden; border: 1.4px solid var(--rule); }
 .clock__well:first-child { padding-left: 8px; border-radius: 21px 12px 12px 21px; }
 .clock__well:last-child { padding-right: 8px; border-radius: 12px 21px 21px 12px; }
 .clock__well--s { font-size: 17px; color: var(--ink-3); }
@@ -210,8 +210,8 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .hbtn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 999px; font: 400 17px/22px var(--f-body); border: 1px solid var(--ink); transition: transform .2s ease, background-color .2s ease, color .2s ease; }
 .hbtn--solid { background: var(--ink); color: #fff; }
 .hbtn--line { background: transparent; color: var(--ink); }
-.hbtn--solid:hover { background: #000; transform: translateY(-2px); }
-.hbtn--line:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.hbtn--solid:hover { background: #34343a; border-color: #34343a; transform: translateY(-2px); }
+.hbtn--line:hover { background: rgba(20, 20, 21, .07); transform: translateY(-2px); }
 
 /* ---------- work: a simple stacked list by default ---------- */
 .work { padding: 0 var(--gutter); position: relative; }

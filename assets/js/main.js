@@ -46,7 +46,7 @@
   Ruler(document.getElementById('ruler'), false, false);
   Ruler(document.getElementById('rulerB'), true, true);
 
-  // ---- Clock: the visitor's time (24-hour) on three rolling drums, each in its own well of a raised capsule
+  // ---- Clock: the visitor's time (24-hour) on three rolling drums, each in its own outlined cell
   var clock = document.getElementById('clock');
   if (clock) {
     var STEP = 37, RADIUS = 36;   // degrees between numbers on a drum, and its radius in px
