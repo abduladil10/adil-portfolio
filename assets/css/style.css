@@ -266,18 +266,27 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ---------- contact ---------- */
-.contact { margin: 88px var(--gutter) 0; padding: 104px 56px 48px; background: var(--panel); border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
-.contact .h2 { width: 900px; max-width: 100%; font-size: 72px; line-height: 73.44px; letter-spacing: -2.88px; }
+.contact { margin: 88px var(--gutter) 0; padding: 72px 56px 48px; background: var(--panel); border-radius: var(--radius); }
+/* the two characters stand on the rule above the contact details; the text sits to their right */
+.contact__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: 40px; }
+.contact__text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.duo { position: relative; align-self: end; justify-self: center; width: 100%; max-width: 500px; }
+.duo__body { display: block; width: 100%; height: auto; }
+/* pupils only show inside the eye shapes; main.js moves them */
+.duo__eyes { position: absolute; inset: 0; -webkit-mask: url("../img/duo-eyes.webp") 0 0 / 100% 100% no-repeat; mask: url("../img/duo-eyes.webp") 0 0 / 100% 100% no-repeat; }
+.duo__iris { position: absolute; height: auto; transform: translate(-50%, -50%); }
+.contact .h2 { max-width: 100%; font-size: 72px; line-height: 73.44px; letter-spacing: -2.88px; }
 .contact .copy { width: 560px; max-width: 100%; font-size: 19px; line-height: 28.5px; }
 .cta { position: relative; width: 240px; height: 120px; display: grid; place-items: center; }
+.contact .cta { width: auto; }
 .cta::before { content: ""; position: absolute; left: 50%; top: 50%; width: 240px; height: 120px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(239,73,35,.36), rgba(239,73,35,0)); filter: blur(10px); pointer-events: none; }
 .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 17px/20.4px var(--f-body); transition: transform .2s ease, background .2s ease; }
 .btn:hover { transform: translateY(-2px); background: #000; }
 .btn span { transition: transform .2s ease; }
 .btn:hover span { transform: translateX(3px); }
-.facts { position: relative; width: 100%; margin: 76px 0 0; padding-top: 28px; display: grid; grid-template-columns: repeat(4, 236.8px); column-gap: 24px; justify-content: start; text-align: left; }
+.facts { position: relative; width: 100%; margin: 0; padding-top: 28px; display: grid; grid-template-columns: repeat(4, 236.8px); column-gap: 24px; justify-content: center; text-align: center; }
 .facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--rule); }
-.facts > div { display: flex; flex-direction: column; gap: 10px; }
+.facts > div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .facts dt { font: 12px/14.4px var(--f-body); color: var(--ink-3); }
 .facts dd { margin: 0; font-size: 18px; line-height: 21.6px; color: var(--ink); }
 .facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -308,9 +317,10 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .about__text { padding: 24px 24px 0; }
   .h2 { font-size: 44px; line-height: 47.52px; letter-spacing: -1.32px; }
   .tools { margin-top: 56px; }
-  .contact { margin-top: 42px; padding: 80px 32px 40px; }
-  .contact .h2 { font-size: 52px; line-height: 53px; letter-spacing: -2.08px; }
-  .facts { grid-template-columns: repeat(3, 280px); gap: 24px; }
+  .contact { margin-top: 42px; padding: 56px 32px 40px; }
+  .contact__top { column-gap: 24px; }
+  .contact .h2 { font-size: 44px; line-height: 46px; letter-spacing: -1.76px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
 
 /* ---------- phone: up to 809, as on the Framer page ---------- */
@@ -355,7 +365,10 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .tools__track { gap: 40px; padding: 24px 0 24px 0; }
   .tools__track img { width: 44px; height: 44px; border-radius: 10px; }
   .tools::before, .tools::after { width: 64px; }
-  .contact { padding: 56px 20px 32px; margin: 48px 16px 0; }
+  .contact { padding: 40px 20px 32px; margin: 48px 16px 0; }
+  .contact__top { display: flex; flex-direction: column-reverse; gap: 8px; }
+  .contact__text { width: 100%; align-items: center; text-align: center; }
+  .duo { align-self: center; max-width: 300px; }
   .contact .h2 { font-size: 38px; line-height: 38.76px; letter-spacing: -1.52px; }
   .facts { grid-template-columns: 1fr; row-gap: 24px; }
   .foot { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 40px 16px 32px; }

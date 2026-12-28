@@ -389,6 +389,32 @@
     });
   }
 
+  // ---- Contact: the boy's and the kitten's eyes follow the pointer (or the last touch). Nothing else moves.
+  var duo = document.getElementById('duo');
+  if (duo) {
+    var irises = Array.prototype.slice.call(duo.querySelectorAll('.duo__iris'));
+    var px = null, py = 0, lookQueued = false;
+    var look = function () {
+      lookQueued = false;
+      var box = duo.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      irises.forEach(function (el) {
+        var r = box.width * parseFloat(el.dataset.r) / 100;   // eyeball radius on screen
+        var cx = box.left + box.width * parseFloat(el.style.left) / 100, cy = box.top + box.height * parseFloat(el.style.top) / 100;
+        var dx = (px === null ? cx + 400 : px) - cx, dy = (px === null ? cy : py) - cy;
+        var far = Math.sqrt(dx * dx + dy * dy), k = far ? r / (far + 140) : 0;   // turns less when the pointer is close
+        el.style.transform = 'translate(-50%, -50%) translate(' + (dx * k * 0.42).toFixed(2) + 'px,' + (dy * k * 0.34).toFixed(2) + 'px)';
+      });
+    };
+    var queueLook = function () { if (!lookQueued) { lookQueued = true; requestAnimationFrame(look); } };
+    var point = function (e) { px = e.clientX; py = e.clientY; queueLook(); };
+    window.addEventListener('pointermove', point, { passive: true });
+    window.addEventListener('pointerdown', point, { passive: true });
+    window.addEventListener('scroll', queueLook, { passive: true });
+    window.addEventListener('resize', queueLook);
+    look();
+  }
+
   // ---- Seamless logo marquee
   var track = document.getElementById('toolsTrack');
   if (track) track.innerHTML += track.innerHTML;
