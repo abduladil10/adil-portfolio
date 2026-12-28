@@ -469,7 +469,7 @@
 
 @media (min-width: 64rem) {
   .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 62.5rem; }
-  .duo__text { padding-inline-start: max(var(--gutter), calc((100vw - var(--container)) / 2)); padding-inline-end: clamp(1.5rem, 1rem + 3vw, 4rem); }
+  .duo__text { padding-inline-start: var(--margin); padding-inline-end: clamp(1.5rem, 1rem + 3vw, 4rem); }
   .duo__panel { padding-inline-start: 4.4rem; }
   .duo__panel .window { width: min(100%, 38.125rem); border-radius: 1.125rem 0 0 1.125rem; }
 }

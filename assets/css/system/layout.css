@@ -11,6 +11,11 @@
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
 }
+/* Desktop only: the side margin is 2.5 times the old one, but the content never gets narrower than 60rem */
+@media (min-width: 75rem) {
+  :root { --margin: min(calc(2.5 * max(var(--gutter), (100vw - var(--container)) / 2)), calc((100vw - 60rem) / 2)); }
+  .container { width: calc(100% - 2 * var(--margin)); }
+}
 
 /* ---- sections ------------------------------------------------------------ */
 

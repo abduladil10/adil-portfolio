@@ -82,6 +82,7 @@
   --section-y: clamp(4rem, 2.6rem + 5.4vw, 7.5rem);         /* section padding, 64 → 120 */
   --gutter: clamp(1.25rem, .5rem + 3.2vw, 3.5rem);          /* page side padding, 20 → 56 */
   --container: 76.5rem;                                      /* 1224px */
+  --margin: max(var(--gutter), calc((100vw - var(--container)) / 2));   /* side margin of the page; desktop widens it, see layout.css */
 
   /* ---- shape ---- */
   --radius-sm: .5rem;
