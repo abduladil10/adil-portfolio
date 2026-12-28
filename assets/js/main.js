@@ -398,12 +398,16 @@
       lookQueued = false;
       var box = duo.getBoundingClientRect();
       if (box.bottom < 0 || box.top > window.innerHeight) return;
-      irises.forEach(function (el) {
-        var r = box.width * parseFloat(el.dataset.r) / 100;   // eyeball radius on screen
-        var cx = box.left + box.width * parseFloat(el.style.left) / 100, cy = box.top + box.height * parseFloat(el.style.top) / 100;
+      ['boy', 'cat'].forEach(function (who) {
+        var pair = irises.filter(function (el) { return el.dataset.who === who; });
+        var mid = function (side) { return (parseFloat(pair[0].style[side]) + parseFloat(pair[1].style[side])) / 200; };
+        var cx = box.left + box.width * mid('left'), cy = box.top + box.height * mid('top');
+        // both eyes turn together, from the point between them, so they never cross
         var dx = (px === null ? cx + 400 : px) - cx, dy = (px === null ? cy : py) - cy;
-        var far = Math.sqrt(dx * dx + dy * dy), k = far ? r / (far + 140) : 0;   // turns less when the pointer is close
-        el.style.transform = 'translate(-50%, -50%) translate(' + (dx * k * 0.42).toFixed(2) + 'px,' + (dy * k * 0.34).toFixed(2) + 'px)';
+        var k = box.width / 100 / (Math.sqrt(dx * dx + dy * dy) + 90);   // turns less when the pointer is close
+        pair.forEach(function (el) {
+          el.style.transform = 'translate(-50%, -50%) translate(' + (dx * k * el.dataset.x).toFixed(2) + 'px,' + (dy * k * el.dataset.y).toFixed(2) + 'px)';
+        });
       });
     };
     var queueLook = function () { if (!lookQueued) { lookQueued = true; requestAnimationFrame(look); } };
