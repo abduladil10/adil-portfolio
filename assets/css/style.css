@@ -95,7 +95,15 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .me__text { display: flex; flex-direction: column; gap: 4px; }
 .me__name { font: 700 14px/16.8px var(--f-body); letter-spacing: .04em; color: var(--ink-2); }
 .me__mail { font: 400 14px/18.5px var(--f-body); color: var(--ink-3); }
-.clock { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font: 14px/16.8px var(--f-body); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; font: 400 24px/1 var(--f-pixel); letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; pointer-events: auto; }
+.clock svg { display: block; flex: none; width: 96px; height: 48px; }
+.clock__sun { fill: var(--accent); }
+.clock__moon { fill: var(--ink-2); display: none; }
+.clock__ground { fill: #c9c9d3; }
+.clock.is-night .clock__sun { display: none; }
+.clock.is-night .clock__moon { display: inline; }
+/* standard-density screens: draw each pixel at exactly 2px so the sun stays even */
+@media (max-resolution: 1.49dppx) { .clock svg { width: 76.8px; height: 38.4px; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; margin: var(--gutter) var(--gutter) 0; height: 790px; }
