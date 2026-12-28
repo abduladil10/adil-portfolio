@@ -46,52 +46,38 @@
   Ruler(document.getElementById('ruler'), false, false);
   Ruler(document.getElementById('rulerB'), true, true);
 
-  // ---- Pixel sky clock: the time in Ajman, with a pixel sun crossing from sunrise to sunset, then a moon until morning.
+  // ---- Clock: the visitor's time (24-hour) on three rolling drums, each in its own well of a raised capsule
   var clock = document.getElementById('clock');
   if (clock) {
-    var PX = 2.5, SKY_W = 96, GROUND = 42.5;
-    var SUN = ['....#....', '.#..#..#.', '...###...', '..#####..', '#.#####.#', '..#####..', '...###...', '.#..#..#.', '....#....'];
-    var MOON = ['...###...', '..##.....', '.##......', '.##......', '.##......', '.##.....#', '..##...##', '...#####.', '.........'];
-    var pixels = function (rows, cls) {
-      var out = '';
-      rows.forEach(function (row, j) {
-        for (var i = 0; i < row.length; i++) if (row[i] === '#') out += '<rect x="' + i * PX + '" y="' + j * PX + '" width="' + PX + '" height="' + PX + '"/>';
-      });
-      return '<g class="' + cls + '">' + out + '</g>';
+    var STEP = 37, RADIUS = 36;   // degrees between numbers on a drum, and its radius in px
+    var drums = [24, 60, 60].map(function (size, i) {
+      var well = document.createElement('span');
+      well.className = 'clock__well' + (i === 2 ? ' clock__well--s' : '');
+      well.innerHTML = '<span class="clock__window"><span class="clock__drum"></span></span>';
+      clock.appendChild(well);
+      return { el: well.querySelector('.clock__drum'), size: size, value: -1 };
+    });
+    var roll = function (drum, value, ms) {
+      if (drum.value === value) return;
+      var first = drum.value < 0, out = '';
+      drum.value = value;
+      for (var k = -1; k <= 1; k++) {
+        var n = (value + k + drum.size) % drum.size;
+        out += '<span style="transform:rotateX(' + k * STEP + 'deg) translateZ(' + RADIUS + 'px)">' + (n < 10 ? '0' : '') + n + '</span>';
+      }
+      drum.el.innerHTML = out;
+      if (first || reduce || !drum.el.animate) return;
+      var back = 'translateZ(' + -RADIUS + 'px) ';
+      drum.el.animate([{ transform: back + 'rotateX(' + STEP + 'deg)' }, { transform: back + 'rotateX(0deg)' }], { duration: ms, easing: 'cubic-bezier(.3, 1.35, .5, 1)' });
     };
-    var ground = '';
-    for (var g = 0; g < 19; g++) ground += '<rect x="' + g * 5 + '" y="' + (g % 4 === 1 ? GROUND - PX : GROUND) + '" width="5" height="' + PX + '"/>';
-    clock.innerHTML = '<svg viewBox="0 0 96 48" shape-rendering="crispEdges"><defs><clipPath id="skyClip"><rect width="96" height="' + GROUND + '"/></clipPath></defs>' +
-      '<g clip-path="url(#skyClip)"><g id="skyBody">' + pixels(SUN, 'clock__sun') + pixels(MOON, 'clock__moon') + '</g></g><g class="clock__ground">' + ground + '</g></svg><span></span>';
-    var skyBody = document.getElementById('skyBody'), clockText = clock.querySelector('span'), shown = '';
-
-    // Sunrise and sunset in Ajman, in minutes after midnight there (UTC+4, no daylight saving). Good to a couple of minutes.
-    var sunTimes = function (local) {
-      var LAT = 25.41 * Math.PI / 180, LON = 55.44;
-      var day = Math.floor((local - Date.UTC(local.getUTCFullYear(), 0, 0)) / 864e5);
-      var b = 2 * Math.PI * (day - 81) / 364;
-      var eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
-      var dec = 0.40928 * Math.sin(2 * Math.PI * (day - 81) / 365);
-      var cosH = (Math.sin(-0.833 * Math.PI / 180) - Math.sin(LAT) * Math.sin(dec)) / (Math.cos(LAT) * Math.cos(dec));
-      var half = Math.acos(cosH) * 180 / Math.PI * 4, noon = 720 + 4 * (60 - LON) - eot;
-      return { rise: noon - half, set: noon + half };
-    };
-    var snap = function (v) { return Math.round(v / PX) * PX; };
     var tick = function () {
-      var local = new Date(Date.now() + 4 * 36e5);         // read with the UTC getters, this is Ajman time
-      var h = local.getUTCHours(), m = local.getUTCMinutes();
-      var text = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
-      if (text === shown) return;
-      shown = text;
-      clockText.textContent = text;
-      var now = h * 60 + m, sun = sunTimes(local), isDay = now >= sun.rise && now < sun.set;
-      var part = isDay ? (now - sun.rise) / (sun.set - sun.rise) : ((now - sun.set + 1440) % 1440) / (1440 - (sun.set - sun.rise));
-      var angle = Math.PI * (1 - part);
-      clock.classList.toggle('is-night', !isDay);
-      skyBody.setAttribute('transform', 'translate(' + snap(SKY_W / 2 + 34 * Math.cos(angle) - 11) + ' ' + snap(26 - 23 * Math.sin(angle)) + ')');
+      var d = new Date();
+      roll(drums[0], d.getHours(), 700);
+      roll(drums[1], d.getMinutes(), 700);
+      roll(drums[2], d.getSeconds(), 380);
+      setTimeout(tick, 1000 - Date.now() % 1000 + 5);   // stay in step with the real second
     };
     tick();
-    setInterval(tick, 1000);
   }
 
   // ---- Hero animation: a transparent 3D video. Safari and every iPhone/iPad browser get the HEVC .mov, the rest the VP9 .webm.
