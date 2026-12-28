@@ -261,9 +261,9 @@
           <article class="card card--bordered audit-card">
             <p class="eyebrow">Competitor research</p>
             <h3 class="heading">8 global sustainability brands, 11 dimensions</h3>
-            <div class="crop" style="--ratio: 759 / 427; --pos: top left; --crop-radius: .5rem">
-              <img src="../assets/img/carbonminus/matrix-competitors.jpg" width="1736" height="1559" loading="lazy" alt="A competitor research matrix scoring eight sustainability brands across eleven dimensions">
-            </div>
+            <div class="crop crop--zone" style="--ratio: 430 / 244; --w: .8776; --x: 6.12; --y: 21.2"><img src="../assets/img/carbonminus/matrix-competitors.jpg" width="1736" height="1559" loading="lazy" alt="A competitor research matrix scoring eight sustainability brands across eleven dimensions"></div>
+            <p class="audit-card__note">We compared visual design, navigation and UX flows, and interaction design, then logged each brand’s strengths, weaknesses and best practices.</p>
+            <ul class="cluster audit-card__chips"><li class="chip">Visual design</li><li class="chip">Navigation and UX flows</li><li class="chip">Interaction design</li><li class="chip">Strengths</li><li class="chip">Weaknesses</li><li class="chip">Best practices</li><li class="chip">Key business competitors</li></ul>
           </article>
         </div>
       </div>
@@ -473,10 +473,10 @@
                   <div class="curve">
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 50 C20 50 20 69 30 69 S40 50 50 50 S60 11 70 11 S80 30 90 30"/></svg>
                     <ol>
-                      <li><span style="--y:.5; --tone:#b58a00">Worried</span></li>
+                      <li><span class="is-above" style="--y:.5; --tone:var(--warning)">Worried</span></li>
                       <li><span style="--y:.69; --tone:#636669">Frustrated</span></li>
-                      <li><span style="--y:.5; --tone:#b58a00">Unsure</span></li>
-                      <li><span style="--y:.11; --tone:#158444">Relieved</span></li>
+                      <li><span style="--y:.5; --tone:var(--warning)">Unsure</span></li>
+                      <li><span class="is-above" style="--y:.11; --tone:var(--success)">Relieved</span></li>
                       <li><span style="--y:.3; --tone:#2e6da4">Neutral</span></li>
                     </ol>
                   </div>
@@ -515,17 +515,37 @@
           <h2 class="title" id="routes-title">Five routes that had to work, every single time</h2>
           <p class="lead">A red route is a journey that is frequent, used by most people, and critical to the business. We scored every key task against our four personas. Wherever a task was both common and critical, it became a red route, and every design decision was tested against them.</p>
         </div>
-        <div class="split split--asym">
-          <figure class="card card--bordered matrix-card">
+        <div class="matrices">
+          <article class="card card--bordered matrix-card">
             <p class="eyebrow">Feature prioritisation</p>
             <h3 class="heading">We ranked every feature on user need, business value and feasibility</h3>
-            <div class="crop" style="--ratio: 857 / 314"><img src="../assets/img/carbonminus/matrix-moscow.jpg" width="1960" height="1399" loading="lazy" alt="A feature prioritisation grid using the MoSCoW method"></div>
-          </figure>
-          <figure class="card card--bordered matrix-card">
+            <ul class="moscow">
+              <li><h4>Must have</h4><ul><li>Overview of all plants</li><li>Real-time alerts</li><li>Energy consumption and cost</li><li>Emissions by scope</li><li>Reports and downloads</li></ul></li>
+              <li><h4>Should have</h4><ul><li>Plant and department performance</li><li>Application (machine) pages</li><li>Single-line diagram monitoring</li><li>Energy review</li></ul></li>
+              <li><h4>Could have</h4><ul><li>Steam trap monitoring</li><li>Data import from spreadsheets</li><li>Weather and time in the header</li></ul></li>
+              <li><h4>Won’t have</h4><ul><li>Duplicate pages for each plant</li><li>Charts that repeat the same data</li><li>Empty charts with no data</li></ul></li>
+            </ul>
+          </article>
+          <article class="card card--bordered matrix-card">
             <p class="eyebrow">Task matrix</p>
             <h3 class="heading">Every key task, scored against the four personas</h3>
-            <div class="crop" style="--ratio: 644 / 414"><img src="../assets/img/carbonminus/matrix-red-routes.jpg" width="1473" height="1367" loading="lazy" alt="A task matrix scoring key tasks against the four personas"></div>
-          </figure>
+            <div class="tasks-wrap" tabindex="0" role="region" aria-label="Task matrix, scroll sideways on small screens">
+              <table class="tasks">
+                <thead><tr><th scope="col">Task</th><th scope="col">CEO</th><th scope="col">Sustainability</th><th scope="col">Factory</th><th scope="col">Utility</th><th scope="col">How often</th><th scope="col">Route</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Check cost, energy and emissions across plants</th><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td>Daily</td><td><span class="chip chip--navy">RR1 · Morning check</span></td></tr>
+                <tr><th scope="row">Respond to a real-time alert</th><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td>Daily</td><td><span class="chip chip--navy">RR2 · Alert to action</span></td></tr>
+                <tr><th scope="row">Drill into one machine’s health and live data</th><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td>Daily</td><td><span class="chip chip--navy">RR2 · Alert to action</span></td></tr>
+                <tr><th scope="row">Prepare a compliance or energy report</th><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td>Monthly · critical</td><td><span class="chip chip--navy">RR3 · Monthly report</span></td></tr>
+                <tr><th scope="row">Compare plant and department performance</th><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td>Weekly</td><td><span class="chip chip--navy">RR4 · Performance</span></td></tr>
+                <tr><th scope="row">Track emissions by scope and department</th><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td><span class="use use--primary"><span class="visually-hidden">Primary user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td>Weekly</td><td><span class="chip chip--navy">RR5 · Emissions check</span></td></tr>
+                <tr class="is-minor"><th scope="row">Review historic consumption</th><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td>Monthly</td><td>Not a red route</td></tr>
+                <tr class="is-minor"><th scope="row">Configure plants, users and thresholds</th><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--none"><span class="visually-hidden">Not a user</span></span></td><td><span class="use use--some"><span class="visually-hidden">Sometimes</span></span></td><td>Rarely</td><td>Not a red route</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="legend"><li><span class="use use--primary"></span>Primary user</li><li><span class="use use--some"></span>Sometimes</li><li><span class="use use--none"></span>Not a user</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -611,7 +631,7 @@
           </ol>
         </article>
         <div class="split">
-          <article class="card rule-card">
+          <article class="card rule-card rule-card--nav">
             <p class="eyebrow">Rule 02</p>
             <h3 class="heading">The panel never changes, so people always know where they are.</h3>
             <nav class="sidenav" aria-label="Example of the product side panel">
@@ -892,12 +912,12 @@
           <figure class="card card--bordered library-card">
             <p class="eyebrow">Spacing and grid</p>
             <h3 class="heading">A 4-point spacing scale and one fixed grid</h3>
-            <div class="crop"><img src="../assets/img/carbonminus/lib-spacing.jpg" width="1736" height="1741" loading="lazy" alt="The spacing scale and the page grid"></div>
+            <div class="crop crop--zone" style="--ratio: 430 / 322; --w: .8776; --x: 6.12; --y: 26.2"><img src="../assets/img/carbonminus/lib-spacing.jpg" width="1736" height="1741" loading="lazy" alt="The spacing scale and the page grid"></div>
           </figure>
           <figure class="card card--bordered library-card">
             <p class="eyebrow">Components</p>
             <h3 class="heading">50+ components, each with its states and variants</h3>
-            <div class="crop"><img src="../assets/img/carbonminus/lib-components.jpg" width="1736" height="1763" loading="lazy" alt="The component library"></div>
+            <div class="crop crop--zone" style="--ratio: 430 / 322; --w: .8776; --x: 6.12; --y: 29.6"><img src="../assets/img/carbonminus/lib-components.jpg" width="1736" height="1763" loading="lazy" alt="The component library"></div>
           </figure>
         </div>
       </div>

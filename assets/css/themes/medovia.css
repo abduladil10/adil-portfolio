@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  --gold: #9a6700;           /* eyebrows and key numbers on paper */
+  --gold: #875900;           /* eyebrows and key numbers on paper */
   --yellow: #ffd43b;         /* the one bright colour: highlights, the "why" */
   --paper-1: #f8f6f1;
   --paper-2: #f4f2ee;
@@ -23,7 +23,7 @@
 
   --ink: #1e1e1f;
   --muted: #6b6860;          /* darker than the Figma grey so small text passes AA on paper */
-  --faint: #8e8c87;
+  --faint: #6b6860;
   --line: #e7e2d6;
   --tint: var(--paper-1);
   --tint-blue: var(--paper-3);
