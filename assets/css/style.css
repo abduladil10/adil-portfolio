@@ -105,8 +105,10 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .hero__lede .br { flex-basis: 100%; width: 0; height: 0; }
 .hero__lede .br--m { display: none; }
 .hero__lede .ic { width: 24px; height: 24px; flex: none; }
-.hero__art { position: absolute; right: 0; top: 243.8px; width: 444px; height: auto; aspect-ratio: 800 / 450; }
-.hero__art canvas { display: block; width: 100% !important; height: 100% !important; object-fit: contain; }
+.hero__art { position: absolute; right: 0; top: 205px; width: 48%; max-width: 688px; height: auto; aspect-ratio: 16 / 9; pointer-events: none; }
+.hero__art video, .hero__art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hero__art video { opacity: 0; transition: opacity .4s ease; }
+.hero__art video.on { opacity: 1; }
 .cue { position: absolute; left: 8px; top: 706px; display: flex; align-items: center; gap: 12px; font: 14px/15px var(--f-body); color: var(--ink-3); }
 .cue__dot { position: relative; display: block; width: 48px; height: 48px; border-radius: 28px; overflow: hidden; background: rgb(247, 247, 248); }
 .cue__dot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(166% 126%, rgba(0,0,0,0) 0%, var(--panel) 79%); }
@@ -283,7 +285,7 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .hero__text { padding-top: 251px; gap: 61px; }
   .hero__title { font-size: 96px; }
   .hero__title .line:first-child { margin-bottom: 3.6px; }
-  .hero__art { top: 216px; width: 320px; }
+  .hero__art { top: 230px; width: 50%; max-width: 430px; }
   .cue { top: 662px; }
   .about { display: block; padding: 0 0 96px; }
   .about::before { display: none; }
@@ -306,7 +308,7 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .clock { display: none; }
   /* on phones the animation, the text and the scroll cue stack in one column, so a wider phone never makes them overlap */
   .hero { margin-top: 8px; height: auto; min-height: 844px; display: flex; flex-direction: column; }
-  .hero__art { position: relative; order: 0; left: auto; right: auto; top: auto; margin-top: 146px; width: 88.63%; max-width: 520px; aspect-ratio: 709 / 450; flex: none; }
+  .hero__art { position: relative; order: 0; left: auto; right: auto; top: auto; margin-top: 146px; width: 100%; max-width: 587px; aspect-ratio: 16 / 9; flex: none; }
   .hero__text { order: 1; padding-top: 58px; gap: 28px; }
   .hero__title { font-size: 64px; }
   .hero__title .line:first-child { margin-bottom: 5.4px; }

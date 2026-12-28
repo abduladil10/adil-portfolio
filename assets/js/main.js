@@ -54,33 +54,80 @@
   tick();
   setInterval(tick, 1000);
 
-  // ---- Hero animation (Lottie, canvas). Like the Framer page, phones get their own version of the animation
-  //      (a different shape, 709 x 450, with the figure walking the other way); tablet and desktop share the wide one (800 x 450).
-  //      The box around it always has the animation's own proportions, so it is never stretched.
+  // ---- Hero animation: a transparent 3D video. Safari and every iPhone/iPad browser get the HEVC .mov, the rest the VP9 .webm.
+  //      Phones get their own mirrored version, with the portal on the left in line with the title.
+  //      The file is requested after the page has loaded and pauses off screen. A still image replaces it on slow
+  //      connections, with reduced motion, or when the browser refuses to autoplay (such as iPhone Low Power Mode).
   function startHero() {
     var box = document.getElementById('heroArt');
-    if (!window.lottie || !box) return;
+    if (!box) return;
     var phone = window.matchMedia('(max-width: 809.98px)');
-    var anim = null, isPhone = null;
-    function load() {
-      if (anim && phone.matches === isPhone) return;
-      if (anim) anim.destroy();
-      isPhone = phone.matches;
+    var apple = (navigator.vendor || '').indexOf('Apple') === 0;
+    var net = navigator.connection;
+    var still = reduce || !!(net && (net.saveData || /2g|3g/.test(net.effectiveType || '')));
+    var SLOW = 6000, STALL = 3000;   // ms to wait for the first frame, or for a playing video to catch up
+    var ready = false, inView = false, stop = null;
+
+    function base() { return 'assets/hero/hero' + (phone.matches ? '-phone' : ''); }
+    function showStill() {
+      if (stop) stop();
+      still = true;
       box.textContent = '';
-      anim = window.lottie.loadAnimation({
-        container: box,
-        renderer: 'canvas',
-        loop: true,
-        autoplay: !reduce,
-        path: isPhone ? 'assets/lottie/hero-mobile.json' : 'assets/lottie/hero.json',
-        rendererSettings: { preserveAspectRatio: 'xMidYMid meet', clearCanvas: true }
-      });
-      if (reduce) anim.addEventListener('DOMLoaded', function () { anim.goToAndStop(150, true); });
+      var img = new Image();
+      img.alt = '';
+      img.src = base() + '.png';
+      box.appendChild(img);
     }
-    load();
-    if (phone.addEventListener) phone.addEventListener('change', load);
-    var rz;
-    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (anim) anim.resize(); }, 120); });
+    function showVideo() {
+      var el = document.createElement('video'), alive = true, started = false, stall = 0, giveUp = 0;
+      el.muted = el.defaultMuted = el.loop = el.playsInline = true;
+      el.setAttribute('muted', '');
+      el.setAttribute('playsinline', '');
+      el.preload = 'auto';
+      el.disablePictureInPicture = true;
+      el.tabIndex = -1;
+      el.src = base() + (apple ? '.mov' : '.webm');
+      function play() {
+        var p = el.play();
+        if (!p) return;
+        p.then(function () {
+          if (!alive) return;
+          if (ready && inView) { started = true; el.classList.add('on'); return; }
+          el.pause();                              // loaded early: wait on the first frame
+          if (!started) el.currentTime = 0;
+          started = true;
+        }).catch(function (e) { if (alive && e && e.name === 'NotAllowedError') showStill(); });
+      }
+      function sync() {
+        if (ready && inView) play(); else if (started) el.pause();
+      }
+      function check() {
+        if (!alive || started) return;
+        if (document.visibilityState === 'hidden') giveUp = setTimeout(check, SLOW); else showStill();
+      }
+      function clear() { clearTimeout(stall); }
+      el.addEventListener('error', function () { if (alive) showStill(); });
+      el.addEventListener('waiting', function () { clear(); if (started && ready && inView) stall = setTimeout(showStill, STALL); });
+      el.addEventListener('playing', clear);
+      el.addEventListener('pause', clear);
+      stop = function () { alive = false; stop = null; update = null; clear(); clearTimeout(giveUp); el.pause(); el.removeAttribute('src'); el.load(); };
+      update = sync;
+      box.textContent = '';
+      box.appendChild(el);
+      giveUp = setTimeout(check, SLOW);
+      play();                                      // iPhones only load a video once play() is called
+    }
+    var update = null;
+    function load() { if (stop) stop(); if (still) showStill(); else showVideo(); }
+    function begin() {
+      load();
+      if (phone.addEventListener) phone.addEventListener('change', load);
+      if (!('IntersectionObserver' in window)) { inView = true; return; }
+      new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; if (update) update(); }, { threshold: 0.05 }).observe(box);
+    }
+    // on a first visit it starts as the loader slides away
+    setTimeout(function () { ready = true; if (update) update(); }, first ? 2200 : 0);
+    if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
   }
   startHero();
 
