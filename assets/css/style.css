@@ -95,13 +95,14 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .me__text { display: flex; flex-direction: column; gap: 4px; }
 .me__name { font: 700 14px/16.8px var(--f-body); letter-spacing: .04em; color: var(--ink-2); }
 .me__mail { font: 400 14px/18.5px var(--f-body); color: var(--ink-3); }
-/* neumorphic capsule: raised from the page, with a pressed-in well for hours, minutes and seconds */
-.clock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 7px; border-radius: 999px; background: #f4f4f7; box-shadow: 6px 6px 14px #d3d3dc, -6px -6px 14px #fff; font: 600 24px/1 var(--f-tight); letter-spacing: -.01em; color: #4c4c58; }
-.clock__well { display: flex; align-items: center; height: 42px; padding: 0 4px; border-radius: 12px; overflow: hidden; background: #f1f1f5; box-shadow: inset 3px 3px 6px #d0d0da, inset -3px -3px 6px #fff; }
+/* neumorphic capsule: raised from the page, with a pressed-in well for hours, minutes and seconds.
+   Drawn at 56px and scaled to 40px, under the menu's height, so it stays quiet next to the title */
+.clock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.72); display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 7px; border-radius: 999px; background: #f4f4f7; box-shadow: 4px 4px 12px #dedee6, -4px -4px 12px #fff; font: 500 24px/1 var(--f-tight); letter-spacing: -.01em; color: var(--ink-2); }
+.clock__well { display: flex; align-items: center; height: 42px; padding: 0 4px; border-radius: 12px; overflow: hidden; background: #f1f1f5; box-shadow: inset 2px 2px 5px #dadae2, inset -2px -2px 5px #fff; }
 .clock__well:first-child { padding-left: 8px; border-radius: 21px 12px 12px 21px; }
 .clock__well:last-child { padding-right: 8px; border-radius: 12px 21px 21px 12px; }
-.clock__well--s { font-size: 16px; color: var(--accent); }
-.clock__window { position: relative; width: 40px; height: 56px; flex: none; overflow: hidden; perspective: 220px; -webkit-mask: linear-gradient(transparent 2%, #000 30%, #000 70%, transparent 98%); mask: linear-gradient(transparent 2%, #000 30%, #000 70%, transparent 98%); }
+.clock__well--s { font-size: 17px; color: var(--ink-3); }
+.clock__window { position: relative; width: 40px; height: 56px; flex: none; overflow: hidden; perspective: 220px; -webkit-mask: linear-gradient(transparent 10%, #000 36%, #000 64%, transparent 90%); mask: linear-gradient(transparent 10%, #000 36%, #000 64%, transparent 90%); }
 .clock__well--s .clock__window { width: 26px; }
 .clock__drum { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(-36px); }
 .clock__drum span { position: absolute; inset: 0; display: grid; place-items: center; font-variant-numeric: tabular-nums; -webkit-backface-visibility: hidden; backface-visibility: hidden; }

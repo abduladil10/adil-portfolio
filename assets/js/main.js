@@ -68,7 +68,7 @@
       drum.el.innerHTML = out;
       if (first || reduce || !drum.el.animate) return;
       var back = 'translateZ(' + -RADIUS + 'px) ';
-      drum.el.animate([{ transform: back + 'rotateX(' + STEP + 'deg)' }, { transform: back + 'rotateX(0deg)' }], { duration: ms, easing: 'cubic-bezier(.3, 1.35, .5, 1)' });
+      drum.el.animate([{ transform: back + 'rotateX(' + STEP + 'deg)' }, { transform: back + 'rotateX(0deg)' }], { duration: ms, easing: 'cubic-bezier(.3, 0, .2, 1)' });
     };
     var tick = function () {
       var d = new Date();
