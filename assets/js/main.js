@@ -270,6 +270,10 @@
     };
     window.addEventListener('scroll', function () { if (!navTick) { navTick = true; requestAnimationFrame(navUpdate); } }, { passive: true });
     window.addEventListener('resize', navUpdate);
+    // Phones can report a taller screen while the page is still loading and then settle without a resize event,
+    // which left the menu showing over the header. Measure again once loaded and whenever the layout changes size.
+    window.addEventListener('pageshow', navUpdate);
+    if ('ResizeObserver' in window) new ResizeObserver(navUpdate).observe(document.documentElement);
     navUpdate();
   }
 

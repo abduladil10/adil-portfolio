@@ -6,6 +6,8 @@
 @font-face { font-family: "Inter Display"; src: url("../fonts/inter-display-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter Display"; src: url("../fonts/inter-display-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Caveat"; src: url("../fonts/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* block, not swap: the fallback would flash oversized, because Jersey 15 is set larger to match Inter's cap height */
+@font-face { font-family: "Jersey 15"; src: url("../fonts/jersey-15.woff2") format("woff2"); font-weight: 400; font-display: block; }
 
 :root {
   --bg: #f9f9fa;
@@ -18,6 +20,7 @@
   --accent: #ef4923;
   --f-tight: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter Display", "Inter", system-ui, sans-serif;
+  --f-pixel: "Jersey 15", "Inter Tight", system-ui, sans-serif;
   --f-hand: "Caveat", "Bradley Hand", cursive;
   --gutter: 24px;
   --radius: 24px;
@@ -99,7 +102,8 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .hero__text { display: flex; flex-direction: column; gap: 48px; padding-top: 236px; }
 .hero__title { font: 400 132px/.9 var(--f-tight); letter-spacing: -.3px; color: var(--ink); white-space: nowrap; }
 .hero__title .line { display: block; }
-.hero__title .line:nth-child(2) { font-weight: 500; color: var(--ink-2); }
+/* 1.31em matches the cap height of "Product"; line-height keeps the row at .9 of the title size */
+.hero__title .line:nth-child(2) { font: 400 1.31em/.687 var(--f-pixel); letter-spacing: 0; color: var(--ink-2); }
 .hero__lede { display: flex; flex-wrap: wrap; align-items: center; width: 760px; max-width: 100%; gap: 0 7px; font: 400 24px/36px var(--f-body); letter-spacing: .24px; color: var(--ink-2); }
 .hero__lede .w { display: block; height: 36px; }
 .hero__lede .br { flex-basis: 100%; width: 0; height: 0; }
@@ -109,7 +113,7 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .hero__art video, .hero__art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero__art video { opacity: 0; transition: opacity .4s ease; }
 .hero__art video.on { opacity: 1; }
-.cue { position: absolute; left: 8px; top: 706px; display: flex; align-items: center; gap: 12px; font: 14px/15px var(--f-body); color: var(--ink-3); }
+.cue { position: absolute; left: 8px; top: 716px; display: flex; align-items: center; gap: 12px; font: 14px/15px var(--f-body); color: var(--ink-3); }
 .cue__dot { position: relative; display: block; width: 48px; height: 48px; border-radius: 28px; overflow: hidden; background: rgb(247, 247, 248); }
 .cue__dot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(166% 126%, rgba(0,0,0,0) 0%, var(--panel) 79%); }
 .cue__arrow { position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; animation: arrow 2.4s cubic-bezier(.5, 0, .2, 1) infinite; }
@@ -192,7 +196,7 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .sitenav a[aria-current="true"] { background: var(--ink); color: #fff; }
 
 /* ---------- hero buttons ---------- */
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: -16px; position: relative; z-index: 2; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: -6px; position: relative; z-index: 2; }
 .hbtn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 999px; font: 400 17px/22px var(--f-body); border: 1px solid var(--ink); transition: transform .2s ease, background-color .2s ease, color .2s ease; }
 .hbtn--solid { background: var(--ink); color: #fff; }
 .hbtn--line { background: transparent; color: var(--ink); }
@@ -285,8 +289,9 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .hero__text { padding-top: 251px; gap: 61px; }
   .hero__title { font-size: 96px; }
   .hero__title .line:first-child { margin-bottom: 3.6px; }
+  .hero__title .line:nth-child(2) { font-size: 1.22em; line-height: .738; } /* a little smaller to clear the animation */
   .hero__art { top: 230px; width: 50%; max-width: 430px; }
-  .cue { top: 662px; }
+  .cue { top: 672px; }
   .about { display: block; padding: 0 0 96px; }
   .about::before { display: none; }
   .badge { width: 442px; height: 799px; margin: 0 auto; }
@@ -312,6 +317,7 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .hero__text { order: 1; padding-top: 58px; gap: 28px; }
   .hero__title { font-size: 64px; }
   .hero__title .line:first-child { margin-bottom: 5.4px; }
+  .hero__title .line:nth-child(2) { font-size: 1.31em; line-height: .687; }
   .hero__lede { width: 100%; font-size: 20px; line-height: 24px; letter-spacing: 0; gap: 0 7px; margin-top: -2.5px; }
   .hero__lede .w { height: 29px; line-height: 29px; }
   .hero__lede .ic { width: 20px; height: 20px; }
