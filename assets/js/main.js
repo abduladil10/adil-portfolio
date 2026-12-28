@@ -64,15 +64,22 @@
     var phone = window.matchMedia('(max-width: 809.98px)');
     var apple = (navigator.vendor || '').indexOf('Apple') === 0;
     var net = navigator.connection;
-    var still = reduce || !!(net && (net.saveData || /2g|3g/.test(net.effectiveType || '')));
+    // Once the video has played in this tab it is in the browser cache, so a passing "3g" reading no longer matters.
+    function wantStill() {
+      if (reduce || (net && net.saveData)) return true;
+      var played = false;
+      try { played = !!sessionStorage.getItem('adil-hero-played'); } catch (e) {}
+      return !!net && (played ? /2g/ : /2g|3g/).test(net.effectiveType || '');
+    }
     var SLOW = 6000, STALL = 3000;   // ms to wait for the first frame, or for a playing video to catch up
     var ready = false, inView = false, stop = null;
 
     function base() { return 'assets/hero/hero' + (phone.matches ? '-phone' : ''); }
+    function dropVideos() { Array.prototype.slice.call(box.querySelectorAll('video')).forEach(function (v) { box.removeChild(v); }); }
     function showStill() {
       if (stop) stop();
-      still = true;
-      box.textContent = '';
+      dropVideos();
+      if (box.querySelector('img')) return;
       var img = new Image();
       img.alt = '';
       img.src = base() + '.png';
@@ -92,7 +99,13 @@
         if (!p) return;
         p.then(function () {
           if (!alive) return;
-          if (ready && inView) { started = true; el.classList.add('on'); return; }
+          if (ready && inView) {
+            started = true;
+            el.classList.add('on');
+            Array.prototype.slice.call(box.children).forEach(function (c) { if (c !== el) box.removeChild(c); });
+            try { sessionStorage.setItem('adil-hero-played', '1'); } catch (e) {}
+            return;
+          }
           el.pause();                              // loaded early: wait on the first frame
           if (!started) el.currentTime = 0;
           started = true;
@@ -107,21 +120,40 @@
       }
       function clear() { clearTimeout(stall); }
       el.addEventListener('error', function () { if (alive) showStill(); });
-      el.addEventListener('waiting', function () { clear(); if (started && ready && inView) stall = setTimeout(showStill, STALL); });
+      el.addEventListener('waiting', function () { clear(); if (started && ready && inView && !document.hidden) stall = setTimeout(showStill, STALL); });
       el.addEventListener('playing', clear);
       el.addEventListener('pause', clear);
       stop = function () { alive = false; stop = null; update = null; clear(); clearTimeout(giveUp); el.pause(); el.removeAttribute('src'); el.load(); };
       update = sync;
-      box.textContent = '';
-      box.appendChild(el);
+      box.appendChild(el);                         // a still already showing stays until the video plays
       giveUp = setTimeout(check, SLOW);
       play();                                      // iPhones only load a video once play() is called
     }
     var update = null;
-    function load() { if (stop) stop(); if (still) showStill(); else showVideo(); }
+    function load() {
+      if (stop) stop();
+      dropVideos();
+      if (wantStill()) showStill(); else showVideo();
+    }
+    // Coming back from a case study or another tab: browsers can leave the video paused or frozen, so restart it,
+    // and load it afresh if it is still not moving a moment later (or if the still had replaced it).
+    var recheck = 0;
+    function resume() {
+      clearTimeout(recheck);
+      if (document.hidden) return;
+      var v = box.querySelector('video');
+      if (!v) { load(); return; }
+      if (update) update();
+      var from = v.currentTime;
+      recheck = setTimeout(function () {
+        if (!document.hidden && ready && inView && box.contains(v) && v.classList.contains('on') && v.currentTime === from) load();
+      }, 1000);
+    }
     function begin() {
       load();
-      if (phone.addEventListener) phone.addEventListener('change', load);
+      if (phone.addEventListener) phone.addEventListener('change', function () { box.textContent = ''; load(); });
+      document.addEventListener('visibilitychange', resume);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) { clearTimeout(recheck); load(); } });
       if (!('IntersectionObserver' in window)) { inView = true; return; }
       new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; if (update) update(); }, { threshold: 0.05 }).observe(box);
     }

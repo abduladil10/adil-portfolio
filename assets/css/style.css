@@ -106,7 +106,7 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .hero__lede .br--m { display: none; }
 .hero__lede .ic { width: 24px; height: 24px; flex: none; }
 .hero__art { position: absolute; right: 0; top: 205px; width: 48%; max-width: 688px; height: auto; aspect-ratio: 16 / 9; pointer-events: none; }
-.hero__art video, .hero__art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hero__art video, .hero__art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero__art video { opacity: 0; transition: opacity .4s ease; }
 .hero__art video.on { opacity: 1; }
 .cue { position: absolute; left: 8px; top: 706px; display: flex; align-items: center; gap: 12px; font: 14px/15px var(--f-body); color: var(--ink-3); }
