@@ -119,7 +119,7 @@ html.intro-on.intro-out .intro { transform: translateY(-100%); pointer-events: n
 .hero__lede .br { flex-basis: 100%; width: 0; height: 0; }
 .hero__lede .br--m { display: none; }
 .hero__lede .ic { width: 24px; height: 24px; flex: none; }
-.hero__art { position: absolute; right: 0; top: 205px; width: 48%; max-width: 688px; height: auto; aspect-ratio: 16 / 9; pointer-events: none; }
+.hero__art { position: absolute; right: 0; top: 205px; width: 48%; max-width: 688px; height: auto; aspect-ratio: 16 / 9; pointer-events: none; z-index: 2; } /* above .topfade, which would wash out the top of the animation on phones */
 .hero__art video, .hero__art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero__art video { opacity: 0; transition: opacity .4s ease; }
 .hero__art video.on { opacity: 1; }
