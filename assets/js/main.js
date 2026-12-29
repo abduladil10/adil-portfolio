@@ -390,6 +390,23 @@
     });
   }
 
+  // ---- Contact: a soft light follows the mouse inside the card (mouse only, not touch)
+  var card = document.getElementById('contact');
+  if (card) {
+    var lx = 0, ly = 0, lightQueued = false;
+    var light = function () {
+      lightQueued = false;
+      var b = card.getBoundingClientRect(), inside = lx >= b.left && lx <= b.right && ly >= b.top && ly <= b.bottom;
+      card.classList.toggle('lit', inside);
+      if (inside) { card.style.setProperty('--mx', (lx - b.left) + 'px'); card.style.setProperty('--my', (ly - b.top) + 'px'); }
+    };
+    var hasMouse = false;
+    var queueLight = function () { if (hasMouse && !lightQueued) { lightQueued = true; requestAnimationFrame(light); } };
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { hasMouse = true; lx = e.clientX; ly = e.clientY; queueLight(); } }, { passive: true });
+    window.addEventListener('scroll', queueLight, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { hasMouse = false; card.classList.remove('lit'); });
+  }
+
   // ---- Contact: the boy's and the kitten's eyes follow the pointer (or the last touch). Nothing else moves.
   var duo = document.getElementById('duo');
   if (duo) {
@@ -418,6 +435,87 @@
     window.addEventListener('scroll', queueLook, { passive: true });
     window.addEventListener('resize', queueLook);
     look();
+  }
+
+  // ---- Contact: he waves when the mouse reaches him, and the kitten's tail sways while the mouse is on it.
+  //      A few drawn poses of just the arm and just the tail, laid over the still. Fetched only once a mouse is
+  //      inside the card, so phones and visitors who never get here download nothing.
+  if (duo && card && !reduce) {
+    var still = duo.querySelector('.duo__body'), W0 = 1120, H0 = 1236;
+    var acts = {   // where each part sits on the still, its poses (degrees per step, index of the still pose), and where the mouse counts
+      wave: { src: 'assets/img/duo-wave.webp', x: 42, y: 336, w: 292, h: 390, n: 10, step: -3, rest: 4, hit: [0.12, 0.02, 0.62, 1] },
+      tail: { src: 'assets/img/duo-tail.webp', x: 820, y: 994, w: 196, h: 226, n: 9, step: 4, rest: 4, hit: [0.64, 0.6, 0.95, 1] }
+    };
+    var names = ['wave', 'tail'], sheets = null, ready = false, moving = false, out = null, mix = null, prev = 0;
+    var fetchPoses = function () {
+      sheets = names.map(function (n) { var i = new Image(); i.src = acts[n].src; acts[n].img = i; return i.decode(); });
+      sheets.push(still.decode());
+      Promise.all(sheets).then(function () {
+        mix = document.createElement('canvas'); mix.width = W0; mix.height = H0;
+        mix.getContext('2d').drawImage(still, 0, 0, W0, H0);
+        out = document.createElement('canvas'); out.className = 'duo__move'; still.after(out);
+        ready = true;
+        names.forEach(function (n) { if (acts[n].on) begin(n); });
+      }).catch(function () {});   // no poses, no motion: the still stays
+    };
+    var begin = function (n) {
+      var a = acts[n];
+      if (!ready || a.live) return;
+      a.live = true; a.t = 0; a.amp = 0;
+      if (!moving) {
+        moving = true; prev = 0;
+        var k = Math.min(window.devicePixelRatio || 1, 2);
+        out.width = Math.round(duo.clientWidth * k); out.height = Math.round(duo.clientHeight * k);
+        requestAnimationFrame(play);
+      }
+    };
+    var play = function (now) {
+      var dt = prev ? Math.min((now - prev) / 1000, 0.05) : 0, dirty = !prev; prev = now;
+      names.forEach(function (n) {
+        var a = acts[n], deg = 0;
+        if (a.live) {
+          a.t += dt;
+          if (n === 'wave') {   // three swings, then the arm settles where it was
+            var up = Math.min(1, a.t / 0.25, (1.95 - a.t) / 0.4);
+            if (up <= 0 && a.t > 0) a.live = false;
+            else { up = Math.max(0, up); deg = up * up * (3 - 2 * up) * (-1.5 - 13.5 * Math.sin(a.t * 10.7)); }
+          } else {              // slow sway that eases in and out with the mouse
+            a.amp += ((a.on ? 1 : 0) - a.amp) * Math.min(1, dt * 4);
+            if (!a.on && a.amp < 0.06) a.live = false;
+            else deg = 14 * a.amp * Math.sin(a.t * 5.2);
+          }
+        }
+        var p = Math.max(0, Math.min(a.n - 1, a.rest + Math.round(deg / a.step)));
+        if (p !== a.pose) {
+          var c = mix.getContext('2d');
+          c.clearRect(a.x, a.y, a.w, a.h);
+          c.drawImage(a.img, (p % 5) * (a.w + 16) + 8, Math.floor(p / 5) * (a.h + 16) + 8, a.w, a.h, a.x, a.y, a.w, a.h);   // 8px margin around each pose
+          a.pose = p; dirty = true;
+        }
+      });
+      if (dirty) {
+        var o = out.getContext('2d');
+        o.imageSmoothingQuality = 'high';
+        o.clearRect(0, 0, out.width, out.height);
+        o.drawImage(mix, 0, 0, out.width, out.height);
+      }
+      moving = acts.wave.live || acts.tail.live;
+      duo.classList.toggle('duo--moving', moving);
+      if (moving) requestAnimationFrame(play);
+    };
+    var hover = function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var c = card.getBoundingClientRect(), b = duo.getBoundingClientRect();
+      if (!sheets && e.clientX >= c.left && e.clientX <= c.right && e.clientY >= c.top && e.clientY <= c.bottom) fetchPoses();
+      var u = (e.clientX - b.left) / b.width, v = (e.clientY - b.top) / b.height;
+      names.forEach(function (n) {
+        var a = acts[n], h = a.hit, was = a.on;
+        a.on = u >= h[0] && u <= h[2] && v >= h[1] && v <= h[3];
+        if (a.on && !was) begin(n);
+      });
+    };
+    window.addEventListener('pointermove', hover, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { acts.wave.on = acts.tail.on = false; });
   }
 
   // ---- Seamless logo marquee

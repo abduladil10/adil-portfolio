@@ -266,12 +266,19 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ---------- contact ---------- */
-.contact { margin: 88px var(--gutter) 0; padding: 72px 56px 48px; background: var(--panel); border-radius: var(--radius); }
+.contact { margin: 88px var(--gutter) 0; padding: 72px 56px 48px; background: var(--panel); border-radius: var(--radius); position: relative; isolation: isolate; }
+/* soft light under the mouse, behind the text and the characters; main.js sets --mx and --my */
+.contact::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s ease; background: radial-gradient(circle 250px at var(--mx, 50%) var(--my, 50%), rgba(239,73,35,.13), rgba(239,73,35,.05) 45%, rgba(239,73,35,0)); }
+.contact.lit::before { opacity: 1; }
 /* the two characters stand on the rule above the contact details; the text sits to their right */
 .contact__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: 40px; }
 .contact__text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 .duo { position: relative; align-self: end; justify-self: center; width: 100%; max-width: 500px; }
 .duo__body { display: block; width: 100%; height: auto; }
+/* stands in for the still while the boy waves or the kitten's tail sways (main.js) */
+.duo__move { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.duo--moving .duo__move { visibility: visible; }
+.duo--moving .duo__body { visibility: hidden; }
 /* pupils only show inside the eye shapes; main.js moves them */
 .duo__eyes { position: absolute; inset: 0; -webkit-mask: url("../img/duo-eyes.webp") 0 0 / 100% 100% no-repeat; mask: url("../img/duo-eyes.webp") 0 0 / 100% 100% no-repeat; }
 .duo__iris { position: absolute; height: auto; transform: translate(-50%, -50%); }
