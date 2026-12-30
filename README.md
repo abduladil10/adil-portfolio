@@ -23,4 +23,4 @@ Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000 
 
 ## Hamster game page
 
-- `hamstergame/` is the scrolling page for the game "A Home for Pip", live at uxadil.com/hamstergame. It is a finished copy with its own styles, fonts and pictures. Do not edit it here: change it in the `Game-UI` repository (folder `site`), then copy `index.html`, `fonts` and `media` from there.
+- `hamstergame/` is the scrolling page for the game "A Home for Pip", live at uxadil.com/hamstergame. It is a finished copy with its own styles, fonts and pictures. Do not edit it here: change it in the `Game-UI` repository (folder `site`), then copy `index.html`, `pip.js`, `fonts` and `media` from there.
