@@ -20,3 +20,7 @@ Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000 
 - `works/medovia.html` is the third, a showcase story: few words, big statements, handwritten notes and real device renders. It adds a warm-paper theme, `assets/css/themes/medovia.css`, and a pattern file, `assets/css/case-study-showcase.css` (brief, review cards, assumption cards, annotated device, flows that become swipeable on phones, wireframes). Table and list content is real HTML, and the plain wireframe phones are CSS.
 - `works/voltnook.html` is the fourth, a dark app story: quiet cards, one green, real iPhone renders. It adds a theme, `assets/css/themes/voltnook.css`, and a pattern file, `assets/css/case-study-app.css` (bento, timelines, phone rows that become swipeable on small screens, pickers, status cards). The comparison is a real `<table>`; phone renders have their baked background removed so they sit on any section colour.
 - Images live in `assets/img/<project>/`. Every screen, device layer and illustration is its own file. Device mockups are three layers (shadow, bezel, screen), so a screen can be swapped.
+
+## Hamster game page
+
+- `hamstergame/` is the scrolling page for the game "A Home for Pip", live at uxadil.com/hamstergame. It is a finished copy with its own styles, fonts and pictures. Do not edit it here: change it in the `Game-UI` repository (folder `site`), then copy `index.html`, `fonts` and `media` from there.
