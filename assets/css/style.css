@@ -265,6 +265,37 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
 .tools__track img { width: 52px; height: 52px; border-radius: 12px; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
+/* ---------- playground: games, 3D worlds and experiments ---------- */
+.play { margin: 88px var(--gutter) 0; }
+.play__head { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 760px; margin-bottom: 40px; }
+.play__head .copy { text-wrap: balance; }
+.play__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; }
+.play__side { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; min-width: 0; }
+.pg { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.pg__kind { font: 14px/20px var(--f-body); color: var(--ink-3); }
+.pg h3 { font: 400 32px/36px var(--f-body); letter-spacing: -.96px; color: var(--ink); }
+.pg p { font-size: 17px; line-height: 26px; color: var(--ink-2); max-width: 34ch; }
+/* the featured game: the cottage from the game, Pip in front, text on the dark left */
+.pg--feature { min-height: 540px; padding: 40px; background: #13242c; isolation: isolate; box-shadow: 0 24px 60px rgba(20, 20, 26, .12); }
+.pg__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; z-index: -3; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.pg--feature::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(19, 36, 44, .9), rgba(19, 36, 44, .55) 38%, rgba(19, 36, 44, 0) 66%), linear-gradient(rgba(19, 36, 44, 0) 55%, rgba(19, 36, 44, .55)); }
+.pg__pip { position: absolute; z-index: -1; right: 22%; bottom: -3%; width: auto; height: 50%; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .35)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.pg--feature:hover .pg__bg { transform: scale(1.03); }
+.pg--feature:hover .pg__pip { transform: translateY(-8px) rotate(-2deg); }
+.pg--feature .pg__kind { color: rgba(255, 255, 255, .7); }
+.pg--feature h3 { font-size: 56px; line-height: 58px; letter-spacing: -1.68px; color: #fff; }
+.pg--feature p { color: rgba(255, 255, 255, .82); font-size: 19px; line-height: 28px; max-width: 24ch; }
+.pg__go { align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 999px; background: #fff; color: var(--ink); font: 500 17px/22px var(--f-body); transition: transform .2s ease, background-color .2s ease; }
+.pg__go::after { content: ""; position: absolute; inset: 0; } /* the whole card is the link */
+.pg__go:hover { transform: translateY(-2px); background: #f1f1f4; }
+.pg__go span[aria-hidden] { transition: transform .2s ease; }
+.pg__go:hover span[aria-hidden] { transform: translate(2px, -2px); }
+.pg__go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* ideas and open slots: calm white cards, the open one is dashed */
+.pg--idea { padding: 28px 32px 32px; background: #fff; box-shadow: 0 1px 0 var(--rule), 0 24px 60px rgba(20, 20, 26, .06); }
+.pg--empty { background: transparent; box-shadow: none; border: 1.5px dashed #cfcfd8; }
+.pg--empty h3, .pg--empty p, .pg--empty .pg__kind { color: var(--ink-3); }
+
 /* ---------- contact ---------- */
 .contact { margin: 88px var(--gutter) 0; padding: 72px 56px 48px; background: var(--panel); border-radius: var(--radius); position: relative; isolation: isolate; }
 /* soft light under the mouse, behind the text and the characters; main.js sets --mx and --my */
@@ -324,6 +355,12 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .about__text { padding: 24px 24px 0; }
   .h2 { font-size: 44px; line-height: 47.52px; letter-spacing: -1.32px; }
   .tools { margin-top: 56px; }
+  .play { margin-top: 56px; }
+  .play__grid { grid-template-columns: 1fr; }
+  .play__side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .pg--feature { min-height: 520px; }
+  .pg__pip { right: 8%; height: 48%; }
+  .pg--feature::before { background: linear-gradient(90deg, rgba(19, 36, 44, .9), rgba(19, 36, 44, .5) 45%, rgba(19, 36, 44, 0) 75%), linear-gradient(rgba(19, 36, 44, 0) 55%, rgba(19, 36, 44, .55)); }
   .contact { margin-top: 42px; padding: 56px 32px 40px; }
   .contact__top { column-gap: 24px; }
   .contact .h2 { font-size: 44px; line-height: 46px; letter-spacing: -1.76px; }
@@ -372,6 +409,18 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   .tools__track { gap: 40px; padding: 24px 0 24px 0; }
   .tools__track img { width: 44px; height: 44px; border-radius: 10px; }
   .tools::before, .tools::after { width: 64px; }
+  .play { margin-top: 48px; }
+  .play__head { gap: 16px; margin-bottom: 28px; }
+  .play__side { grid-template-columns: 1fr; }
+  .pg--feature { min-height: 560px; padding: 24px; }
+  .pg--feature h3 { font-size: 40px; line-height: 42px; letter-spacing: -1.2px; }
+  .pg--feature p { font-size: 17px; line-height: 26px; max-width: 26ch; }
+  .pg__bg { object-position: 80% 50%; }
+  .pg__pip { right: 6%; height: 36%; bottom: 36%; }
+  .pg--feature::before { background: linear-gradient(rgba(19, 36, 44, 0) 20%, rgba(19, 36, 44, .78) 62%, rgba(19, 36, 44, .92)); }
+  .pg--idea { padding: 24px; }
+  .pg h3 { font-size: 26px; line-height: 30px; letter-spacing: -.78px; }
+  .pg__go { align-self: stretch; justify-content: center; }
   .contact { padding: 40px 20px 32px; margin: 48px 16px 0; }
   .contact__top { display: flex; flex-direction: column-reverse; gap: 8px; }
   .contact__text { width: 100%; align-items: center; text-align: center; }
@@ -385,5 +434,5 @@ html.js:not(.rm) .hero__title, html.js:not(.rm) .hero__lede > :not(.br), html.js
   html { scroll-behavior: auto; }
   .tools__track, .cue__arrow, .intro__caret { animation: none; }
   .js .fade { opacity: 1; transition: none; }
-  .proj__go, .hbtn, .sitenav a, .btn { transition: none; }
+  .proj__go, .hbtn, .sitenav a, .btn, .pg__go, .pg__bg, .pg__pip { transition: none; }
 }
